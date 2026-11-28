@@ -120,6 +120,15 @@ Reuse these from `styles.css`:
 - **Small buttons** on a card (`.registry-install`): the primary button's
   fill and pill shape at 32px tall, at the card's bottom right. At most one
   per card.
+- **Cookie consent** (`.consent`, built by `consent.js`): the one thing
+  that sits over a page. A `--tile` card, 22px radius, pinned 24px from the
+  bottom left and at most 420px wide (full width, 12px from the edges, on
+  phones), with a card heading, one short `--body-secondary` sentence and a
+  Privacy policy link, then **Reject** (secondary) and **Accept** (primary)
+  at the bottom right, sharing the row on phones. It shows on every page
+  until the visitor chooses; the privacy policy's "Change your cookie
+  choice" link reopens it, the only other way in. Every page loads
+  `/consent.js` before `</body>`.
 - **Form fields** (`.registry-search`): `--tile` fill, no border, 12px
   radius; on focus an accent border and a 3px `--highlight` glow.
   Checkboxes use `accent-color: var(--cm-accent)`.

@@ -198,9 +198,19 @@ platform.mahfouz.app and api.mahfouz.app each set one that holds your
 session for up to 30 days; platform.mahfouz.app sets one that lasts 10
 minutes while GitHub sign-in completes; and api.mahfouz.app sets one that
 lasts 5 minutes while you're sent to sign in, and one that lasts a minute
-when you sign out. The web app at web.mahfouz.app sets none. Published pages and this website
-set no cookies. This website remembers your Light / Dark choice in your
-browser only.
+when you sign out. The web app at web.mahfouz.app sets none. Published pages
+set no cookies. This website sets one only if you accept it (below), and
+remembers your Light / Dark choice and your cookie choice in your browser
+only.
+
+### Counting visits to this website {#counting-visits}
+
+If you accept cookies, this website counts which pages you read and how
+fast they load, using an analytics service in the United States. It sets
+one cookie with a random id, and the counts are kept for at most 30 days.
+If you reject, or don't choose, nothing is counted.
+
+<p data-cookie-settings hidden><strong>Your choice:</strong> <span data-cookie-choice>Not chosen yet</span>. <a href="#counting-visits" data-cookie-change>Change your cookie choice</a></p>
 
 ## Who else handles data
 
