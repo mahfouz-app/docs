@@ -2936,3 +2936,68 @@ h1 {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Cookie consent (consent.js): a tile pinned to the bottom left, over the
+   page, until the visitor accepts or rejects. Full width on phones. */
+.consent {
+  position: fixed;
+  z-index: 50;
+  left: 24px;
+  bottom: 24px;
+  width: min(420px, calc(100vw - 48px));
+  display: grid;
+  gap: 12px;
+  padding: 24px;
+  color: var(--cm-text);
+  background: var(--tile);
+  border-radius: 22px;
+}
+
+.consent[hidden] {
+  display: none;
+}
+
+.consent h2 {
+  margin: 0;
+  font-size: 1.24rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.consent p {
+  margin: 0;
+  color: var(--body-secondary);
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
+
+.consent p a {
+  color: var(--link);
+}
+
+.consent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.consent-actions .button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 560px) {
+  .consent {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: auto;
+    padding: 20px;
+  }
+
+  .consent-actions .button {
+    flex: 1 1 0;
+  }
+}
