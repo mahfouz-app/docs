@@ -1,4 +1,18 @@
 
+## 0.32.0 (2026-12-01) {#v0.32.0}
+
+### Features
+
+* Workflows (Pro and Max) email confirmed addresses whenever a note is created in a vault or a row is added to a database, with optional conditions and several actions.
+* Publish a form from any note, and its responses arrive as rows of a database.
+* Copied permalinks now start with l.mahfouz.page; links copied before still open.
+
+### Bug fixes
+
+* Agents no longer stay stopped on a vault after GitHub fails to answer one check of a push.
+* Settings → AI → Connected clients names each vault by its GitHub owner/repo, so repositories with the same name are told apart.
+
+
 ## 0.31.0 (2026-11-26) {#v0.31.0}
 
 Minor fixes and improvements.
