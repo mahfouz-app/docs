@@ -6,13 +6,13 @@
 // "mahfouz-cookies" ("accepted" or "rejected"). The privacy page's "Change
 // your cookie choice" link reopens the card, the only place a choice is made.
 //
-// RUM stays empty until production's Terraform has created the docs RUM
-// application: copy its `docs_rum_application` output (application id and
-// client token, both public) here. While it's empty, this file does nothing.
+// RUM holds production Terraform's `docs_rum_application` output (the docs
+// RUM application's id and client token, both public). With either empty,
+// this file does nothing.
 (function () {
   var RUM = {
-    applicationId: "",
-    clientToken: "",
+    applicationId: "8e72a84e-9cef-4f5c-a06e-711a5bac3c32",
+    clientToken: "puba23742c5e622ecc19405e787a99b62c6",
     site: "datadoghq.com",
   };
   var KEY = "mahfouz-cookies";
