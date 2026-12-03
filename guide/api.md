@@ -101,12 +101,42 @@ Send `GET /v1/me` once the token arrives. It answers whatever the user's plan:
 - Treat the id as personal data: store it to match connections, but don't log
   it or send it on to anyone else.
 
+### Stopped vaults {#blocked}
+
+{% include since.html v="0.33.0" %}
+
+Mahfouz checks every push an agent makes. When it finds a rewritten history,
+or can't check a push, it stops agents for that repository, and every call to
+the vault answers 423 `repository_blocked`. `GET /v1/vaults` says so up front,
+so you can grey the vault out instead of failing when someone opens it:
+
+```json
+{"id": "1449457720", "name": "octo/kb", "can_write": true, "paused": false,
+ "blocked": {"reason": "rechecking", "since": "2026-11-30T15:07:49Z", "recheck_at": "2026-11-30T15:08:49Z"}}
+```
+
+`blocked` is `null` when agents may use the vault. Otherwise:
+
+- **`reason`** is one of:
+  - `rechecking`: a push couldn't be checked. Mahfouz checks again on its own
+    and lifts the stop once the history checks out.
+  - `unverified`: a push couldn't be checked and Mahfouz stopped trying, or a
+    rewrite couldn't be undone. The vault's owner or Mahfouz support has to
+    lift it.
+  - `rewritten`: a force-push was found and undone. The vault's owner or
+    Mahfouz support has to lift it.
+
+  Read any other value as `unverified`: reasons may be added.
+- **`since`** is when the stop started, or `null` when it isn't known.
+- **`recheck_at`** is when Mahfouz checks again, only while `rechecking`. It's
+  a hint: list the vaults again after it rather than counting on it.
+
 ## Endpoints {#endpoints}
 
 | Method and path | What it does |
 |---|---|
 | `GET /v1/me` | Returns the Mahfouz account the grant belongs to: `{account: {id, login}}`. See [Which account connected](#me). |
-| `GET /v1/vaults` | Lists the repositories the grant reaches: `{vaults: [{id, name, can_write, paused}]}`. |
+| `GET /v1/vaults` | Lists the repositories the grant reaches: `{vaults: [{id, name, can_write, paused, blocked}]}`. `blocked` says when agents are stopped: see [Stopped vaults](#blocked) {% include since.html v="0.33.0" %}. |
 | `GET /v1/vaults/{vault}/databases` | Lists the vault's databases, a page at a time. Takes the query parameters `query`, `cursor` and `limit`. See [Listing databases](#databases). |
 | `GET /v1/vaults/{vault}/databases/{id}/schema` | Returns a database's attributes, their types and a select's options, and its views. See [Reading a database's schema](#schema). |
 | `GET /v1/vaults/{vault}/databases/{id}/rows` | Returns a page of a database's rows, in a view's order. Takes the query parameters `view`, `cursor` and `limit`. With `snapshot=true` or `since`, it's the sync feed instead: see [Keeping a copy in sync](#sync). {% include since.html v="0.26.0" %} |
@@ -729,7 +759,7 @@ Every error answers with an HTTP status and a JSON body:
 | `too_large` | 422 | The repository, or the request body, is over a size limit. |
 | `unsupported` | 422 | Mahfouz can't work on this: git-crypt, an encrypted note, or a database it can't read. |
 | `refused` | 422 | The change can't be made as asked. The message says why. |
-| `repository_blocked` | 423 | Agents are stopped for the repository because a push rewrote its history. |
+| `repository_blocked` | 423 | Agents are stopped for the repository: a push rewrote its history, or couldn't be checked. `GET /v1/vaults` says which, in `blocked` ([Stopped vaults](#blocked)). |
 | `rate_limited` | 429 | Too many requests. |
 | `hours_cap_reached` | 429 | This month's hours are used up. `retry_after_s` counts down to the reset. |
 | `internal` | 500 | Mahfouz failed. |
