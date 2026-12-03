@@ -154,13 +154,14 @@ $$
 
 ## Table
 
-Its columns are aligned left, center and right. In Preview, click a grip for a row's or column's menu, including Align left, center and right.
+Its columns are aligned left, center and right. In Preview, click a grip for a row's or column's menu, including Align left, center and right. A cell's bold, italic, strikethrough and `code` render formatted; their markers come back while you edit the cell.
 
 | Feature | Mode | Status |
 |:---|:---:|---:|
-| Code blocks | Preview | Done |
-| Math | Both | Done |
-| Tables | Preview | Done |
+| Code blocks | Preview | **Done** |
+| Math | *Both* | Done |
+| Tables | Preview | ~~Planned~~ Done |
+| `inline code` | Source | Done |
 
 ## Media
 
