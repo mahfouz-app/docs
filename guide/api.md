@@ -112,7 +112,7 @@ so you can grey the vault out instead of failing when someone opens it:
 
 ```json
 {"id": "1449457720", "name": "octo/kb", "can_write": true, "paused": false,
- "blocked": {"reason": "rechecking", "since": "2026-11-30T15:07:49Z", "recheck_at": "2026-11-30T15:08:49Z"}}
+ "blocked": {"reason": "rechecking", "since": "2026-11-30T15:07:49.000Z", "recheck_at": "2026-11-30T15:08:49.000Z"}}
 ```
 
 `blocked` is `null` when agents may use the vault. Otherwise:
@@ -120,16 +120,21 @@ so you can grey the vault out instead of failing when someone opens it:
 - **`reason`** is one of:
   - `rechecking`: a push couldn't be checked. Mahfouz checks again on its own
     and lifts the stop once the history checks out.
-  - `unverified`: a push couldn't be checked and Mahfouz stopped trying, or a
-    rewrite couldn't be undone. The vault's owner or Mahfouz support has to
-    lift it.
-  - `rewritten`: a force-push was found and undone. The vault's owner or
-    Mahfouz support has to lift it.
+  - `unverified`: a push couldn't be checked, and Mahfouz stopped trying.
+  - `rewritten`: a push rewrote the branch's history. Mahfouz put the branch
+    back when it could.
 
-  Read any other value as `unverified`: reasons may be added.
-- **`since`** is when the stop started, or `null` when it isn't known.
-- **`recheck_at`** is when Mahfouz checks again, only while `rechecking`. It's
-  a hint: list the vaults again after it rather than counting on it.
+  Only Mahfouz support lifts an `unverified` or `rewritten` stop. Read any
+  other value as `unverified`: more reasons may be added.
+- **`since`** is when the stop started, an ISO 8601 time in UTC, or `null`
+  when it isn't known.
+- **`recheck_at`** is when Mahfouz checks again, an ISO 8601 time in UTC, only
+  while `rechecking`. It's a hint: list the vaults again after it rather than
+  counting on it.
+
+If Mahfouz can't read a vault's stop in time, the vault is listed with
+`blocked: null`, and calls to it still answer 423 `repository_blocked`. Keep
+handling the 423.
 
 ## Endpoints {#endpoints}
 
