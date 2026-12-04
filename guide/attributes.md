@@ -117,6 +117,13 @@ option or **Clear**.
   (same as the toolbar button). Picking either writes the key. The Export
   dialog asks again on every export, starting on the note's Orientation,
   or Portrait when it has none. {% include since.html v="0.33.0" %}
+- **Font**: the same dropdown as [Settings → Font](/guide/settings/#font),
+  starting with **Default (Serif)**, the vault's font, then the styles and,
+  in Mahfouz for Mac, your installed fonts. A note's font overrides the
+  vault's. It's stored as the note's `font` (the style) and `font_family`
+  (the named font) attributes, written together; with a named font, the
+  fallback style shows under it. Picking a style removes the named font;
+  deleting the Font row removes both. {% include since.html v="0.33.0" %}
 - **Text, highlight, background color**: a color swatch each, with a
   clear button once set (same as the toolbar color menu). These and
   **Font** also style the note's

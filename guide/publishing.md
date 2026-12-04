@@ -251,7 +251,8 @@ apply to the page:
   what the colour picker writes. A colour typed by hand in another form
   (say `red`) is ignored on the page.
 - **Font**. With no Font attribute, the page uses the vault's editor font
-  setting.
+  setting. A page uses a style only: with an installed font chosen, it
+  shows that font's fallback style. {% include since.html v="0.33.0" %}
 - **Heading numbers**. A note with
   [numbered headings](/guide/markdown/#heading-numbers) shows them on its
   page too. {% include since.html v="0.14.0" %}
