@@ -128,8 +128,9 @@ domains** show the domain's status:
 - **Unlisted pages get readable addresses.** On p.mahfouz.app, an Unlisted
   page can only be found by its link, which holds a random id. On your
   domain, an Unlisted page under the home page is at a path anyone could
-  guess from its title, such as `/guides/setup`. Keep a page you don't want
-  found outside the site's notes, or unpublish it.
+  guess from its title, such as `/guides/setup`. It's also listed in the
+  site's [navigation](#navigation) {% include since.html v="0.33.0" %}. Keep a page you don't want found
+  outside the site's notes, or unpublish it.
 - **Links between the site's pages** use their site addresses. Links to
   other published pages keep their p.mahfouz.app addresses.
 - **The Markdown version** of a page is at its path followed by `.md`, and
@@ -140,6 +141,194 @@ domains** show the domain's status:
 
 A note under the site's home page can have a domain of its own. Its pages
 are then served on that domain only, not on the outer site.
+
+## How a site looks {% include since.html v="0.33.0" %} {#how-a-site-looks}
+
+Each page on the site is drawn with its [theme](/guide/publishing/#themes),
+like on p.mahfouz.app, and with the parts that make it a website:
+
+- **A header** with the site's title and, with a
+  [custom theme](#custom-themes), its logo. The title links to the home page.
+- **Navigation** to the site's pages, in a bar under the header or in a
+  sidebar (see [Navigation](#navigation)).
+- **Breadcrumbs** above the page's text: the pages above it, from the home
+  page down.
+- **Previous** and **Next** links at the bottom, to the pages before and
+  after it in the navigation.
+- **A footer** with your own text and links, if you add one, above the
+  usual [page footer](/guide/publishing/#the-pages-footer).
+
+The site's layout comes from the home page's theme, so every page of the
+site has the same one: Docs puts the navigation in a sidebar, and every
+other theme in a bar at the top.
+
+These parts appear only on your domain. The same pages on p.mahfouz.app,
+and their [Markdown versions](/guide/publishing/#the-markdown-version),
+show the theme without them.
+
+### The site's settings {% include since.html v="0.33.0" %} {#site-settings}
+
+Open **Page settings…** from the home page's note menu. While the note has
+a domain, the dialog has a **Site** section, whose settings show on every
+page of the site:
+
+- **Site title**: the name in the header. Leave it empty to use the home
+  page's title.
+- **Navigation**: **Theme** uses the theme's layout (the button says which,
+  such as **Theme (Sidebar)**). **Top bar** and **Sidebar** choose one
+  whatever the theme, and **None** leaves the navigation out.
+- **Footer**: a line of plain text. Write a link as `[label](https://…)`,
+  for example `Ada Lovelace · [Contact](https://example.com/contact)`.
+  Links must start with `https://`.
+
+Click **Save** to write them and update the site. They're stored in the
+home page's note as the `site_title`, `site_nav` (`top`, `sidebar` or
+`none`) and `site_footer` [attributes](/guide/attributes/), so you can also
+set them in its Attributes panel. They're read from the home page only: on
+any other page they do nothing.
+
+### Navigation {% include since.html v="0.33.0" %} {#navigation}
+
+The navigation lists the site's published pages as a tree, the home page
+first. To keep it short, each page shows the top level, the pages on its
+way up, and its own child pages; other branches are folded. On a narrow
+screen, such as a phone, a sidebar becomes a **Pages** menu above the text.
+
+Every published page under the home page is listed, Unlisted pages
+included. A site with more than 2,000 pages lists only the first 2,000, and
+the Site section says so.
+
+Pages under the same parent are listed by title. To put them in another
+order, give a page a `nav_order` attribute holding a number:
+
+- Lower numbers come first: `1`, then `2`, then `3`.
+- Decimals are allowed, so `2.5` goes between 2 and 3.
+- Pages without a number come after the numbered ones, by title.
+- Any other value, such as a word, is ignored.
+
+## Journal sites {% include since.html v="0.33.0" %} {#journal-sites}
+
+When the home page uses the **Journal** theme, its own or inherited, the
+site is a blog. The home page shows its own text, then a list of posts,
+newest first. Each post shows its date, its title and a short summary.
+
+- **What's a post.** A page is a post when its note has a `date`
+  [attribute](/guide/attributes/) holding a date, such as
+  `date: 2026-11-02`. Posts can be anywhere under the home page. If no page
+  has a date, the list shows the home page's child pages instead, newest
+  first by when each was first published.
+- **The summary** is the note's `description` attribute, or its first
+  paragraph when it has none. A long one is cut to about 200 characters.
+- **Pages of posts.** The list shows 50 posts at a time, with **Older
+  posts** and **Newer posts** links to the rest.
+- **Navigation** on a Journal site lists pages under the same parent by
+  date, newest first, after any page with a `nav_order`.
+
+Changing a page's `date` marks it out of date. Its place in the list
+changes when you update it, or right away when it's kept up to date. After
+you update Mahfouz, pages that already have a `date` show as out of date
+once, so that their dates reach the site.
+
+## Custom themes {% include since.html v="0.33.0" %} {#custom-themes}
+
+On Pro and Max, a site can use a theme of your own: your CSS, an accent
+colour and a logo, on top of one of the built-in
+[themes](/guide/publishing/#themes) (its base). Custom themes show only on
+custom domains. Anywhere else, including the same page on p.mahfouz.app, a
+page with a custom theme looks like its base. A site on the Free plan looks
+like the base too, and gets its custom theme back when you upgrade, without
+publishing again. See [Plans & billing](/guide/plan/).
+
+### Make a theme
+
+1. Open **Vault Settings → Publishing**, and under **Custom themes** click
+   **New theme…**.
+2. Give it a name, and choose the built-in theme it's **Based on**.
+3. Optionally choose an **Accent** colour, a **Logo** and your **CSS**
+   (below).
+4. Click **Save**.
+
+The theme then appears in the gallery in the publish dialog, in **Page
+settings…** and in **Default page theme**, after the built-in themes. Its
+card says **Based on Docs** (or its base) and **Custom domain**. Choose it
+for a site's home page, and every page that
+[inherits](/guide/publishing/#inherit) its theme gets it too. It can also be
+the vault's default.
+
+**Edit…** next to a theme changes it. Pages that use it and are kept up to
+date are updated at once; other pages that use it show as out of date.
+
+### The accent and the logo
+
+- **Accent**: a hex colour, such as `#2563eb`, for links and buttons. It's
+  used only where it's readable: on a theme with light and dark versions,
+  it's left out of the version it doesn't contrast with, and the dialog
+  says so. A page with its own background or text colour doesn't use it.
+- **Logo**: a PNG, JPEG, GIF, WebP or SVG image of up to 256 KB, shown
+  before the site's title in the header. It must be in the vault's
+  `files/` folder. **Upload…** copies an image there when you save.
+
+### The CSS
+
+The CSS changes how the site's pages look. You can style anything on the
+page, including the header (`.site-header`), the navigation and the text
+(`article`). A few rules keep pages safe:
+
+- **No images or other files.** `url()`, quoted strings, `@import`,
+  `@font-face` and every other at-rule are refused. The only image a theme
+  can have is its logo.
+- **`@media` works**, for example to change the layout on narrow screens.
+- **No `!important`.** A note's own colours and font still win over the
+  theme.
+- **Scoped to the page.** Every rule applies inside the page only. `html`,
+  `:root` and `body` still work.
+
+The dialog checks the CSS when you leave the field, and says what it can't
+take. A page whose CSS is refused is published with its base theme, and a
+notification says why.
+
+### How a theme is stored
+
+Each theme is a file in the vault, `.config/themes/<name>.md`, so it
+travels with the vault and everyone with the vault can use it. The file
+holds the theme's name as a heading, a table with its base, accent and
+logo, and its CSS. For example, `.config/themes/acme.md`:
+
+````markdown
+# Acme
+
+| Field | Value |
+|---|---|
+| based_on | docs |
+| accent | #2563eb |
+| logo | /files/acme-logo.svg |
+
+```css
+.site-header { border-bottom: 2px solid #2563eb; }
+
+@media (max-width: 40rem) {
+  .site-brand { font-size: 1rem; }
+}
+```
+````
+
+`based_on` is required; `accent` and `logo` are optional. The file's name is
+the theme's id, and it doesn't change when you rename the theme. A note that
+uses the theme has `page_theme: custom:acme`. If a file can't be read as a
+theme, Vault Settings lists it with the reason and a **Delete** button.
+
+When you publish a page with a custom theme, its CSS and logo are sent with
+it, and the publish dialog lists them. Nothing else in `.config/` is sent.
+
+### Delete a theme
+
+Click **Delete…** next to the theme. Mahfouz says which notes use it, and
+whether it's the vault's default:
+
+- **Delete** leaves those pages to [inherit](/guide/publishing/#inherit)
+  their theme.
+- **Switch them to Docs** (or whichever theme it was based on) sets them,
+  and the vault's default if it used the theme, to its base.
 
 ## What happens to p.mahfouz.app links
 
