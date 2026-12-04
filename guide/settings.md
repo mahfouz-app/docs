@@ -24,19 +24,23 @@ you can hand-edit):
 **Settings → General → Font** is one dropdown. Its **Styles** are Serif,
 Sans-serif and Monospace. In Mahfouz for Mac it also lists your
 **Installed fonts**, each shown in its own face, with a search box at the
-top. A line of sample text under the field shows the font you chose.
+top. A line of sample text under the field shows the font you chose. The
+font is used in the editor and in Word and PDF exports; a note's own Font
+attribute wins.
 
 When you pick an installed font, a fallback style appears under the field:
 **If Charter isn't installed, use** Serif, Sans-serif or Monospace. The
-fallback is used on a computer that doesn't have the font and on
-[published pages](/guide/publishing/#how-a-published-page-looks), which
-never load your installed fonts. Picking a style again removes the named
-font.
+fallback is used by collaborators without the font, by Word readers
+without it, and on [published pages](/guide/publishing/#how-a-published-page-looks),
+which never load your installed fonts. Changing the fallback changes only
+the style; picking a style in the dropdown removes the named font.
 
 The setting is stored in `.config/settings.md` as `editor_font` (the style)
 and `editor_font_family` (the named font), so every computer that opens the
-vault gets the same choice. A computer without the font shows **Not
-installed here, showing Serif** (or whichever fallback you chose).
+vault gets the same choice. A Mac without the font shows **Not installed
+here, showing Serif** (or whichever fallback you chose), and the font stays
+at the top of **Installed fonts**, checked and marked **Not installed
+here**.
 
 In the web app and in Mahfouz for Windows and Linux, the dropdown offers
 the styles only: the installed-fonts list says **Installed fonts are

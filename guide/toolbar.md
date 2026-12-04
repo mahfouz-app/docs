@@ -41,7 +41,7 @@ note](/guide/web/#editing-on-a-phone)). {% include since.html v="0.17.0" %} Left
     [Settings](/guide/settings/#font)), the **Styles** and, in Mahfouz for
     Mac, your **Installed fonts** with a search box. The button names the
     choice ("Font: Charter"), and with an installed font the fallback style
-    is under the list. {% include since.html v="0.33.0" %}
+    is in the menu's footer. {% include since.html v="0.33.0" %}
   - **Color** dropdown: Text / Background / Highlight tabs. Each has a
     100-swatch grayscale + hue grid, a native "Custom…" color picker and
     "Reset to default." Like Font, these are whole-note settings stored as

@@ -122,7 +122,8 @@ option or **Clear**.
   in Mahfouz for Mac, your installed fonts. A note's font overrides the
   vault's. It's stored as the note's `font` (the style) and `font_family`
   (the named font) attributes, written together; with a named font, the
-  fallback style shows under it. Deleting the Font row removes both. {% include since.html v="0.33.0" %}
+  fallback style shows under it. Picking a style removes the named font;
+  deleting the Font row removes both. {% include since.html v="0.33.0" %}
 - **Text, highlight, background color**: a color swatch each, with a
   clear button once set (same as the toolbar color menu). These and
   **Font** also style the note's
