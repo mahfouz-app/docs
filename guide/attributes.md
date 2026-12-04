@@ -115,6 +115,8 @@ option or **Clear**.
   [Media](/guide/media/).
 - **Orientation**: Landscape / Portrait segmented control for PDF export
   (same as the toolbar button). Landscape is the default and writes no key.
+  The Export dialog asks again on every export, starting on Landscape only
+  when the key says so. {% include since.html v="0.33.0" %}
 - **Text, highlight, background color**: a color swatch each, with a
   clear button once set (same as the toolbar color menu). These and
   **Font** also style the note's
