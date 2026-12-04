@@ -280,6 +280,11 @@ opens the Export dialog. Pick a format card, then **Export**:
   **PDF export** plugin: while it's off, the PDF card's **Turn on…** opens
   Settings → Plugins. See [Slides](/guide/slides/).
 
+PDF and PowerPoint ask for the page shape: **Orientation**, **Portrait** or
+**Landscape**. It starts on the note's own [Orientation](/guide/attributes/),
+or Portrait when it has none, and applies to that export only: the
+note isn't changed. {% include since.html v="0.33.0" %}
+
 **Include children** adds every note under this one; in a Word document
 each starts on a new page. **Exclude files and images** leaves attachments
 out.

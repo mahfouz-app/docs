@@ -81,7 +81,9 @@ Present**.
   Slidev) in its toolbar.
 - **PDF**: a note's menu → **Export…** (or <kbd>Cmd/Ctrl</kbd><kbd>Shift</kbd><kbd>E</kbd>), then
   the **PDF** card, renders the deck to a PDF; once it's ready, **Save…**
-  asks where to put it. Page shape follows the note's **Orientation**.
+  asks where to put it. The dialog asks for the page shape, **Portrait** or
+  **Landscape**, starting on the note's **Orientation**, or Portrait
+  when it has none. {% include since.html v="0.33.0" %}
 - **Enable it first**: Present is the **Slidev presentations** plugin and
   PDF export the **PDF export** plugin (Settings → Plugins), both from
   the built-in `mahfouz` registry. Each can be on without the other; while
