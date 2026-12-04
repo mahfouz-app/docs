@@ -284,8 +284,8 @@ opens the Export dialog. Pick a format card, then **Export**:
 each starts on a new page. **Exclude files and images** leaves attachments
 out.
 
-Word and PDF (and any other format a plugin adds) offer two more choices.
-Both start at **As written** each time the dialog opens:
+Word and PDF (and any other format a plugin adds) offer two more choices,
+both **As written** until you change them:
 
 - **Tags**: **As written** keeps `#launch`; **Without #** writes `launch`.
 - **People**: **As written** keeps `@ada`; **As names** writes the
@@ -296,6 +296,13 @@ Both start at **As written** each time the dialog opens:
 A `#` or `@` in code, a URL, a link, a `[[wikilink]]` or an email address
 isn't a tag or a mention, so it's left alone. Markdown offers neither
 choice: it copies the note's file exactly as written.
+
+The dialog remembers what you chose the last time you exported: the
+format, **Include children**, the content and the **Tags** and **People**
+choices, which a Markdown export keeps for next time. Cancelling forgets
+what you changed. The choices are kept on this device only, not in the
+vault. If the format you used last isn't offered any more (its plugin is
+off), the dialog opens on the first format instead. {% include since.html v="0.33.0" %}
 
 What a Word document keeps:
 
