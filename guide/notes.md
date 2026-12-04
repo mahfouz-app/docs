@@ -289,6 +289,22 @@ note isn't changed. {% include since.html v="0.33.0" %}
 each starts on a new page. **Exclude files and images** leaves attachments
 out.
 
+Word and PDF use the note's font: its own [Font](/guide/attributes/) when
+it has one, else the vault's [Settings → Font](/guide/settings/#font). The
+dialog names it under the format cards, for example **Font: Charter (from
+this note).** or **Font: Serif (from Settings).** With **Include children**,
+the whole export uses the font of the note you're exporting; the children's
+own fonts aren't used. {% include since.html v="0.33.0" %}
+
+- **Word** sets the document's font: Georgia for Serif, Arial for
+  Sans-serif, Courier New for Monospace, or the installed font you chose.
+  Someone opening the document on a computer without that font sees their
+  own default font; the dialog says so. Headings, code and math keep
+  their own fonts. {% include since.html v="0.33.0" %}
+- **PDF** uses the note's font only when the note's
+  [slides template](/guide/slides/) sets no font: a template's font wins,
+  and the dialog says so when the note's font is an installed one. {% include since.html v="0.33.0" %}
+
 Word and PDF (and any other format a plugin adds) offer two more choices,
 both **As written** until you change them:
 

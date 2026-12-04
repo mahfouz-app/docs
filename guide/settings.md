@@ -16,8 +16,35 @@ you can hand-edit):
 |---|---|---|
 | Tab size | 2 or 4 spaces | 4 |
 | Color mode | System / Light / Dark | System |
-| Font | Serif / Sans-serif / Monospace | Serif |
+| Font | A style (Serif / Sans-serif / Monospace) or an installed font {% include since.html v="0.33.0" %} ([below](#font)) | Serif |
 | Line numbers | Shown / Hidden | Hidden |
+
+### Font {% include since.html v="0.33.0" %} {#font}
+
+**Settings → General → Font** is one dropdown. Its **Styles** are Serif,
+Sans-serif and Monospace. In Mahfouz for Mac it also lists your
+**Installed fonts**, each shown in its own face, with a search box at the
+top. A line of sample text under the field shows the font you chose.
+
+When you pick an installed font, a fallback style appears under the field:
+**If Charter isn't installed, use** Serif, Sans-serif or Monospace. The
+fallback is used on a computer that doesn't have the font and on
+[published pages](/guide/publishing/#how-a-published-page-looks), which
+never load your installed fonts. Picking a style again removes the named
+font.
+
+The setting is stored in `.config/settings.md` as `editor_font` (the style)
+and `editor_font_family` (the named font), so every computer that opens the
+vault gets the same choice. A computer without the font shows **Not
+installed here, showing Serif** (or whichever fallback you chose).
+
+In the web app and in Mahfouz for Windows and Linux, the dropdown offers
+the styles only: the installed-fonts list says **Installed fonts are
+chosen in Mahfouz for Mac.** A font chosen on a Mac stays as it is, shown
+as **Chosen on a Mac; shown as Serif here**, until you pick something else.
+
+A note can use its own font: see the [Font attribute](/guide/attributes/)
+and the toolbar's [Font menu](/guide/toolbar/).
 
 A single note can be shown Light or Dark whatever the Color mode, from the
 **Appearance** button in its [bottom bar](/guide/toolbar/#the-bottom-bar).
