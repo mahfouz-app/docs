@@ -154,13 +154,16 @@ $$
 
 ## Table
 
-Its columns are aligned left, center and right. In Preview, click a grip for a row's or column's menu, including Align left, center and right.
+Its columns are aligned left, center and right. In Preview, click a grip for a row's or column's menu, including Align left, center and right. A cell's bold, italic, strikethrough, `code`, links and images render; their Markdown comes back while you edit the cell.
 
 | Feature | Mode | Status |
 |:---|:---:|---:|
-| Code blocks | Preview | Done |
-| Math | Both | Done |
-| Tables | Preview | Done |
+| Code blocks | Preview | **Done** |
+| Math | *Both* | Done |
+| Tables | Preview | ~~Planned~~ Done |
+| `inline code` | Source | Done |
+| [Links](https://mahfouz.app) | Preview | Done |
+| Images | ![Team](/files/sample.jpg) | Done |
 
 ## Media
 
