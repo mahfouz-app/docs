@@ -37,7 +37,9 @@ what goes public:
 - **Links to other notes** link to those notes' pages when they're
   published, and appear as plain text otherwise (see
   [Links between published notes](#links-between-published-notes)).
-- **Your vault's settings** (`.config/`) are never sent.
+- **Your vault's settings** (`.config/`) are never sent, except a
+  [custom theme](/guide/custom-domains/#custom-themes)'s CSS and logo
+  when the page uses one. The dialog lists those files too. {% include since.html v="0.33.0" %}
 - **Note IDs**: when a [database view](/guide/databases/#publishing) on
   the page shows **Note ID**, the dialog warns that the ids reveal when
   each row was created. **Page settings** warns the same way. Hide Note ID
@@ -225,8 +227,10 @@ See [Custom domains](/guide/custom-domains/).
 A published page looks like the note does in the editor's
 [Preview mode](/guide/editor/):
 
-- **Always light.** The page has a white background by default, whatever
-  the reader's dark-mode setting is.
+- **Light or dark, by theme.** With the Default and Essay themes, the page
+  has a white background, whatever the reader's dark-mode setting is. Docs
+  and Journal follow the reader's light or dark setting, and Mono is always
+  dark (see [Themes](#themes)). {% include since.html v="0.33.0" %}
 - **The same typography** as Preview: the same headings, lists, task
   checkboxes, tables, quotes and highlights.
 - **Callouts** (`> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]`,
@@ -267,16 +271,50 @@ time you publish or update it.
 
 ### Themes
 
-A page has one of two themes:
+A page has one of five themes:
 
-- **Default** — the look described above.
-- **Essay** — for long reading: larger serif text in a narrower column, a
+- **Default**: the look described above.
+- **Essay**: for long reading. Larger serif text in a narrower column, a
   centred title, small-caps section headings and quieter quotes. {% include since.html v="0.12.0" %}
+- **Docs**: for documentation. On a [custom domain](/guide/custom-domains/),
+  the site's pages are listed in a sidebar. {% include since.html v="0.33.0" %}
+- **Journal**: for a blog. On a custom domain, the site's home page lists
+  its posts by date (see [Journal sites](/guide/custom-domains/#journal-sites)). {% include since.html v="0.33.0" %}
+- **Mono**: monospace text on a dark background. {% include since.html v="0.33.0" %}
 
-Choose it in the publish dialog or in **Page settings…**. The theme is
-stored as the note's `page_theme` attribute (`page_theme: essay`), so you
-can also set it in the Attributes panel; **Default** removes the attribute.
-The note's own colours and font still apply on top of either theme.
+Choose the theme in the publish dialog or in **Page settings…**. Each theme
+is a card in a gallery, with a small preview and a line about what it's
+for. {% include since.html v="0.33.0" %} The theme is stored as the note's `page_theme` attribute
+(`page_theme: essay`), so you can also set it in the Attributes panel. The
+note's own colours and font still apply on top of any theme.
+
+#### Inherit {% include since.html v="0.33.0" %} {#inherit}
+
+The gallery's first card, **Inherit**, gives the page no theme of its own.
+It takes the theme of the nearest published note above it that has one,
+so a parent's theme reaches all its child pages. When no published note
+above it has a theme, it takes the vault's default (below). The card says
+where the theme comes from, such as **Docs, from "Handbook"** or **Essay,
+the vault's default**.
+
+Inherit is what a note without a `page_theme` attribute gets: choosing it
+removes the attribute. When you change the theme of a parent page, the
+pages that inherit it change with it, without being updated.
+
+#### The vault's default theme {% include since.html v="0.33.0" %} {#default-theme}
+
+**Vault Settings → Publishing → Default page theme** is the theme for pages
+that have no theme of their own and none above them. Pages kept up to date
+get the new theme at once. Other pages that use it show as out of date
+until you update them. The default is stored in the vault's
+`.config/settings.md` as `page_theme`, so everyone with the vault gets
+the same one.
+
+#### Custom themes {% include since.html v="0.33.0" %} {#custom-themes}
+
+On a paid plan, a site on a custom domain can also use a theme of your own:
+your CSS, colour and logo on top of one of the five themes above. See
+[Custom themes](/guide/custom-domains/#custom-themes).
 
 ### Diagrams {#diagrams}
 
