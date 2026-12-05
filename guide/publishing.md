@@ -112,12 +112,17 @@ Choosing **Indexed** asks you to confirm. Search engines may keep a copy of
 an indexed page for a while after you make it unlisted again.
 
 Indexed pages need a GitHub account that's at least a week old, and you can
-have up to 20 at a time. If a page can't be made indexed when you publish
-it, it's published unlisted, and the notification says why.
+have up to 20 at a time.
+
+A new page starts with the visibility you choose. {% include since.html v="0.33.0" %} It can't be more
+public than Mahfouz allows: if the choice is refused, nothing is
+published, and the notification says why. Indexed is the one exception:
+if you reach the 20 indexed pages as it's published, the page is published
+unlisted instead, and the notification says so.
 
 Updating a page keeps its visibility. Unpublishing it and publishing it
-again starts it unlisted, at the same address (or Members, in an
-organization's vault {% include since.html v="0.33.0" %}).
+again starts it as you choose in the publish dialog (by default unlisted,
+or Members in an organization's vault {% include since.html v="0.33.0" %}), at the same address.
 
 ### Members-only pages {% include since.html v="0.33.0" %} {#members}
 
@@ -129,13 +134,19 @@ never list it.
 
 **Choosing it.** In the publish dialog and in **Page settings**, choose
 **Members**. In a vault that's connected to an organization, Members is
-selected first, and a new page starts as a members page. Elsewhere it's
-offered too, but needs a [Pro or Max plan](/guide/plan/): a members page
-is still read only by the people GitHub lets read the repository.
+selected first. Elsewhere it's offered too, but needs a
+[Pro or Max plan](/guide/plan/): a members page is still read only by the
+people GitHub lets read the repository. The page starts as you choose; if
+that visibility can't be given, nothing is published, and Mahfouz says
+why. If Mahfouz can't check the vault's organization, nothing is selected,
+and a page left unchosen starts as the vault's default.
 
 **Who can change it.** In an organization's vault, making a members page
 Unlisted or Indexed takes **Publish** access on that vault in the
-organization; push access on GitHub alone isn't enough. If the vault is no
+organization; push access on GitHub alone isn't enough. Mahfouz asks
+before it makes a members page Unlisted or Indexed. Publishing a new page
+Unlisted or Indexed in an organization's vault takes the same access;
+without it, nothing is published. If the vault is no
 longer connected, or the organization's plan has lapsed, it takes admin
 access to the repository on GitHub instead. Pages that were already public
 when a vault was connected stay public.
@@ -178,8 +189,8 @@ own, and **Manage…** shows its status. See
 [Custom domains](/guide/custom-domains/).
 
 **Settings → Published pages** also has **Make indexed** or **Make
-unlisted** next to each page. A members page shows **Members** there
-instead {% include since.html v="0.33.0" %}: change it in **Page settings**.
+unlisted** next to each page. A members page offers **Make unlisted**, which asks
+first {% include since.html v="0.33.0" %}.
 
 ## Keeping the page up to date
 
@@ -249,6 +260,8 @@ notes of "Trip notes"…**). {% include since.html v="0.21.0" %}
   Mahfouz. Each is published on the first commit after it has a title, and a
   notification gives its link.
 - The parent's page and every child page follow your edits. {% include since.html v="0.21.0" %}
+- The child notes published along with a page start with the visibility
+  chosen for it. {% include since.html v="0.33.0" %}
 - A [disk-only note](/guide/history/#auto-commit-and-disk-only-notes) isn't
   published, and neither is a note you pull from a collaborator until you
   change it yourself.
