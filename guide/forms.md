@@ -226,6 +226,11 @@ When you delete a row whose file is kept on the server, the file is deleted
 - Publishing a form past your plan's number of live forms is refused.
 - Past your storage for kept files, a form that keeps files on the server
   closes.
+- A form can't be on a [members-only page](/guide/publishing/#members).
+  In an [organization's](/guide/organizations/) vault, where new pages
+  start as members pages, a note with a form is published Unlisted
+  instead, if you're allowed to make the vault's pages public.
+  {% include since.html v="0.33.0" %}
 
 See [Plans & billing](/guide/plan/).
 

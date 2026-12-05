@@ -142,6 +142,37 @@ domains** show the domain's status:
 A note under the site's home page can have a domain of its own. Its pages
 are then served on that domain only, not on the outer site.
 
+## Members pages on a site {% include since.html v="0.33.0" %} {#members-pages}
+
+A [members page](/guide/publishing/#members) under the site's home page is
+on the site too, for the same readers as on m.mahfouz.page:
+
+- **Its address is its page id**, not its title, such as
+  `docs.example.com/ab3de7fgh2`, so no members page's title shows in an
+  address anyone can see. A public page under a members page carries that
+  id in its path. Making a page Members moves it to its id address, and
+  its old address no longer leads to it.
+- **Readers sign in.** Signed out, a reader sees the sign-in page, which
+  names your domain. Signed in without access, they see that they can't
+  open the page, which names the organization so they know whom to ask.
+  The bar on the page shows the reader's name, never their email.
+- **Continue to your domain, once.** The first time a reader who's already
+  signed in to Mahfouz opens a members page on your domain, Mahfouz asks
+  **Continue to docs.example.com?**, saying the domain will see their name,
+  not their email, and only the pages published there. They click
+  **Continue**, or **Use another account**. They aren't asked again for
+  that domain while they stay signed in to Mahfouz on that browser. This
+  keeps a domain's owner from signing visitors in without their say. If
+  the domain is connected again, by anyone, readers are asked again.
+- **Signing in on your domain reaches only that domain's pages**: not
+  other sites, not m.mahfouz.page, and not the reader's vaults.
+- A members page's p.mahfouz.app address takes readers to m.mahfouz.page,
+  not to your domain.
+
+Search engines never see members pages: the site's sitemap lists only its
+Indexed pages, and the site's name comes from the home page only while the
+home page is public.
+
 ## How a site looks {% include since.html v="0.33.0" %} {#how-a-site-looks}
 
 Each page on the site is drawn with its [theme](/guide/publishing/#themes),
