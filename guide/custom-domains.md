@@ -244,8 +244,9 @@ publishing again. See [Plans & billing](/guide/plan/).
 1. Open **Vault Settings → Publishing**, and under **Custom themes** click
    **New theme…**.
 2. Give it a name, and choose the built-in theme it's **Based on**.
-3. Optionally choose an **Accent** colour, a **Logo** and your **CSS**
-   (below).
+3. Optionally choose an **Accent** colour, a **Logo**,
+   [**Fonts**](#theme-fonts) {% include since.html v="0.33.0" %} and your
+   **CSS** (below).
 4. Click **Save**.
 
 The theme then appears in the gallery in the publish dialog, in **Page
@@ -268,6 +269,39 @@ date are updated at once; other pages that use it show as out of date.
   before the site's title in the header. It must be in the vault's
   `files/` folder. **Upload…** copies an image there when you save.
 
+### Fonts {% include since.html v="0.33.0" %} {#theme-fonts}
+
+Under **Fonts**, a theme can set three fonts:
+
+- **Body**: the font of the page's text.
+- **Headings**: the font of its headings. Left empty, headings use the body
+  font.
+- **Code**: the font of code. Left empty, code keeps the base theme's
+  monospace font.
+
+Each is either the name of a [Google Fonts](https://fonts.google.com)
+family, such as `Inter`, or a `.woff2` font file of up to 1 MB in the
+vault's `files/` folder, such as `/files/brand.woff2`. **Choose file…**
+picks a font file and copies it into `files/` when you save the theme.
+
+- **Only `.woff2` files.** Convert a `.ttf` or `.otf` font to `.woff2`
+  first. A variable font works across all its weights.
+- **Custom domains only.** Like the rest of the theme, the fonts show only
+  on a custom-domain site, on a plan that has custom themes. Anywhere else
+  the page uses its base theme's fonts.
+- **A note's own font wins.** A note with its own **Font** keeps it, over
+  the theme's body font.
+
+**Google Fonts load from Google.** When someone opens your site, their
+browser fetches a Google font from Google's servers, so Google sees their IP
+address. To keep your readers' browsers from contacting Google, use a
+`.woff2` file from your vault instead. The dialog and the publish dialog say
+when a theme uses a Google font.
+
+The theme's CSS can use the fonts too: `var(--font)` is the body font,
+`var(--heading-font)` the headings' and `var(--mono)` the code font. The
+font faces themselves are named `mf-body`, `mf-heading` and `mf-code`.
+
 ### The CSS
 
 The CSS changes how the site's pages look. You can style anything on the
@@ -276,7 +310,8 @@ page, including the header (`.site-header`), the navigation and the text
 
 - **No images or other files.** `url()`, quoted strings, `@import`,
   `@font-face` and every other at-rule are refused. The only image a theme
-  can have is its logo.
+  can have is its logo, and its only fonts are its
+  [Fonts](#theme-fonts) {% include since.html v="0.33.0" %}.
 - **`@media` works**, for example to change the layout on narrow screens.
 - **No `!important`.** A note's own colours and font still win over the
   theme.
@@ -302,6 +337,9 @@ logo, and its CSS. For example, `.config/themes/acme.md`:
 | based_on | docs |
 | accent | #2563eb |
 | logo | /files/acme-logo.svg |
+| font | /files/acme-sans.woff2 |
+| heading_font | Fraunces |
+| code_font | /files/acme-mono.woff2 |
 
 ```css
 .site-header { border-bottom: 2px solid #2563eb; }
@@ -312,13 +350,18 @@ logo, and its CSS. For example, `.config/themes/acme.md`:
 ```
 ````
 
-`based_on` is required; `accent` and `logo` are optional. The file's name is
+`based_on` is required; `accent` and `logo` are optional. So are `font`,
+`heading_font` and `code_font` {% include since.html v="0.33.0" %}, the
+theme's [fonts](#theme-fonts): a Google Fonts name or a `/files/` path to a
+`.woff2` file. The file's name is
 the theme's id, and it doesn't change when you rename the theme. A note that
 uses the theme has `page_theme: custom:acme`. If a file can't be read as a
 theme, Vault Settings lists it with the reason and a **Delete** button.
 
 When you publish a page with a custom theme, its CSS and logo are sent with
-it, and the publish dialog lists them. Nothing else in `.config/` is sent.
+it, and the publish dialog lists them. So are its font files
+{% include since.html v="0.33.0" %}; a Google font isn't sent, and the
+dialog says which part of the page uses one. Nothing else in `.config/` is sent.
 
 ### Delete a theme
 
