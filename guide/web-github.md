@@ -29,6 +29,11 @@ every browser session and revoke Mahfouz's GitHub authorization, use
 disconnects [external agents](/guide/external-agents/) connected through the
 web.
 
+{% include since.html v="0.33.0" %} You can also sign in with Google or
+Microsoft (see [Signing in](/guide/account/#signing-in)). That's enough to
+open the vaults an [organization](/guide/organizations/) gives you, but not
+your own GitHub repositories.
+
 ## Opening a GitHub repository
 
 In [Choose a vault](/guide/vaults/#choosing-a-vault), on first run or from
@@ -47,6 +52,10 @@ on GitHub instead, see [New vault on GitHub](/guide/vaults/#new-vault-on-github)
    **Switch to it** instead of a second copy. A repository encrypted with
    git-crypt is dimmed and can't be picked: the web can't decrypt it (see
    [Encrypted vaults](/guide/encryption/)).
+   {% include since.html v="0.33.0" %} The vaults an
+   [organization](/guide/organizations/) gives you are listed under **Your
+   organization's vaults**, and open without a GitHub sign-in (see
+   [Editing without GitHub](/guide/organizations/#editing-without-github)).
 3. The size beside each repository is GitHub's estimate. Above 250 MB,
    Mahfouz warns that the clone may take a long time and fill that much of
    the browser's storage. Click **Clone** and keep the tab open until it

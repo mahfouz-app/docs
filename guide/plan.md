@@ -20,11 +20,17 @@ Mahfouz is open are free, and so is one custom domain. The paid plans add:
 | "Published with Mahfouz" on [published pages](/guide/publishing/#the-pages-footer) | Shown | Hidden | Hidden |
 | [Custom themes](/guide/custom-domains/#custom-themes) on custom domains {% include since.html v="0.33.0" %} | — | Yes | Yes |
 | [Workflows](/guide/workflows/) {% include since.html v="0.32.0" %} | — | Yes | Yes |
+| [Members-only pages](/guide/publishing/#members) {% include since.html v="0.33.0" %} | — | Yes | Yes |
 | Support | Community | Email | Priority |
 
 [Pricing](/pricing/) lists the prices. A plan belongs to your Mahfouz
 account, not to a vault or a device: it's the same in every browser and in
 the desktop app.
+
+{% include since.html v="0.33.0" %} A team pays for its members through an
+[organization](/guide/organizations/) instead, billed per seat and free up
+to 3 members (see [Seats and billing](/guide/organizations/#seats)). Its
+vaults get members-only pages whatever plan their publishers are on.
 
 ## Settings → Plan
 
