@@ -107,9 +107,12 @@ your account](#delete-your-account).
 can't be undone.
 
 - **On the web**, click **Delete account…**. Mahfouz lists what goes, then
-  asks you to sign in to GitHub again if your last sign-in was more than
-  ten minutes ago. Back from GitHub, the dialog opens again: type your
-  GitHub login and click **Delete account**.
+  asks you to sign in again if your last sign-in was more than ten minutes
+  ago. Back from signing in, the dialog opens again. Type what it asks for,
+  then click **Delete account**:
+  - signed in with GitHub, your GitHub login;
+  - signed in with Google or Microsoft, the verified email of the account
+    you signed in with {% include since.html v="0.33.0" %}.
 - **In the desktop app**, click **Delete on the web**. It opens Mahfouz on
   the web at Settings → Account, where you confirm it.
 
