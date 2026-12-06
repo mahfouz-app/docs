@@ -13,6 +13,9 @@ private: only that note and its images are sent.
 To share a note with chosen people instead, who can then comment on it or
 edit it with you, see [Sharing a note with people](/guide/sharing/) {% include since.html v="0.16.0" %}.
 
+To publish a page only your team can read, make it a
+[members-only page](#members) {% include since.html v="0.33.0" %}.
+
 To collect responses from the people who read a page, publish a note
 that holds a form. See [Forms](/guide/forms/) {% include since.html v="0.32.0" %}.
 
@@ -100,16 +103,79 @@ A page is either:
   search engines are asked not to list it.
 - **Indexed** — listed in p.mahfouz.app's sitemap, so it can appear in
   search results. That can take a day or more.
+- **Members** {% include since.html v="0.33.0" %} — only the members of an
+  [organization](/guide/organizations/) with access to the vault, and the
+  people GitHub lets read its repository, after they sign in. See
+  [Members-only pages](#members).
 
 Choosing **Indexed** asks you to confirm. Search engines may keep a copy of
 an indexed page for a while after you make it unlisted again.
 
 Indexed pages need a GitHub account that's at least a week old, and you can
-have up to 20 at a time. If a page can't be made indexed when you publish
-it, it's published unlisted, and the notification says why.
+have up to 20 at a time.
+
+A new page starts with the visibility you choose. {% include since.html v="0.33.0" %} It can't be more
+public than Mahfouz allows: if the choice is refused, nothing is
+published, and the notification says why. Indexed is the one exception:
+if you reach the 20 indexed pages as it's published, the page is published
+unlisted instead, and the notification says so.
 
 Updating a page keeps its visibility. Unpublishing it and publishing it
-again starts it unlisted, at the same address.
+again starts it as you choose in the publish dialog (by default unlisted,
+or Members in an organization's vault {% include since.html v="0.33.0" %}), at the same address.
+
+### Members-only pages {% include since.html v="0.33.0" %} {#members}
+
+A members page is for your team: the members of the
+[organization](/guide/organizations/) whose vault it's published from who
+have **Read**, **Edit** or **Publish** on that vault, and anyone GitHub lets
+read the vault's repository. Nobody else can read it, and search engines
+never list it.
+
+**Choosing it.** In the publish dialog and in **Page settings**, choose
+**Members**. In a vault that's connected to an organization, Members is
+selected first. Elsewhere it's offered too, but needs a
+[Pro or Max plan](/guide/plan/): a members page is still read only by the
+people GitHub lets read the repository. The page starts as you choose; if
+that visibility can't be given, nothing is published, and Mahfouz says
+why. If Mahfouz can't check the vault's organization, nothing is selected,
+and a page left unchosen starts as the vault's default.
+
+**Who can change it.** In an organization's vault, making a members page
+Unlisted or Indexed takes **Publish** access on that vault in the
+organization; push access on GitHub alone isn't enough. Mahfouz asks
+before it makes a members page Unlisted or Indexed. Publishing a new page
+Unlisted or Indexed in an organization's vault takes the same access;
+without it, nothing is published. If the vault is no
+longer connected, or the organization's plan has lapsed, it takes admin
+access to the repository on GitHub instead. Pages that were already public
+when a vault was connected stay public.
+
+**Forms.** A members page can't hold a [form](/guide/forms/): publish a
+note with a form as Unlisted or Indexed.
+
+**Reading one.** A members page lives at `m.mahfouz.page`, at the same
+path its p.mahfouz.app address would have; that address takes readers
+there.
+
+- **Signed out**, the reader sees **Sign in to read this page**, with
+  **Continue with Google**, **Continue with Microsoft** and **Continue with
+  GitHub**. They sign in with the account the organization invited, and
+  the page opens.
+- **Signed in, with access**, they see the page with a thin bar showing
+  who's signed in, and **Sign out**.
+- **Signed in, without access**, they see **You can't open this page**:
+  nothing about the page, not even its title, and the same answer as for a
+  page that doesn't exist. **Use another account** lets them sign in
+  another way. If their account has GitHub but they signed in with Google
+  or Microsoft, the page says to sign in with GitHub.
+
+A reader who's already signed in to Mahfouz on that browser, in the web
+app or on another members page, is signed in with one click. Someone who
+loses access can still open the page for up to a minute.
+
+On a [custom domain](/guide/custom-domains/#members-pages), members pages
+are served on the domain, the same way.
 
 ## Page settings
 
@@ -123,7 +189,8 @@ own, and **Manage…** shows its status. See
 [Custom domains](/guide/custom-domains/).
 
 **Settings → Published pages** also has **Make indexed** or **Make
-unlisted** next to each page.
+unlisted** next to each page. A members page offers **Make unlisted**, which asks
+first {% include since.html v="0.33.0" %}.
 
 ## Keeping the page up to date
 
@@ -193,6 +260,8 @@ notes of "Trip notes"…**). {% include since.html v="0.21.0" %}
   Mahfouz. Each is published on the first commit after it has a title, and a
   notification gives its link.
 - The parent's page and every child page follow your edits. {% include since.html v="0.21.0" %}
+- The child notes published along with a page start with the visibility
+  chosen for it. {% include since.html v="0.33.0" %}
 - A [disk-only note](/guide/history/#auto-commit-and-disk-only-notes) isn't
   published, and neither is a note you pull from a collaborator until you
   change it yourself.
@@ -347,6 +416,11 @@ A [link to a heading](/guide/links/#link-to-a-heading) goes to that heading
 on the other note's page, and `[[#Heading]]` jumps to the heading on the
 same page. When the heading's text holds a link or math, or another heading
 has the same text, the link opens the page at the top instead. {% include since.html v="0.14.0" %}
+
+{% include since.html v="0.33.0" %} A [members page](#members) links to the
+members pages and the public pages published from the same repository. A
+public page's links to members pages appear as plain text, so a public
+page never leads anyone to one.
 
 ### Link previews and language
 

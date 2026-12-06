@@ -35,6 +35,11 @@ credential helper.
 The sign-in is stored securely in your system keychain on this computer,
 never in your vault.
 
+{% include since.html v="0.33.0" %} The desktop app signs in with GitHub
+only. On the web you can also sign in with Google or Microsoft (see
+[Signing in](/guide/account/#signing-in)), for example to join an
+[organization](/guide/organizations/) without a GitHub account.
+
 ## The account button
 
 The button at the bottom of the left rail, below the notification bell,

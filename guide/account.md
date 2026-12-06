@@ -8,10 +8,56 @@ permalink: /guide/account/
 
 {% include since.html v="0.23.0" %}
 
-You sign in to Mahfouz [with GitHub](/guide/github/), and Mahfouz keeps a
+You sign in to Mahfouz [with GitHub](/guide/github/), or on the web with
+Google or Microsoft {% include since.html v="0.33.0" %}, and Mahfouz keeps a
 Mahfouz account for you: what you publish, share, connect to agents and
 pay for belongs to it. **Settings → Account**, the first section of
 Settings, shows that account.
+
+## Signing in {% include since.html v="0.33.0" %} {#signing-in}
+
+On the web, **Sign in** (in the account menu, or in Choose a vault while
+you're signed out) opens Mahfouz's sign-in page, with **Continue with
+Google**, **Continue with Microsoft** and **Continue with GitHub**. Pick
+one, and you land back where you were. The first time, continuing creates
+your Mahfouz account. You stay signed in on that browser for up to 30
+days. If a provider's sign-in is cancelled or doesn't finish, the page says
+so.
+
+Which one to pick:
+
+- **GitHub** opens your GitHub repositories as vaults, lets you
+  [publish](/guide/publishing/) and connect [agents](/guide/external-agents/),
+  and is the only way to sign in to the desktop app.
+- **Google** or **Microsoft** is enough to join an
+  [organization](/guide/organizations/), open the vaults it gives you on
+  the web and read its [members-only pages](/guide/publishing/#members).
+  Signed in this way, what needs GitHub says so.
+
+Sign in with the account your organization invited: an
+[invite](/guide/organizations/#invite-members) works only for an account
+that uses the address it was sent to. Mahfouz never joins two ways of
+signing in because their emails match; to use more than one, link them
+(below).
+
+## Sign-in methods {% include since.html v="0.33.0" %} {#sign-in-methods}
+
+On the web, **Sign-in methods** in Settings → Account lists Google,
+Microsoft and GitHub, each **Linked** (with its email or GitHub login) or
+**Not linked**:
+
+- **Link** signs in with that provider and adds it to your account, so you
+  can sign in either way. This is also how an account made with Google or
+  Microsoft adds GitHub later. An account has at most one of each kind, and
+  a Google, Microsoft or GitHub account already linked to another Mahfouz
+  account can't be linked to yours.
+- **Unlink** removes one. You can't unlink the only way you sign in, or the
+  one you signed in with this time: sign in another way first. Unlinking
+  signs you out of the other browsers that signed in with it. Unlinking
+  GitHub also disconnects the [agents](/guide/external-agents/) you
+  connected through the web and revokes Mahfouz's GitHub authorization, as
+  [Sign out everywhere](#sign-out-everywhere) does; this browser stays
+  signed in.
 
 ## Who's signed in
 
@@ -61,9 +107,12 @@ your account](#delete-your-account).
 can't be undone.
 
 - **On the web**, click **Delete account…**. Mahfouz lists what goes, then
-  asks you to sign in to GitHub again if your last sign-in was more than
-  ten minutes ago. Back from GitHub, the dialog opens again: type your
-  GitHub login and click **Delete account**.
+  asks you to sign in again if your last sign-in was more than ten minutes
+  ago. Back from signing in, the dialog opens again. Type what it asks for,
+  then click **Delete account**:
+  - signed in with GitHub, your GitHub login;
+  - signed in with Google or Microsoft, the verified email of the account
+    you signed in with {% include since.html v="0.33.0" %}.
 - **In the desktop app**, click **Delete on the web**. It opens Mahfouz on
   the web at Settings → Account, where you confirm it.
 
@@ -77,6 +126,11 @@ Deleting your account:
 - disconnects your [external agents](/guide/external-agents/) and signs
   you out of every browser and the desktop app, revoking Mahfouz's GitHub
   authorization;
+- takes you out of every [organization](/guide/organizations/) you
+  belong to, deleting one no one else has joined
+  {% include since.html v="0.33.0" %}. While you're the last admin of an
+  organization others have joined, the dialog says so and nothing is
+  deleted: make someone else an admin first;
 - deletes your account and its ID.
 
 Your vaults aren't touched: they're your own folders and GitHub
