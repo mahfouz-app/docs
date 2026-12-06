@@ -100,6 +100,33 @@ Vault Settings → **Storage** → **Sync** {% include since.html v="0.19.0" %}:
 - The icon in each vault's Sidebar header shows its current sync state
   (see [The vault icon](#the-vault-icon)).
 
+### Moving a vault to another repository {% include since.html v="0.33.0" %} {#moving-a-vault}
+
+Mahfouz keeps a vault's agents, published pages, shared notes and
+workflows with the vault, not with its repository. When you connect a
+vault to a new, empty GitHub repository, it asks whether to take them
+along: **Move this vault to *owner/name*?**, with what moves (for example,
+"2 agents", "5 published pages").
+
+- **Move** takes them to the new repository. Pages keep their addresses,
+  agents keep working, shared notes save to the new repository and
+  workflows run there.
+- **Not now** moves nothing. Until you move, the vault can't publish from
+  the new repository: Mahfouz says the pages are still with the old one.
+  Vault Settings → **Storage** keeps a **Move…** button under **Agents,
+  pages and workflows** for when you're ready.
+- You need to be an admin of both repositories, the old one and the new
+  one. Mahfouz says which one you're missing.
+- The new repository can't hold another vault's agents or pages. Pick an
+  empty one, or connect back to the old one.
+- A vault an organization holds moves with the organization's own tools,
+  not this way.
+
+The same question comes up after a plugin moves your notes to a new
+private repository, such as [Encrypted vaults](/guide/encryption/).
+Renaming a repository or transferring it on GitHub needs no move: Mahfouz
+follows it.
+
 On the web, GitHub vaults sync differently: see [Syncing](/guide/web-github/#syncing) under
 [Mahfouz on the web](/guide/web/).
 
