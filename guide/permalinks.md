@@ -83,6 +83,26 @@ repository. Restore and Clone always wait for your click.
 - When the browser doesn't have the note, the dialog offers **Open in
   desktop app**. The desktop app looks in its own vaults the same way.
 
+### Open permalinks in the desktop app {% include since.html v="0.33.0" %}
+
+When you click a permalink in another app or site, such as a pull request
+or a chat, Mahfouz on the web first asks **Open this link in the desktop
+app?**
+
+- **Open in browser** opens the link on the web, as described above. Press
+  <kbd>Enter</kbd> to choose it.
+- **Open in desktop app** hands the link to the desktop app, which opens
+  the note. The browser can't tell whether the desktop app is installed, so
+  the page keeps **Open here instead** and **Download Mahfouz**.
+- Tick **Remember my choice in this browser** to skip the question next
+  time. With the desktop app remembered, the page offers **Ask each time**
+  to undo it.
+
+To change the choice later, go to **Settings → General → Open permalinks**
+on the web: **Ask each time**, **In the desktop app** or **In this
+browser**. The choice is stored in this browser only. On a phone or a
+tablet, where there's no desktop app, links always open on the web.
+
 ## For agents
 
 [External](/guide/external-agents/) and [online](/guide/online-agents/)
