@@ -103,6 +103,25 @@ on the web: **Ask each time**, **In the desktop app** or **In this
 browser**. The choice is stored in this browser only. On a phone or a
 tablet, where there's no desktop app, links always open on the web.
 
+### On a Mac, without the browser {% include since.html v="0.33.0" %}
+
+With Mahfouz for desktop installed on a Mac, a permalink clicked in another
+app, such as Mail, Messages, Slack or Safari, opens straight in the desktop
+app. No browser tab opens and nothing asks first. Links on `l.mahfouz.page`
+and on `l.mahfouz.app` both do this.
+
+- macOS decides this before the browser sees the link, so it happens
+  whatever you chose in **Settings → General → Open permalinks** on the web.
+  That setting still applies where macOS hands the link to the browser:
+  in browsers that open such links themselves, such as Chrome and Firefox,
+  and on Windows and Linux.
+- Without the desktop app, the link opens on the web as before.
+- macOS checks a new install in the background, so the first link after
+  installing Mahfouz for desktop may still open in the browser.
+- To open a permalink on the web instead, copy it and paste it into the
+  browser's address bar: a link you type or paste always opens in the
+  browser.
+
 ## For agents
 
 [External](/guide/external-agents/) and [online](/guide/online-agents/)
