@@ -83,6 +83,45 @@ repository. Restore and Clone always wait for your click.
 - When the browser doesn't have the note, the dialog offers **Open in
   desktop app**. The desktop app looks in its own vaults the same way.
 
+### Open permalinks in the desktop app {% include since.html v="0.33.0" %}
+
+When you click a permalink in another app or site, such as a pull request
+or a chat, Mahfouz on the web first asks **Open this link in the desktop
+app?**
+
+- **Open in browser** opens the link on the web, as described above. Press
+  <kbd>Enter</kbd> to choose it.
+- **Open in desktop app** hands the link to the desktop app, which opens
+  the note. The browser can't tell whether the desktop app is installed, so
+  the page keeps **Open here instead** and **Download Mahfouz**.
+- Tick **Remember my choice in this browser** to skip the question next
+  time. With the desktop app remembered, the page offers **Ask each time**
+  to undo it.
+
+To change the choice later, go to **Settings → General → Open permalinks**
+on the web: **Ask each time**, **In the desktop app** or **In this
+browser**. The choice is stored in this browser only. On a phone or a
+tablet, where there's no desktop app, links always open on the web.
+
+### On a Mac, without the browser {% include since.html v="0.33.0" %}
+
+With Mahfouz for desktop installed on a Mac, a permalink clicked in another
+app, such as Mail, Messages, Slack or Safari, opens straight in the desktop
+app. No browser tab opens and nothing asks first. Links on `l.mahfouz.page`
+and on `l.mahfouz.app` both do this.
+
+- macOS decides this before the browser sees the link, so it happens
+  whatever you chose in **Settings → General → Open permalinks** on the web.
+  That setting still applies where macOS hands the link to the browser:
+  in browsers that open such links themselves, such as Chrome and Firefox,
+  and on Windows and Linux.
+- Without the desktop app, the link opens on the web as before.
+- macOS checks a new install in the background, so the first link after
+  installing Mahfouz for desktop may still open in the browser.
+- To open a permalink on the web instead, copy it and paste it into the
+  browser's address bar: a link you type or paste always opens in the
+  browser.
+
 ## For agents
 
 [External](/guide/external-agents/) and [online](/guide/online-agents/)
