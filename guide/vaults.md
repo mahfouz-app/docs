@@ -39,6 +39,9 @@ vault specifically (see [Git sync & remotes](/guide/git/#git-sync--remotes) and
     with what's actually in the folder.
   - **Remove**: **Remove vault…** removes it from the app only; nothing on
     disk is touched.
+
+  A vault on Mahfouz {% include since.html v="0.33.0" %} has its own rows: see
+  [A vault on Mahfouz in Vault Settings](#a-vault-on-mahfouz-in-vault-settings).
 - **New notes**: **File name prefix** {% include since.html v="0.19.0" %}, the text every new note's file name
   in this vault starts with (see [Notes & organization](/guide/notes/)).
   {% include since.html v="0.13.0" %}
@@ -57,6 +60,8 @@ groups:
     (see [New vault on this computer](#new-vault-on-this-computer)).
   - **On GitHub**: a new private repository on GitHub (see
     [New vault on GitHub](#new-vault-on-github)).
+  - **On Mahfouz** {% include since.html v="0.33.0" %}: a vault Mahfouz keeps and syncs for you, no
+    GitHub needed (see [New vault on Mahfouz](#new-vault-on-mahfouz)).
 - **Open existing**
   - **Folder**: a folder of notes you already have, or an empty one.
   - **GitHub repository**: clone a repository you already keep notes in (see
@@ -67,10 +72,10 @@ groups:
 
 What you see depends on where you run Mahfouz:
 
-| | On this computer | On GitHub | Folder | GitHub repository |
-|---|---|---|---|---|
-| Desktop app | Yes | Yes | Yes | Yes {% include since.html v="0.13.0" %} |
-| Web | No | Yes | Chrome, Edge and other Chromium browsers | Yes |
+| | On this computer | On GitHub | On Mahfouz {% include since.html v="0.33.0" %} | Folder | GitHub repository |
+|---|---|---|---|---|---|
+| Desktop app | Yes | Yes | Yes | Yes | Yes {% include since.html v="0.13.0" %} |
+| Web | No | Yes | Yes | Chrome, Edge and other Chromium browsers | Yes |
 
 On the web, **Folder** needs a browser that can open folders on your
 computer (see [Mahfouz on the web](/guide/web/)). A browser that can neither
@@ -196,10 +201,74 @@ and can't reach the new repository yet, Mahfouz says so: click **Open
 installation settings**, give the app access to it, then click **Try
 again**.
 
+## New vault on Mahfouz {% include since.html v="0.33.0" %} {#new-vault-on-mahfouz}
+
+**On Mahfouz** makes a vault that Mahfouz keeps for you and syncs across
+your devices, on the web and the desktop app, with no GitHub account. Its
+history is kept as with any vault, and [agents](/guide/external-agents/),
+[publishing](/guide/publishing/), [workflows](/guide/workflows/) and
+[note sharing](/guide/sharing/) work with it.
+
+1. Sign in, if you aren't: **Continue with Google**, **Continue with
+   Microsoft** or **Continue with GitHub**. Any of them works, on the
+   desktop app too (see [Signing in](/guide/account/#signing-in)).
+2. Name the vault. The name is the vault's name in Mahfouz only: the
+   storage behind it has a name nobody sees, with nothing of yours in it.
+3. On the desktop app, also click **Choose folder…** and pick where its
+   copy on this computer goes. On the web, its copy is kept in the browser's
+   storage.
+4. Click **Create**. Mahfouz makes the vault, then copies it here and opens
+   it on a first note.
+
+The vault is private: only you can open it. Mahfouz keeps it in a private
+GitHub repository that only Mahfouz's own app can reach, in an organization
+Mahfouz owns. It has one owner for now; to work with someone on a note,
+[share the note](/guide/sharing/). For now, sharing a note from a vault on
+Mahfouz and connecting [agents](/guide/external-agents/) to it need a GitHub
+account linked to yours (see [Sign-in methods](/guide/account/#sign-in-methods)).
+
+How many vaults you can have, and how much space each takes, depends on your
+[plan](/guide/plan/). The step says both before you create one, and
+**See plans** opens Settings → Plan when you're at the limit. You can make
+up to five a day.
+
+If the vault was made but copying it here failed, **Try again** copies that
+same vault instead of making another. Closing the window while it's being
+made keeps it: it opens once it's ready.
+
+To open a vault on Mahfouz on another device, sign in with the same account
+there and choose it again.
+
+### A vault on Mahfouz in Vault Settings {#a-vault-on-mahfouz-in-vault-settings}
+
+In **Vault Settings → Storage**:
+
+- **Sync** says **On Mahfouz** instead of a repository, with **Sync now**
+  and no **Disconnect**.
+- **Space** shows how much of your plan's space the vault uses. A full
+  vault keeps saving your changes on this device, but they don't sync until
+  there's room: delete files you don't need, or choose a bigger plan.
+- **Download a copy** saves the vault's notes and files as a .zip. Its
+  history isn't in it; on the desktop app, the vault's folder has it.
+- **Remove vault…** removes this device's copy only. The vault stays on
+  Mahfouz. On the desktop app the folder is kept; on the web the browser's
+  copy is deleted.
+- **Delete vault…** deletes it from Mahfouz. Nobody can open it from then
+  on, on any device, and its notes and their history are deleted for good
+  after 30 days. Download a copy first. Its published pages stay online
+  until you [unpublish](/guide/publishing/) them. On the desktop app, the
+  vault's folder on this computer is kept, with its history.
+
+In **Vault Settings → Collaborators**, a vault on Mahfouz says **Only you**,
+with a link to sharing a note.
+
+Deleting your Mahfouz account deletes your vaults on Mahfouz at once (see
+[Delete your account](/guide/account/#delete-your-account)).
+
 ## A new vault's first note
 
 {% include since.html v="0.13.0" %} A vault you make with **On this
-computer** or **On GitHub** opens on a first note, untitled, with the cursor
+computer**, **On GitHub** or **On Mahfouz** opens on a first note, untitled, with the cursor
 in its title. Nothing is saved until you type in it.
 
 Under its title, a **Next steps** card lists what to try: type <kbd>/</kbd>

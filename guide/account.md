@@ -8,8 +8,8 @@ permalink: /guide/account/
 
 {% include since.html v="0.23.0" %}
 
-You sign in to Mahfouz [with GitHub](/guide/github/), or on the web with
-Google or Microsoft {% include since.html v="0.33.0" %}, and Mahfouz keeps a
+You sign in to Mahfouz [with GitHub](/guide/github/), or with Google or
+Microsoft {% include since.html v="0.33.0" %}, and Mahfouz keeps a
 Mahfouz account for you: what you publish, share, connect to agents and
 pay for belongs to it. **Settings → Account**, the first section of
 Settings, shows that account.
@@ -26,13 +26,32 @@ so.
 
 Which one to pick:
 
-- **GitHub** opens your GitHub repositories as vaults, lets you
-  [publish](/guide/publishing/) and connect [agents](/guide/external-agents/),
-  and is the only way to sign in to the desktop app.
-- **Google** or **Microsoft** is enough to join an
-  [organization](/guide/organizations/), open the vaults it gives you on
-  the web and read its [members-only pages](/guide/publishing/#members).
+- **GitHub** opens your GitHub repositories as vaults, and lets you
+  [publish](/guide/publishing/) from them and connect
+  [agents](/guide/external-agents/) to them.
+- **Google** or **Microsoft** is enough to keep
+  [vaults on Mahfouz](/guide/vaults/#new-vault-on-mahfouz) {% include since.html v="0.33.0" %},
+  join an [organization](/guide/organizations/), open the vaults it gives
+  you and read its [members-only pages](/guide/publishing/#members).
   Signed in this way, what needs GitHub says so.
+
+### On the desktop app {% include since.html v="0.33.0" %} {#signing-in-on-the-desktop-app}
+
+In the desktop app, the account menu's **Sign in** offers the same three:
+
+- **Continue with Google** or **Continue with Microsoft** opens your
+  browser at Mahfouz's sign-in page. Finish signing in there, then come
+  back to the app: it says **Finish signing in in your browser** until you
+  do, and **Cancel** stops waiting. Your sign-in is kept in your system's
+  keychain and lasts 30 days, after which the app asks you to sign in again.
+- **Continue with GitHub** signs in with a code, as before (see
+  [Signing in to GitHub](/guide/github/)).
+
+Signed in with Google or Microsoft, **Link GitHub…** in the account menu
+adds GitHub to your account, with the same code, so the app can open your
+GitHub repositories too. A GitHub account already linked to another Mahfouz
+account can't be linked. **Sign out** ends this app's sign-in on Mahfouz's
+side too.
 
 Sign in with the account your organization invited: an
 [invite](/guide/organizations/#invite-members) works only for an account
@@ -131,9 +150,12 @@ Deleting your account:
   {% include since.html v="0.33.0" %}. While you're the last admin of an
   organization others have joined, the dialog says so and nothing is
   deleted: make someone else an admin first;
+- deletes your [vaults on Mahfouz](/guide/vaults/#new-vault-on-mahfouz)
+  at once, with their notes and history {% include since.html v="0.33.0" %}.
+  The dialog counts them. Their folders on the desktop app are kept;
 - deletes your account and its ID.
 
-Your vaults aren't touched: they're your own folders and GitHub
+Your other vaults aren't touched: they're your own folders and GitHub
 repositories. Stripe keeps your invoices for as long as the law requires.
 If you sign in again later, Mahfouz makes you a new, empty account.
 
