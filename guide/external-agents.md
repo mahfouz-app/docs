@@ -193,7 +193,8 @@ URL instead of a token:
    custom connector in your agent: see
    [Set up your client](/guide/online-agents/#set-up-your-client) for each
    client's steps.
-3. The agent opens a Mahfouz page. Sign in with GitHub if asked, check
+3. The agent opens a Mahfouz page. Sign in if asked, with GitHub, Google
+   or Microsoft {% include since.html v="0.33.0" %}, check
    the app's name and [where access goes](#where-access-goes), and click
    **Allow**. Reading notes,
    databases and tasks is always included. Untick **Propose and make

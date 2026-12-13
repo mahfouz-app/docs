@@ -212,8 +212,9 @@ history is kept as with any vault, and [agents](/guide/external-agents/),
 1. Sign in, if you aren't: **Continue with Google**, **Continue with
    Microsoft** or **Continue with GitHub**. Any of them works, on the
    desktop app too (see [Signing in](/guide/account/#signing-in)).
-2. Name the vault. The name is the vault's name in Mahfouz only: the
-   storage behind it has a name nobody sees, with nothing of yours in it.
+2. Name the vault. Mahfouz keeps the name, and shows it when an agent asks
+   to use the vault. The storage behind it has a name nobody sees, with
+   nothing of yours in it.
 3. On the desktop app, also click **Choose folder…** and pick where its
    copy on this computer goes. On the web, its copy is kept in the browser's
    storage.
@@ -224,8 +225,10 @@ The vault is private: only you can open it. Mahfouz keeps it in a private
 GitHub repository that only Mahfouz's own app can reach, in an organization
 Mahfouz owns. It has one owner for now; to work with someone on a note,
 [share the note](/guide/sharing/). For now, sharing a note from a vault on
-Mahfouz and connecting [agents](/guide/external-agents/) to it need a GitHub
-account linked to yours (see [Sign-in methods](/guide/account/#sign-in-methods)).
+Mahfouz needs a GitHub account linked to yours (see
+[Sign-in methods](/guide/account/#sign-in-methods)).
+[Agents](/guide/online-agents/#vaults-on-mahfouz) don't: you can connect
+one with the account you signed in with. {% include since.html v="0.33.0" %}
 
 How many vaults you can have, and how much space each takes, depends on your
 [plan](/guide/plan/). The step says both before you create one, and
@@ -258,6 +261,9 @@ In **Vault Settings → Storage**:
   after 30 days. Download a copy first. Its published pages stay online
   until you [unpublish](/guide/publishing/) them. On the desktop app, the
   vault's folder on this computer is kept, with its history.
+
+On the desktop app, **Rename…** under **Folder** also renames the vault on
+Mahfouz, so agents see the new name.
 
 In **Vault Settings → Collaborators**, a vault on Mahfouz says **Only you**,
 with a link to sharing a note.
