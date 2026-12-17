@@ -340,6 +340,9 @@ Like sorting and filtering, grouping applies on this device until you choose
 - **New row**, under the last row, or **New** in the toolbar, adds a row:
   type its title and press <kbd>Enter</kbd>. Another
   empty row opens for the next one. A row without a title isn't created.
+  To start new rows from a template, pick one in the database's **⋯** →
+  **New rows use** (see [Database rows from a
+  template](/guide/templates/#database-rows-from-a-template)). {% include since.html v="0.33.0" %}
 - **⋯** at the end of a row offers **Open**, **Open in new tab**, **Open
   linked note** (for a row with relations), and **Delete row**. {% include since.html v="0.16.0" %}
   You can restore a deleted row from Trash.
