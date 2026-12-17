@@ -62,6 +62,9 @@
     - slug: fields
       title: "Fields"
       description: "Type { to pick a field such as {today}, and define your own."
+    - slug: templates
+      title: "Note templates"
+      description: "Start notes from a template, such as a meeting or an interview, or insert one into a note."
     - slug: attributes
       title: "Attributes & the right sidebar"
       description: "Note pills, the right sidebar and per-note attributes."

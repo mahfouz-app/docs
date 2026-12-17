@@ -29,6 +29,9 @@ also opened with a version before 0.13.0, which shows `{name}` as written.
 same name. The Slide number and Slide count types have a value only
 there.
 
+[Note templates](/guide/templates/) fill in fields too, when a note is
+made from one or a template is inserted. {% include since.html v="0.33.0" %}
+
 ## The Fields list
 
 Vault Settings → **Fields** lists the vault's fields, edited in place:

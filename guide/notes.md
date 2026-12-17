@@ -64,7 +64,10 @@ the fields by name: `{today}_{id}_`.
 - **New note**: <kbd>Cmd/Ctrl</kbd><kbd>N</kbd> creates a sibling of whatever's selected;
   <kbd>Cmd/Ctrl</kbd><kbd>Shift</kbd><kbd>N</kbd> creates a child of it; <kbd>Cmd/Ctrl</kbd><kbd>Alt</kbd><kbd>N</kbd> creates a note
   at the parent level. Each vault section also has a `+` button in the
-  Sidebar for "new note here." Hover a note or a folder in the Sidebar for
+  Sidebar that opens a menu: **Blank note** (a new note here), **New
+  folder**, **Templates** (your three most recent, **More templates…** and
+  **Manage templates…**, see [Note templates](/guide/templates/)) and
+  **Database**. {% include since.html v="0.33.0" %} Hover a note or a folder in the Sidebar for
   its own `+` (a new note inside it) and `⋮` (the same menu as a
   right-click). {% include since.html v="0.12.0" %}
 - **Title**: there's no separate title field; a note's title is always
