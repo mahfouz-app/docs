@@ -30,6 +30,9 @@
     - slug: daily-notes
       title: "Daily notes"
       description: "Open today's note in one step: a note for each day in a Daily notes database, with a live list of the day's tasks."
+    - slug: calendar
+      title: "Calendars & meeting notes"
+      description: "Connect Google Calendar or Outlook to see each day's meetings in its daily note, and make a meeting note for any of them."
     - slug: people
       title: "People"
       description: "Keep the people you work with in a People database, mention them with @, assign them tasks, and import or export them as vCards."
