@@ -120,16 +120,17 @@ in such a vault, Mahfouz asks before it writes one.
 
 ## The meeting template {% include since.html v="0.33.0" %} {#the-meeting-template}
 
-Every meeting note in a vault starts from the same template. To change
-it, open **Settings → Calendars** and choose **Edit template**. **Reset to
-default** puts the original back.
+Every meeting note in a vault starts from the vault's **Meeting**
+[note template](/guide/templates/), `.config/templates/meeting.md`. If
+the vault doesn't have one yet, Mahfouz adds the built-in Meeting starter
+the first time you make a meeting note. To change it, open **Settings →
+Calendars** and choose **Edit template**, or edit it in Vault Settings →
+**Templates**. The Meetings database's **New row** uses the same template.
 
-The template is the text that goes under the note's title. The default
-has an **Agenda**, **Notes** and **Action items** section. It's stored in
-the vault as `.config/meeting.md`, so it travels with the vault and every
-collaborator uses the same one.
-
-The template can use these fields, filled in from the event:
+The note's title is always the event's, and the attributes above (Start,
+End, Attendees, Day) win over the template's own. Besides the vault's
+[fields](/guide/fields/), the template can use these, filled in from the
+event:
 
 | Field | Becomes |
 |---|---|
@@ -142,18 +143,17 @@ The template can use these fields, filled in from the event:
 | `{link}` | Its video call link, else a link to the event |
 | `{description}` | The event's description |
 
-It can also use your vault's own [fields](/guide/fields/), such as
-`{today}`. A date field with a format, such as `{date:dddd D MMMM}`, gives
-the meeting's date rather than today's. Where a vault field has the same
-name as one of the fields above, the event's value wins.
+A date field such as `{today}` or `{date:dddd D MMMM}` gives the
+meeting's date rather than today's. Where a vault field has the same name
+as one of the fields above, the event's value wins.
 
 Text from the event is written as plain text: links, tags, mentions and
 formatting in it don't become live in your note.
 
 An event's description can hold dial-in numbers and meeting PINs. If your
 template uses `{description}`, they're written into the note, and
-collaborators on the vault can read them. The default template doesn't
-use it.
+collaborators on the vault can read them. The built-in Meeting template
+doesn't use it.
 
 ## Privacy {% include since.html v="0.33.0" %} {#privacy}
 
