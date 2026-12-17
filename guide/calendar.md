@@ -50,8 +50,9 @@ Choose **Disconnect** on an account's card. Mahfouz deletes its connection,
 and that account's events stop showing. Meeting notes you already made
 stay in your vault.
 
-If an account shows **Reconnect**, its access expired or was removed at
-the provider. Connect it again to see its events.
+If an account shows **Sign in again**, its access expired or was removed at
+the provider; if it shows **Connect again**, calendar access wasn't granted.
+Either button takes you back through the provider to see its events.
 
 ## Events in the day's note {% include since.html v="0.33.0" %} {#events-in-the-days-note}
 
