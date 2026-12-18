@@ -105,6 +105,11 @@ everywhere**: see [Your Mahfouz account](/guide/account/). **Settings → Plan**
 shows your plan and how to upgrade: see [Plans & billing](/guide/plan/).
 {% include since.html v="0.23.0" %}
 
+**Settings → Calendars** connects Google or Outlook calendars, chooses
+which calendars show in your daily notes, and opens the vault's meeting
+template: see [Calendars & meeting notes](/guide/calendar/).
+{% include since.html v="0.33.0" %}
+
 Settings → AI → External agents connects AI apps such as Claude Code and
 claude.ai to your vaults: see [External agents (MCP)](/guide/external-agents/).
 

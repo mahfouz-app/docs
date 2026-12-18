@@ -11,6 +11,10 @@ you ask. Each day gets its own note in a **Daily notes** database, with a
 live list of that day's [tasks](/guide/tasks/) at the top and a place to
 write below it. {% include since.html v="0.20.0" %}
 
+With a [calendar connected](/guide/calendar/), each day's note also shows
+that day's meetings above its tasks, and makes a meeting note for any of
+them. {% include since.html v="0.33.0" %}
+
 ## Today's note {% include since.html v="0.20.0" %} {#todays-note}
 
 Choose **Today's note** in any of these places:
@@ -119,6 +123,15 @@ affected. They stay ordinary code blocks.
   block, assigned to you when you're signed in. It's turned off while
   you're [suggesting](/guide/track-changes/).
 
+### Meetings above the tasks {% include since.html v="0.33.0" %} {#meetings}
+
+Once you [connect a Google or Outlook calendar](/guide/calendar/), the
+block shows the day's events above its tasks: all-day events first, past
+ones dimmed, the current one marked **NOW**, with **Join** for a video
+call and **Meeting note** to make a note for the meeting. Events are read
+from your calendar each time and never written into the note. See
+[Calendars & meeting notes](/guide/calendar/).
+
 ### In any note
 
 The block works in any note, not only in a daily note. To add one, type
@@ -139,3 +152,5 @@ everywhere:
 - The built-in Markdown export, [slides](/guide/slides/) and a
   [live note share](/guide/sharing/) keep the block as written, its
   `day:` line included.
+- Calendar events are never part of the note, so none of these include
+  them. {% include since.html v="0.33.0" %}

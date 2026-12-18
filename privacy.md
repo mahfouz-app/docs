@@ -42,6 +42,7 @@ published pages, published forms and this website, mahfouz.app.
 | [Publish a note](/guide/publishing/) | That one note and its images | A public page, at the link you share |
 | [Publish a form](/guide/forms/) | The form note, its questions and their options, but never the database's name or column names | A public form at `f.mahfouz.page`; the answers people send come back to your vault |
 | [Send feedback](/guide/feedback/) | What you write, plus the app version, operating system and CPU architecture if you leave **Include diagnostics** on, and your GitHub login if you tick **Include my GitHub login** | A public GitHub issue, filed through Mahfouz's server |
+| [Connect a calendar](/guide/calendar/) {% include since.html v="0.33.0" %} | Requests to read your calendar list and events | Google or Microsoft, through Mahfouz's server |
 | [Install a plugin](/guide/plugins/) | Requests for the plugin and its files | The repository it's shared from, and the hosts the plugin lists |
 
 Each of these is off until you turn it on:
@@ -160,6 +161,10 @@ once you use the feature:
   tokens stored as hashes, for up to 30 days or until you revoke it. What
   the agent reads and writes passes through to your open tab and isn't
   stored.
+- **Calendar connections.** If you [connect a calendar](#calendars), the
+  account's ID, email address, calendar names and the tokens that read
+  them, encrypted, until you disconnect it or delete your account. Events
+  aren't stored. {% include since.html v="0.33.0" %}
 - **Your plan.** If you buy Pro or Max, the server keeps your Stripe
   customer ID and subscription ID, your plan, its billing period, its
   status (such as active or past due), when it renews or ends, and the IDs
@@ -196,7 +201,7 @@ once you use the feature:
 Mahfouz's server sets cookies only for signing in, and no others:
 platform.mahfouz.app and api.mahfouz.app each set one that holds your
 session for up to 30 days; platform.mahfouz.app sets one that lasts 10
-minutes while GitHub sign-in completes; and api.mahfouz.app sets one that
+minutes while signing in, or connecting a calendar, completes; and api.mahfouz.app sets one that
 lasts 5 minutes while you're sent to sign in, and one that lasts a minute
 when you sign out. The web app at web.mahfouz.app sets none. Published pages
 set no cookies. This website sets one only if you accept it (below), and
@@ -211,6 +216,55 @@ one cookie with a random id, and the counts are kept for at most 30 days.
 If you reject, or don't choose, nothing is counted.
 
 <p data-cookie-settings hidden><strong>Your choice:</strong> <span data-cookie-choice>Not chosen yet</span>. <a href="#counting-visits" data-cookie-change>Change your cookie choice</a></p>
+
+## Calendars {% include since.html v="0.33.0" %} {#calendars}
+
+You can [connect a Google or Outlook calendar](/guide/calendar/) to see
+each day's meetings in your daily notes. Nothing is connected until you
+choose **Connect** in Settings → Calendars.
+
+- **What Mahfouz reads.** Your list of calendars and the events on the
+  calendars you tick: each event's title, time, location, description,
+  video call link, organizer and attendees (their names, email addresses
+  and replies). Mahfouz asks Google and Microsoft for read-only access
+  (Google's `calendar.calendarlist.readonly` and `calendar.events.readonly`,
+  Microsoft's `Calendars.Read`), plus your account's email address and ID
+  to tell your connected accounts apart. It can't add, change or delete
+  events.
+- **What the server keeps.** For each connected account: its provider, its
+  account ID and email address, the names and colors of its calendars and
+  which ones you ticked, and the tokens that let Mahfouz read them,
+  encrypted. It keeps them so your calendars show on every device where
+  you're signed in to your Mahfouz account.
+- **Events aren't stored.** Events are fetched from Google or Microsoft
+  when a day's note asks for them, passed to your app, and kept in its
+  memory for a few minutes. Mahfouz's server doesn't store them, and they
+  aren't written into your vault.
+- **What reaches your vault.** Only a [meeting
+  note](/guide/calendar/#meeting-notes) you choose to make: the event's
+  title, its start and end, its attendees by `@handle` or name (never by
+  email), a link to the day's note, and whatever else your [meeting
+  template](/guide/calendar/#the-meeting-template) uses. If the template
+  uses the event's description, dial-in numbers and meeting PINs in it are
+  written too. A meeting note is committed like any note, so collaborators
+  on a synced vault can read it.
+- **Where it never goes.** Calendar data is never sent to the AI agent, to
+  external agents, to Datadog in error reports, timings or usage counts,
+  or to anyone else, and it's never used for advertising or to train AI
+  models. Mahfouz's logs record only whether a calendar request worked,
+  never its contents.
+- **Stopping.** **Disconnect** in Settings → Calendars deletes the
+  account's tokens and its calendar list from the server. For Google,
+  Mahfouz also revokes its access with Google. Microsoft has no way for
+  Mahfouz to revoke it: to revoke it there too, remove Mahfouz from your
+  Microsoft account's app permissions. You can also remove Mahfouz's
+  access at any time from your Google or Microsoft account. Deleting your
+  Mahfouz account deletes every calendar connection.
+
+Mahfouz's use and transfer to any other app of information received from
+Google APIs will adhere to the [Google API Services User Data
+Policy](https://developers.google.com/terms/api-services-user-data-policy),
+including the Limited Use requirements.
 
 ## Who else handles data
 
@@ -227,6 +281,11 @@ If you reject, or don't choose, nothing is counted.
 - **GitHub** hosts this website, the app's downloads, feedback issues and
   page reports, and signs you in. It handles data under [GitHub's privacy
   statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
+- **Google** and **Microsoft** supply the events of a calendar you
+  [connect](#calendars), under [Google's privacy
+  policy](https://policies.google.com/privacy) and [Microsoft's privacy
+  statement](https://privacy.microsoft.com/privacystatement).
+  {% include since.html v="0.33.0" %}
 - **Stripe** processes payments for Pro and Max. It holds your email,
   billing address and card, and your invoices, under [Stripe's privacy
   policy](https://stripe.com/privacy). Mahfouz never sees your card number.
@@ -246,7 +305,7 @@ notes. To delete everything Mahfouz's server keeps about you, delete your
 account in Settings → Account on the web ([how](/guide/account/#delete-your-account)).
 That unpublishes your pages (their remaining records included), deletes
 your forms' waiting responses and the files they keep, ends your
-shares and agent connections, cancels your plan and deletes your Stripe
+shares and agent connections, deletes your calendar connections, cancels your plan and deletes your Stripe
 customer, and deletes your account and its ID. It doesn't touch your
 vaults, and Stripe keeps your invoices for as long as the law requires.
 To ask what we hold about you, or to have the remaining record of
