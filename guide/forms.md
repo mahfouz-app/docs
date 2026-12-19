@@ -121,6 +121,12 @@ and its address on a [custom domain](/guide/custom-domains/), open the form
 too. You can also copy the link from the card or from the database's
 **Forms** menu.
 
+When the database is published too, its page shows a button that opens the
+form, or a **Forms** menu when several published forms add rows to it (see
+[Publish a database](/guide/publishing/#publish-a-database)).
+{% include since.html v="0.33.0" %} A form published before 0.33.0 shows
+there once you update its page.
+
 Anyone with the link can send a response. Each visitor goes through
 Cloudflare's bot check (Turnstile) before the response is accepted. The
 form's address is the only place Mahfouz runs a script on a published

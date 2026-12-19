@@ -183,6 +183,10 @@ To change a published page's options later, choose **Page settings…** from
 the note's menu. It has the same **Visibility** and **Theme** choices as the
 publish dialog, and changes the live page right away, without an update.
 
+For a database, **Show** {% include since.html v="0.33.0" %} picks the view
+the page shows, or **All views** (see
+[Publish a database](#publish-a-database)). Saving it updates the page.
+
 **Custom domain** {% include since.html v="0.22.0" %}: for a page published
 with **This note and child notes**, **Set up…** connects a domain of your
 own, and **Manage…** shows its status. See
@@ -290,6 +294,40 @@ A parent published with **This note and child notes** can be served as a
 website on a subdomain you own, such as `docs.example.com`: the parent is
 the home page, and each child page gets an address that follows its title.
 See [Custom domains](/guide/custom-domains/).
+
+## Publish a database {% include since.html v="0.33.0" %} {#publish-a-database}
+
+A published [database](/guide/databases/) shows its rows as a table under
+the note's text. In the publish dialog and **Page settings**, **Show**
+picks what the table holds:
+
+- **A view**: one table of that view's rows, with its columns, sort and
+  filters as saved. A board, gallery, calendar or Gantt view is shown as a
+  table too. With nothing picked, the page shows the first view.
+- **All views**: one table per view, with a tab for each view above them,
+  as in the app's view switcher.
+
+Each table holds up to 100 rows, and says how many it left out. With
+**All views**, the page holds up to 20 views and 1,000 rows in all; a view
+past that says it isn't shown. Rows marked not to publish, disk-only rows
+and people are left out, as in an
+[embedded view](/guide/databases/#publishing). A row's title links to the
+row's page when the row is published from the same repository, and is plain
+text otherwise.
+
+The choice is saved in the database itself, so it follows the view when you
+rename it. If you delete the view the page shows, the page goes back to the
+first view, and the dialog says so.
+
+The table is built each time the page is published or updated, so rows
+added or changed later appear when you next update the page. Editing a row
+doesn't mark the page out of date; changing the database's views or the
+**Show** choice does.
+
+When a [form](/guide/forms/) adds rows to the database and is published,
+the database's page shows a button that opens the form, under its title.
+With several published forms, it shows a **Forms** menu listing them. A
+form published before 0.33.0 appears there once you update the form's page.
 
 ## How a published page looks {% include since.html v="0.12.0" %} {#how-a-published-page-looks}
 
@@ -439,7 +477,8 @@ Changing either attribute marks the page out of date.
 
 Every page is also available as Markdown at its address followed by `.md`,
 for example `https://p.mahfouz.app/trip-notes-ab3de7fgh2.md`. Its images
-point at the published copies.
+point at the published copies. A published database's row titles
+are plain text there. {% include since.html v="0.33.0" %}
 
 ### The page's footer
 
