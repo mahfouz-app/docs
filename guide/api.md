@@ -17,6 +17,37 @@ users need a Pro or Max plan: see [Plans and limits](#plans).
 
 The full description is an OpenAPI 3.1 document at
 [`https://api.mahfouz.app/v1/openapi.json`](https://api.mahfouz.app/v1/openapi.json).
+The same operations are also served at `/v2/`, the version to build new apps on: see
+[Versions](#versions) and the [API reference](/guide/api-reference/)
+{% include since.html v="0.33.0" %}.
+
+## Versions {#versions}
+
+{% include since.html v="0.33.0" %}
+
+Every operation on this page is served at two paths: `/v1/…` and `/v2/…`.
+`GET /v2/vaults/{vault}/databases` is `GET /v1/vaults/{vault}/databases`, and
+so on for every endpoint, `/v2/me` and `/v2/vaults` included. They take the
+same requests and answer the same bodies. Build a new app on `/v2`.
+
+- **Tokens.** Keep authorizing with `resource=https://api.mahfouz.app/v1`.
+  That token works at `/v2` too, so an app that moves needs no new consent.
+- **Errors.** `/v2` answers the same [error envelope](#errors), with one more
+  field, `error`, which always equals `code`.
+- **Request ids.** Every answer carries an `X-Mahfouz-Request-Id` header.
+  Include it when you report a problem, so it can be found in Mahfouz's logs.
+- **The client header.** Mahfouz's own apps send
+  `X-Mahfouz-Client: <web|desktop|server>/<version>` with every request.
+  Integrations don't need to send it.
+- **What changes within a version.** `/v2` can gain operations, fields,
+  error codes and enum values, so ignore what your app doesn't know. A change
+  that removes or renames something, or makes a field required, goes to a new
+  version, never into `/v2`.
+- **`/v1`.** It's frozen: Mahfouz removes it only after announcing a
+  `Sunset` date on this page.
+- **Everything else under `/v2`.** The [API reference](/guide/api-reference/)
+  also lists the operations Mahfouz's own apps call. They carry no stability
+  promise, so don't build on them.
 
 ## Connect an app {#connect}
 
@@ -42,8 +73,8 @@ server as MCP.
    - See [Staying connected](#staying-connected) for how long a connection
      lasts.
 
-A token for the API works only at `/v1/`, and an MCP token works only at
-`/mcp`. Your users see your app under **Settings → Integrations**, where they
+A token for the API works only at `/v1/` and `/v2/` {% include since.html v="0.33.0" %},
+and an MCP token works only at `/mcp`. Your users see your app under **Settings → Integrations**, where they
 can change its repositories or revoke it. **Disconnect all agents** in
 Settings → AI disconnects integrations too.
 

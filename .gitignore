@@ -11,3 +11,7 @@ vendor/
 # Generated at build time from version.json (see .github/workflows/pages.yml).
 # Never commit it.
 _data/release.json
+
+# Fetched at build time from https://api.mahfouz.app/v2/openapi.json (see
+# .github/workflows/pages.yml) for /guide/api-reference/. Never commit it.
+_data/openapi_v2.json
