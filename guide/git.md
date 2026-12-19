@@ -67,6 +67,8 @@ Vault Settings → **Storage** → **Sync** {% include since.html v="0.19.0" %}:
     back, even after a restart. {% include since.html v="0.22.0" %}
 - Once connected, it shows the repository and its sync status.
 - **Sync now**: pulls, then pushes, immediately.
+- **Change location…**: syncs the vault with another repository instead
+  (see [Changing where a vault syncs](#changing-where-a-vault-syncs)). {% include since.html v="0.33.0" %}
 - **Disconnect**: stops syncing with the remote. The vault stays on disk.
 - Once connected, Mahfouz keeps syncing on its own:
   - It pushes about 60 seconds after each commit.
@@ -126,6 +128,72 @@ The same question comes up after a plugin moves your notes to a new
 private repository, such as [Encrypted vaults](/guide/encryption/).
 Renaming a repository or transferring it on GitHub needs no move: Mahfouz
 follows it.
+
+### Changing where a vault syncs {% include since.html v="0.33.0" %} {#changing-where-a-vault-syncs}
+
+A vault that syncs with your own git remote can move to another one:
+another account, another host, or the same repository by SSH instead of
+HTTPS. In Vault Settings → **Storage** → **Sync**, click **Change
+location…** and enter the new URL (`git@…`, `https://…` or `ssh://…`).
+On the web, the new location must be a GitHub repository, as its URL or
+`owner/repo`.
+
+Nothing is pushed or deleted until you confirm with **Change location**.
+
+- If the new location is empty, Mahfouz pushes the vault there.
+- If it already has notes, you choose which copy to keep. The question
+  says whether that copy shares the vault's history, and how many changes
+  each side has that the other doesn't.
+  - Keeping **this computer's copy** sends its changes to the new location.
+  - Keeping **the other copy** replaces this computer's notes with it.
+  - **Cancel** keeps syncing with the old location. Nothing changes.
+- If the new location can't be reached, the vault keeps syncing with the
+  old one.
+- For a GitHub repository, **Move agents, published pages and workflows
+  too** is ticked. They follow the vault to the new repository, so their
+  links and connections keep working (see
+  [Moving a vault to another repository](#moving-a-vault)).
+
+Once it's done, Settings says **Now syncing with** the new location.
+
+### Moving a vault off Mahfouz {% include since.html v="0.33.0" %} {#moving-off-mahfouz}
+
+A vault kept privately by Mahfouz can move to a repository of your own.
+In Vault Settings → **Storage**, click **Move to your own repository…**
+and enter the repository's URL. Two options come ticked:
+
+- **Move agents, published pages and workflows too**: they follow the
+  vault to your repository. Untick it, and when the move lands its agents
+  are disconnected and its published pages are taken down. Outside
+  GitHub they can't follow, and the dialog says they stop.
+- **Delete the copy on Mahfouz**: once the move lands, the copy on
+  Mahfouz is deleted 30 days later and stops counting toward your
+  account's space. Untick it to keep the copy on Mahfouz.
+  There's no option to download or keep it after the move.
+
+If your repository already has notes, you choose which copy to keep, as
+for [Change location](#changing-where-a-vault-syncs). Keep the other
+repository's copy, and the copy on Mahfouz is kept whatever you ticked:
+this computer's notes weren't sent anywhere else.
+
+A card shows the move's progress, step by step:
+
+1. Check the location.
+2. Send the vault's history.
+3. Move agents and pages (or stop them).
+4. Schedule the deletion.
+
+If a step fails, nothing is deleted and the vault keeps syncing as it
+did. A move that stopped after the vault's history was sent can be
+retried.
+
+After the move:
+
+- New commits use your own git name and email.
+- Your other devices are told where the vault moved, and offered
+  **Change location** to follow it.
+
+Moving a vault onto Mahfouz isn't supported yet.
 
 On the web, GitHub vaults sync differently: see [Syncing](/guide/web-github/#syncing) under
 [Mahfouz on the web](/guide/web/).
