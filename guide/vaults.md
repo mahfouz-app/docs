@@ -27,6 +27,11 @@ vault specifically (see [Git sync & remotes](/guide/git/#git-sync--remotes) and
     **Disconnect**. With no remote, **Back up to GitHub…** comes first,
     and a git URL with **Connect** second (see
     [Git sync & remotes](/guide/git/#git-sync--remotes)).
+    **Change location…** syncs it with another repository instead
+    (see [Changing where a vault syncs](/guide/git/#changing-where-a-vault-syncs)),
+    and a vault kept on Mahfouz has **Move to your own repository…** (see
+    [Moving a vault off Mahfouz](/guide/git/#moving-off-mahfouz)).
+    {% include since.html v="0.33.0" %}
   - **Folder**: **Folder name**, with **Rename…**, and **Location**, with
     **Move…**, which opens the system's folder picker and then asks you to
     confirm. A move to another disk is refused: move the folder in
