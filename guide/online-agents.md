@@ -289,6 +289,10 @@ only start local (stdio) servers needs the desktop app instead: see
 
 An agent connected this way appears in Settings → AI → External agents
 marked **Works on GitHub**, with its repositories listed under it.
+{% include since.html v="0.33.0" %} A vault on Mahfouz is listed by its
+name, marked **On Mahfouz**, and an agent that reaches only such vaults is
+marked **Works on Mahfouz**. Signed in with Google or Microsoft, you add
+vaults with **Add vaults**, from your vaults on Mahfouz.
 
 - **Change a level**: pick another level next to the repository. It saves
   at once. If you approved the agent to read only, connect it again to let

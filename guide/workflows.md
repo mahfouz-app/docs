@@ -26,6 +26,9 @@ and **Max** [plans](/guide/plan/).
 - The vault needs a GitHub remote: workflows watch the repository, not
   your computer. See [Git & sync](/guide/git/).
 - You need to be [signed in with GitHub](/guide/github/), on Pro or Max.
+  In your own [vault on Mahfouz](/guide/vaults/#new-vault-on-mahfouz)
+  {% include since.html v="0.33.0" %}, any sign-in works: Google and
+  Microsoft too, with no GitHub step when you turn a workflow on.
 - Workflows run from the repository's default branch. A vault with
   another branch checked out shows **Needs you** on its workflows, and
   nothing turns on from it.
