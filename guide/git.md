@@ -149,8 +149,8 @@ Nothing is pushed or deleted until you confirm with **Change location**.
   - **Cancel** keeps syncing with the old location. Nothing changes.
 - If the new location can't be reached, the vault keeps syncing with the
   old one.
-- For a GitHub repository, **Move agents, published pages and workflows
-  too** is ticked. They follow the vault to the new repository, so their
+- For a GitHub repository, the **Move agents, published pages and
+  workflows too** switch is on. They follow the vault to the new repository, so their
   links and connections keep working (see
   [Moving a vault to another repository](#moving-a-vault)).
 
@@ -160,20 +160,25 @@ Once it's done, Settings says **Now syncing with** the new location.
 
 A vault kept privately by Mahfouz can move to a repository of your own.
 In Vault Settings → **Storage**, click **Move to your own repository…**
-and enter the repository's URL. Two options come ticked:
+and enter your repository's address. On the desktop app that's any
+repository you own, over SSH or HTTPS; on the web, a GitHub repository,
+as its URL or `owner/repo`. An `http://` address is refused, and so is
+one with a password or token in it: your git credentials sign you in.
+
+Two switches come on:
 
 - **Move agents, published pages and workflows too**: they follow the
-  vault to your repository. Untick it, and when the move lands its agents
-  are disconnected and its published pages are taken down. Outside
-  GitHub they can't follow, and the dialog says they stop.
+  vault to your repository. Turn it off, and when the move lands its
+  agents are disconnected and its published pages are taken down.
+  Outside GitHub they can't follow, and the dialog says they stop.
 - **Delete the copy on Mahfouz**: once the move lands, the copy on
   Mahfouz is deleted 30 days later and stops counting toward your
-  account's space. Untick it to keep the copy on Mahfouz.
+  account's space. Turn it off to keep the copy on Mahfouz.
   There's no option to download or keep it after the move.
 
 If your repository already has notes, you choose which copy to keep, as
 for [Change location](#changing-where-a-vault-syncs). Keep the other
-repository's copy, and the copy on Mahfouz is kept whatever you ticked:
+repository's copy, and the copy on Mahfouz is kept whatever you chose:
 this computer's notes weren't sent anywhere else.
 
 A card shows the move's progress, step by step:
@@ -185,7 +190,9 @@ A card shows the move's progress, step by step:
 
 If a step fails, nothing is deleted and the vault keeps syncing as it
 did. A move that stopped after the vault's history was sent can be
-retried.
+retried. Until then, **Storage** says the agents, published pages and
+workflows are still with the vault on Mahfouz, and **Move to your own
+repository…** opens again with your repository filled in.
 
 After the move:
 
