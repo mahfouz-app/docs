@@ -23,6 +23,9 @@ Below is each note's source.
 
 ## A database: Reading list
 
+`publishView: true` publishes every view as a table, with a tab for each
+view. {% include since.html v="0.33.0" %}
+
 `kitchen_sink/reading_list/reading_list.md`
 
 ````markdown

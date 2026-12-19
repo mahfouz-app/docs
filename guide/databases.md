@@ -1316,7 +1316,9 @@ history shows today's rows, not the rows as they were.
 
 ## Publishing
 
-Publishing a database note leaves the block out of the published page.
+Publishing a database note {% include since.html v="0.33.0" %} shows its
+rows as a table of the view you pick, or every view as tabs. See
+[Publish a database](/guide/publishing/#publish-a-database).
 
 Publishing a note with an embedded view, or exporting it to Word or PDF, replaces the
 block with a table of the view's rows, up to 100: titles and the view's
