@@ -144,8 +144,9 @@ Nothing is pushed or deleted until you confirm with **Change location**.
 - If it already has notes, you choose which copy to keep. The question
   says whether that copy shares the vault's history, and how many changes
   each side has that the other doesn't.
-  - Keeping **this computer's copy** sends its changes to the new location.
-  - Keeping **the other copy** replaces this computer's notes with it.
+  - **Keep this computer's** sends its changes to the new location.
+  - **Keep** followed by the other copy's host, such as **Keep GitHub's**,
+    replaces this computer's notes with that copy.
   - **Cancel** keeps syncing with the old location. Nothing changes.
 - If the new location can't be reached, the vault keeps syncing with the
   old one.
@@ -160,9 +161,14 @@ Once it's done, Settings says **Now syncing with** the new location.
 
 A vault kept privately by Mahfouz can move to a repository of your own.
 In Vault Settings → **Storage**, click **Move to your own repository…**
-and enter your repository's address. On the desktop app that's any
-repository you own, over SSH or HTTPS; on the web, a GitHub repository,
-as its URL or `owner/repo`. An `http://` address is refused, and so is
+and enter your repository's address.
+
+Moving a vault off Mahfouz takes a GitHub account. Without one, the
+dialog asks you to link GitHub in Settings → **Account** (or to sign in
+with GitHub, if you're signed out), and **Move** stays off until you do.
+
+On the desktop app the address can be any repository you own, over SSH
+or HTTPS; on the web, a GitHub repository, as its URL or `owner/repo`. An `http://` address is refused, and so is
 one with a password or token in it: your git credentials sign you in.
 
 Two switches come on:
