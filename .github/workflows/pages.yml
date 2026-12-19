@@ -45,6 +45,17 @@ jobs:
       - name: Generate _data/release.json from version.json
         run: cp version.json _data/release.json
 
+      # The API reference (/guide/api-reference/) renders the live /v2
+      # document. A failed fetch leaves the page linking to the JSON instead
+      # of failing the build; no copy is committed.
+      - name: Fetch the API's OpenAPI document into _data/openapi_v2.json
+        run: |
+          if ! curl -fsSL --max-time 30 --retry 2 https://api.mahfouz.app/v2/openapi.json -o _data/openapi_v2.json \
+            || ! ruby -rjson -e 'JSON.parse(File.read("_data/openapi_v2.json")).fetch("paths")'; then
+            echo "::warning::Couldn't fetch the /v2 OpenAPI document; the API reference links to it instead."
+            rm -f _data/openapi_v2.json
+          fi
+
       - name: Build
         run: bundle exec jekyll build
 

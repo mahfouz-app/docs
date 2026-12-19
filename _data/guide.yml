@@ -131,6 +131,9 @@
     - slug: api
       title: "REST API for integrations"
       description: "Connect an app such as Hatchward to your repositories through the Mahfouz REST API: OAuth, endpoints, paging and error codes."
+    - slug: api-reference
+      title: "API reference (v2)"
+      description: "Every operation of the Mahfouz API under /v2, built from its OpenAPI document."
     - slug: quick-look
       title: "Preview notes in Finder"
       description: "Select a Markdown file in Finder and press Space to see it rendered, with Mahfouz's Quick Look preview on macOS."
