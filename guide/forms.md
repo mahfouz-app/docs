@@ -154,7 +154,10 @@ A form can also have its responses added while the app is closed: turn on
 **Settings**. It's off by default. It needs an
 [online agent connection](/guide/online-agents/) with write access to the
 vault's repository, uses your plan's container hours, and commits to the
-repository as you. You turn it on from web.mahfouz.app, and it can't be on
+repository as you. In your own
+[vault on Mahfouz](/guide/vaults/#new-vault-on-mahfouz)
+{% include since.html v="0.33.0" %}, it works when you signed in with
+Google or Microsoft too. You turn it on from web.mahfouz.app, and it can't be on
 for a database you keep [disk-only](/guide/history/#auto-commit-and-disk-only-notes). You get a notification
 when responses are added this way.
 

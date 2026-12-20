@@ -28,8 +28,8 @@ on Free it connects through Mahfouz, and on Pro and Max on GitHub.
 
 1. Add `https://api.mahfouz.app/mcp` to your agent as a custom connector:
    see [Set up your client](#set-up-your-client) for each client's steps.
-2. The agent opens a Mahfouz page on platform.mahfouz.app. Sign in with
-   GitHub if asked, and check
+2. The agent opens a Mahfouz page on platform.mahfouz.app. Sign in if
+   asked, and check
    [where access goes](/guide/external-agents/#where-access-goes) under the
    agent's name. {% include since.html v="0.26.0" %}
 3. Under **Repositories**, choose an access level for each repository the
@@ -40,6 +40,19 @@ on Free it connects through Mahfouz, and on Pro and Max on GitHub.
 The list shows only repositories the Mahfouz GitHub App is installed on.
 To add others, click **Install on more repositories**, choose them on
 GitHub, and come back.
+
+### Vaults on Mahfouz {% include since.html v="0.33.0" %} {#vaults-on-mahfouz}
+
+Your [vaults on Mahfouz](/guide/vaults/#new-vault-on-mahfouz) are listed
+too, by their names, marked **On Mahfouz** with the date you made them.
+They work like repositories here: choose an access level for each.
+
+You don't need GitHub for them. Sign in with **Continue with Google** or
+**Continue with Microsoft**, and the page lists only your vaults on
+Mahfouz, under **Vaults**. Choose a level for each, then click **Allow**:
+there's no GitHub step. With no vault on Mahfouz yet, the page says so,
+with **New vault on Mahfouz ↗**. To give the agent your GitHub
+repositories as well, sign in with GitHub instead.
 
 ### Access levels
 
@@ -276,6 +289,10 @@ only start local (stdio) servers needs the desktop app instead: see
 
 An agent connected this way appears in Settings → AI → External agents
 marked **Works on GitHub**, with its repositories listed under it.
+{% include since.html v="0.33.0" %} A vault on Mahfouz is listed by its
+name, marked **On Mahfouz**, and an agent that reaches only such vaults is
+marked **Works on Mahfouz**. Signed in with Google or Microsoft, you add
+vaults with **Add vaults**, from your vaults on Mahfouz.
 
 - **Change a level**: pick another level next to the repository. It saves
   at once. If you approved the agent to read only, connect it again to let

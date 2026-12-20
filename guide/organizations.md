@@ -207,8 +207,9 @@ does for anyone. Changes to the repository's GitHub Actions workflows
 
 **What still needs GitHub, for now:**
 
-- **The desktop app.** It signs in with GitHub only, so members without
-  GitHub use the web.
+- **The desktop app.** It signs in with Google or Microsoft too
+  {% include since.html v="0.33.0" %}, but opens an organization's vaults
+  only with GitHub, so members without GitHub use the web.
 - **[External agents](/guide/external-agents/) and
   [agents on GitHub](/guide/online-agents/).** An agent can't reach an
   organization's vaults for a member without GitHub; it says so.
