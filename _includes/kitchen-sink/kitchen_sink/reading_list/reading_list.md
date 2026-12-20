@@ -5,6 +5,7 @@ database: custom
 # Reading list
 
 ```database
+publishView: true
 views:
   - type: table
     name: Table
