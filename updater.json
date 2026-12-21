@@ -1,11 +1,11 @@
 {
-  "version": "0.32.0",
+  "version": "0.33.0",
   "notes": "https://mahfouz.app/changelog/",
-  "pub_date": "2026-12-01T00:00:00Z",
+  "pub_date": "2026-12-21T00:00:00Z",
   "platforms": {
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUMVd4Q3F1azNXc2dER0hzM0dtWFp6a1NxNzc4c3QzZUxZZzc5WUc1akxzRFRDVHZWT0REMW5DWmNnQXdFbUh5bnVaaTFDOWU2YmxnSURSQVErSzhUYis0dFV3M29ZMXdvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTU5Mzc2CWZpbGU6TWFoZm91ei5hcHAudGFyLmd6CjRsSWcvQnNUYW1WczRtUlMvei8wVm5ETnRXRUlUd2RLMnNZb3VJSm5OSzhzKzc1ZVo0MlQ0WXFtN2ZqVndmZ0F5RnZ1Z2pnWXdZcUphUmZNamg4K0NnPT0K",
-      "url": "https://github.com/mahfouz-app/homebrew-tap/releases/download/mahfouz-v0.32.0/Mahfouz_0.32.0_aarch64.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUMVd4Q3F1azNXc2l3UDNEWkplaVl0S3E5ZXZKS1NwNGp5d0tEajRBbEpYYjVRc1ZTdE1UeGRYdFNoRGNFdXo4OUtmSy83bUIyTTdXWlVWUHgzT21IcjYrZVJ5OVdSekFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODU1NTAyCWZpbGU6TWFoZm91ei5hcHAudGFyLmd6ClZ6RWNoWUZRZVNpb3RYcVpQWXdTYkRUb0MvbGdRRUVnYlBmWmRjbGxXajZTVlA5MlMrbllqOTFYUWg3THdCdk11OFh5SXBrQ3RHMks2LzArNnlPRUN3PT0K",
+      "url": "https://github.com/mahfouz-app/homebrew-tap/releases/download/mahfouz-v0.33.0/Mahfouz_0.33.0_aarch64.app.tar.gz"
     }
   }
 }
