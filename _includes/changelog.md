@@ -1,4 +1,33 @@
 
+## 0.33.0 (2026-12-21) {#v0.33.0}
+
+### Features
+
+* A published database now shows its rows, as a table of the view you choose or tabs for every view, links rows to their own pages, and offers buttons to its published forms.
+* Change where a vault syncs, or move a vault off Mahfouz to your own repository, from Settings → Storage.
+* Signed in with Google or Microsoft, you can turn workflows on and have form responses added on Mahfouz's servers in your vaults on Mahfouz, and Settings → External agents lists those vaults by name.
+* Connect Google or Outlook Calendar to see your meetings in each day's note and make a meeting note for any of them.
+* Note templates: start notes from templates such as a meeting or an interview, insert one into a note with /template, and set a database's default template for new rows.
+* On a Mac, permalinks clicked in other apps open straight in Mahfouz for desktop, with no browser tab.
+* A permalink opened in the browser can now open in the desktop app, and the browser can remember your choice.
+* Custom page themes can use your own fonts on custom-domain sites: a Google Fonts family or a .woff2 file from your vault, for body text, headings and code.
+* After you connect a vault to a new GitHub repository, Mahfouz offers to move its agents, published pages and workflows there.
+* Fixed "+ View" in a database's view bar sitting lower than the view tabs.
+* Add a vault no longer closes when you click outside it, and New vault on GitHub's Owner menu is styled again.
+* Publish a page for your organization's members only: choose Members in the Publish dialog or Page settings.
+* Published pages get three new themes (Docs, Journal, Mono), pages inherit their parent page's theme or a vault default, and custom-domain sites get a header, navigation, footer, a Journal post list and custom themes with your own CSS and logo.
+* Choose any installed font for your notes; Word and PDF exports use it too.
+* PDF and PowerPoint export now ask whether pages are portrait or landscape.
+* The Export dialog now remembers the choices from your last export, such as writing tags without #.
+
+### Bug fixes
+
+* The sync error icon in Vault Settings → Storage is no longer oversized.
+* An organization vault whose connecting admin left or lost access now pauses members' access until an admin reconnects it.
+* Tabs no longer shrink so far that their titles disappear.
+* Bold, italic, strikethrough, inline code, links and images now show inside table cells in Preview.
+
+
 ## 0.32.0 (2026-12-01) {#v0.32.0}
 
 ### Features
