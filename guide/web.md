@@ -99,8 +99,8 @@ Home shows your notes as a page:
 
 - **Open tabs** come first. Tap one to go to it, or tap its close button
   to close it; **Close all** closes them all. Press and hold a tab for
-  its menu, the same one a tab has on a wider screen, such as **Pin tab**.
-- Then your vaults, [bookmarks](/guide/notes/), the notes tree and
+  its menu, the same one a tab has on a wider screen, such as **Pin**.
+- Then your vaults with their notes, [pinned ones](/guide/notes/) first, and
   **Shared with me**.
 
 The bar at the top of Home holds **Alerts** and **⋯**:
@@ -258,7 +258,7 @@ keyboard down, the field sits where a page's toolbar is.
   contents for “…”** row with how many notes match, then matching
   commands and settings. Tap a command to run it, such as **New note**.
 - **Opened from a note**, the list also has that note's commands, such as
-  **Bookmark** and **Export…**, and they act on that note.
+  **Pin/unpin the active note** and **Export…**, and they act on that note.
 - **Search note contents for “…”** shows the notes whose text matches, on
   the same page, as the [Search tab](/guide/links/#search) does. **‹**
   goes back to the list.

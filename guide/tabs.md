@@ -28,7 +28,11 @@ The window still moves when you drag the empty part of the tab strip.
 
 ## Pin tabs
 
-Right-click a tab and choose **Pin tab** to keep it open. A pinned tab:
+Pin a note to keep its tab open: right-click its tab or its Sidebar row and
+choose **Pin**, or press <kbd>Cmd/Ctrl</kbd><kbd>D</kbd>. The note also moves
+to the [top of its list in the Sidebar](/guide/notes/). {% include since.html v="0.34.0" %}
+A tab that isn't a note, such as Tasks or Search, has **Pin tab**, which only
+keeps the tab open. A pinned tab:
 
 - Shows only its icon, with its title when you hover over it.
 - Stays at the start of the tab strip, before the other tabs.
@@ -39,8 +43,15 @@ Right-click a tab and choose **Pin tab** to keep it open. A pinned tab:
 - Keeps the note it shows. A note you open while a pinned tab is active
   opens in a new tab beside it.
 
-To unpin a tab, right-click it and choose **Unpin tab**. It moves to the
-start of the unpinned tabs.
+To unpin, right-click the tab and choose **Unpin** (**Unpin tab** for a tab
+that isn't a note). It moves to the start of the unpinned tabs.
 
-Pinned tabs and the order of your tabs are saved on this device only. They
+With several vaults, you see the pinned tabs of the vault you're in. When you
+go to a note in another vault, its pinned notes open and the ones of the vault
+you left close, until you go back. {% include since.html v="0.34.0" %}
+
+Drag a pinned tab to reorder your pins; the Sidebar follows the same order.
+{% include since.html v="0.34.0" %}
+
+Pins and the order of your tabs are saved on this device only. They
 aren't part of the vault, so collaborators don't see them.
