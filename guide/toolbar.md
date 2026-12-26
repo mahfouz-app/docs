@@ -62,7 +62,7 @@ Right-aligned at the end of the toolbar:
   right-clicking the note in the Sidebar (minus "Open in new tab" and the
   publish items, which are in the bottom bar):
   **Present**, **Export…**, **New child note**, **New folder**,
-  **Bookmark** / **Remove bookmark**, **Move…**, **Rename**, **Duplicate**,
+  **Pin** / **Unpin** {% include since.html v="0.34.0" %}, **Move…**, **Rename**, **Duplicate**,
   **Copy ›** (**Name**, **Wikilink**, **ID**, and **[Permalink](/guide/permalinks/)** {% include since.html v="0.16.0" %}), **Reveal in Finder**
   (**Reveal in File Explorer** on Windows, **Open Containing Folder** on Linux),
   **Revisions** (opens the note's history in the Details section), and **Delete** (danger). Each

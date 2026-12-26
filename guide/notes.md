@@ -2,7 +2,7 @@
 layout: guide
 title: "Notes & organization"
 since: "0.2.0"
-description: "Create notes, nest them in a tree, and organize them with folders and bookmarks."
+description: "Create notes, nest them in a tree, and organize them with folders and pins."
 permalink: /guide/notes/
 ---
 
@@ -113,14 +113,15 @@ the fields by name: `{today}_{id}_`.
   {% include since.html v="0.22.0" %}, and the grouping, sort and filename-display options.
 - **Reveal in Finder** is called **Reveal in File Explorer** on Windows
   and **Open Containing Folder** on Linux.
-- **Bookmarks**: bookmark a note from its menu (right-click its Sidebar
-  row, or the toolbar's ⋯ menu → **Bookmark**) or with
-  <kbd>Cmd/Ctrl</kbd><kbd>D</kbd>. Each vault lists its bookmarked notes
-  in a **Bookmarks** section above its **Notes** section, which holds the
-  whole tree; a bookmarked note shows in both. Click a section's header to
-  collapse or expand it; Mahfouz remembers that per vault on this device.
-  <kbd>Mod</kbd><kbd>Alt</kbd><kbd>K</kbd> {% include since.html v="0.14.0" %} (Go → Bookmarks) opens and scrolls to
-  the active vault's Bookmarks section. {% include since.html v="0.13.0" %}
+- **Pinned notes** {% include since.html v="0.34.0" %}: pin a note from its menu (right-click its Sidebar
+  row or its tab, or the toolbar's ⋯ menu → **Pin**) or with
+  <kbd>Cmd/Ctrl</kbd><kbd>D</kbd>. It moves to the top of the notes beside
+  it, with a pin at the end of its row, and [its tab stays
+  open](/guide/tabs/#pin-tabs). A note inside another note stays there, at
+  the top of that note's own list. **Unpin** puts it back. Pins are kept on
+  this device: they aren't part of the vault, so collaborators and your
+  other devices don't get them. Pins replace bookmarks: the notes a vault
+  had bookmarked are pinned the first time you open it in this version.
 - **Unimported files**: if you drop a plain `.md` file into the vault
   folder outside Mahfouz (no `id:` in its frontmatter), it shows up right
   away in the Sidebar as a clickable "pending" row, in the folder (or under

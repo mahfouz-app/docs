@@ -34,7 +34,6 @@ Remappable app shortcuts (`.config/settings.md`, `## Shortcuts` table).
 | <kbd>Mod</kbd><kbd>3</kbd> | Go to people {% include since.html v="0.14.0" %} |
 | <kbd>Mod</kbd><kbd>9</kbd> | Show notifications {% include since.html v="0.14.0" %} |
 | <kbd>Mod</kbd><kbd>0</kbd> | Open the account menu {% include since.html v="0.14.0" %} |
-| <kbd>Mod</kbd><kbd>Alt</kbd><kbd>K</kbd> | Go to bookmarks (was <kbd>Mod</kbd><kbd>2</kbd>) {% include since.html v="0.14.0" %} |
 | <kbd>Mod</kbd><kbd>Alt</kbd><kbd>X</kbd> | Go to trash (was <kbd>Mod</kbd><kbd>4</kbd>) {% include since.html v="0.14.0" %} |
 | <kbd>Mod</kbd><kbd>Shift</kbd><kbd>F</kbd> | Open the [Search tab](/guide/links/#search) to search note contents, starting from the Find bar's query or the selection {% include since.html v="0.13.0" %} |
 | <kbd>Mod</kbd><kbd>K</kbd> | Open the [command palette](/guide/command-palette/) |
@@ -70,8 +69,7 @@ Each key belongs to its action, not to a place on the rail: it keeps
 working when you [move or hide](/guide/notes/#rail-pins) the rail item. {% include since.html v="0.15.0" %}
 
 A vault whose `## Shortcuts` table still holds the old default keys
-(<kbd>Mod</kbd><kbd>6</kbd> for tasks, <kbd>Mod</kbd><kbd>2</kbd> for
-bookmarks, <kbd>Mod</kbd><kbd>4</kbd> for trash) gets the new ones. If your
+(<kbd>Mod</kbd><kbd>6</kbd> for tasks, <kbd>Mod</kbd><kbd>4</kbd> for trash) gets the new ones. If your
 vault already gives <kbd>Mod</kbd><kbd>3</kbd>, <kbd>Mod</kbd><kbd>9</kbd> or
 <kbd>Mod</kbd><kbd>0</kbd> to another action, that action keeps it, and Go to
 people, Show notifications or Open the account menu has no key until you give
@@ -113,8 +111,7 @@ the Search tab shares them. Code blocks have their own fold keys, listed under
 
 ## The sidebar from the keyboard {% include since.html v="0.13.0" %} {#the-sidebar-from-the-keyboard}
 
-The sidebar's notes, folders, Bookmarks and Notes headers, and Trash
-entries are one stop when you press <kbd>Tab</kbd>: focus lands on the row of the
+The sidebar's notes, folders and Trash entries are one stop when you press <kbd>Tab</kbd>: focus lands on the row of the
 open note, or on the row you last moved to. Then:
 
 | Key | Action |
@@ -142,7 +139,7 @@ shortcut:
   Tab.
 - **Edit**: the usual editing commands, Find and Replace, Find Selection,
   Find in All Notes {% include since.html v="0.13.0" %}, Command Palette.
-- **Note**: acts on the note in the active tab. It has Bookmark, Auto-commit,
+- **Note**: acts on the note in the active tab. It has Pin {% include since.html v="0.34.0" %}, Auto-commit,
   Rename, Duplicate, Move, the Copy commands (Copy Permalink
   {% include since.html v="0.16.0" %}), Reveal in Finder (or
   File Explorer), Revision History, plugin commands such as Present, and
@@ -150,7 +147,7 @@ shortcut:
 - **View**: the sidebars, Toggle Source/Preview {% include since.html v="0.20.0" %}
   (greyed out when no note editor shows), Line Numbers, Zoom In and Out,
   Stop Presenting.
-- **Go**: All Notes, Bookmarks, Trash, Mind Map, Back, Forward.
+- **Go**: All Notes, Trash, Mind Map, Back, Forward.
 - **Help**: Keyboard Shortcuts, User Guide, Send Feedback.
 
 The keys shown in the menu follow your `## Shortcuts` table: change a
@@ -184,9 +181,8 @@ elsewhere; <kbd>Alt</kbd> is ⌥ on a Mac.
 | Go to people | <kbd>Mod</kbd><kbd>3</kbd> | <kbd>Mod</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>P</kbd> (was <kbd>Mod</kbd><kbd>Alt</kbd><kbd>3</kbd>) {% include since.html v="0.18.0" %} |
 | Show notifications | <kbd>Mod</kbd><kbd>9</kbd> | <kbd>Mod</kbd><kbd>Alt</kbd><kbd>9</kbd> {% include since.html v="0.14.0" %} |
 | Open the account menu | <kbd>Mod</kbd><kbd>0</kbd> | <kbd>Mod</kbd><kbd>Alt</kbd><kbd>0</kbd> {% include since.html v="0.14.0" %} |
-| Go to bookmarks | <kbd>Mod</kbd><kbd>Alt</kbd><kbd>K</kbd> {% include since.html v="0.14.0" %} | <kbd>Mod</kbd><kbd>Alt</kbd><kbd>K</kbd> |
 | Go to trash | <kbd>Mod</kbd><kbd>Alt</kbd><kbd>X</kbd> {% include since.html v="0.14.0" %} | <kbd>Mod</kbd><kbd>Alt</kbd><kbd>X</kbd> |
-| Bookmark the active note | <kbd>Mod</kbd><kbd>D</kbd> | <kbd>Mod</kbd><kbd>Alt</kbd><kbd>S</kbd> |
+| Pin or unpin the active note {% include since.html v="0.34.0" %} | <kbd>Mod</kbd><kbd>D</kbd> | <kbd>Mod</kbd><kbd>Alt</kbd><kbd>S</kbd> |
 | Duplicate the active note | <kbd>Mod</kbd><kbd>Shift</kbd><kbd>D</kbd> | <kbd>Mod</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>D</kbd> |
 | Copy the note's name | <kbd>Mod</kbd><kbd>Shift</kbd><kbd>C</kbd> | <kbd>Mod</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>C</kbd> |
 | Copy the note as a wikilink | <kbd>Mod</kbd><kbd>Shift</kbd><kbd>L</kbd> | <kbd>Mod</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>L</kbd> |

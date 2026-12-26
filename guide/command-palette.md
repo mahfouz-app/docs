@@ -54,10 +54,10 @@ You can also press the **Go to search** key while the palette is open. It closes
 footer names the key, and so does the list when nothing matches in **Commands** or **Settings**. If you
 unbind **Go to search**, the palette doesn't show it. {% include since.html v="0.13.0" %}
 
-Before you type anything, the palette lists your bookmarked notes, in the
-order the sidebar's Bookmarks view shows them (up to 10; pick **Notes** to
+Before you type anything, the palette lists your [pinned notes](/guide/notes/)
+{% include since.html v="0.34.0" %} (up to 10; pick **Notes** to
 see them all). Then come the notes you've opened since you started the app,
-the most recent first, leaving out the ones already listed as bookmarks.
+the most recent first, leaving out the ones already listed as pinned.
 Right after starting, those are the notes in your open tabs. A few
 suggested commands come last. {% include since.html v="0.13.0" %}
 

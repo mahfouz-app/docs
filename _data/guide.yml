@@ -5,7 +5,7 @@
       description: "Create, open and switch between vaults: the folders your notes live in."
     - slug: notes
       title: "Notes & organization"
-      description: "Create notes, nest them in a tree, and organize them with folders and bookmarks."
+      description: "Create notes, nest them in a tree, and organize them with folders and pins."
     - slug: links
       title: "Links, tags & search"
       description: "Link notes with wikilinks, see backlinks, tag notes and search the vault."
