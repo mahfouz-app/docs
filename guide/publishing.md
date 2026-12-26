@@ -76,11 +76,12 @@ redirects to the new one.
 
 ### What isn't published
 
-- **Attributes.** The page shows the note's body only. Some attributes
+- **Attributes.** The page shows the note's body, and its
+  [page image](/guide/notes/#page-images) if it has one. {% include since.html v="0.34.0" %} Some attributes
   change how the page looks or what a shared link shows (see
   [How a published page looks](#how-a-published-page-looks) and
   [Link previews and language](#link-previews-and-language)), but no
-  attribute is shown on the page.
+  attribute's text is shown on the page.
 - **Pending suggestions.** A note with [track changes](/guide/track-changes/)
   is published as it reads with every pending suggestion rejected: the
   original text. Comments, and who wrote them, aren't published.
@@ -364,6 +365,9 @@ apply to the page:
 - **Font**. With no Font attribute, the page uses the vault's editor font
   setting. A page uses a style only: with an installed font chosen, it
   shows that font's fallback style. {% include since.html v="0.33.0" %}
+- **Page image**. A note's [logo or cover](/guide/notes/#page-images) shows
+  above the page's title. On a [custom domain](/guide/custom-domains/), a
+  cover is as wide as the page's text column. {% include since.html v="0.34.0" %}
 - **Heading numbers**. A note with
   [numbered headings](/guide/markdown/#heading-numbers) shows them on its
   page too. {% include since.html v="0.14.0" %}
@@ -463,7 +467,9 @@ page never leads anyone to one.
 ### Link previews and language
 
 When someone shares a page's link, apps that show link previews show its
-title, a description and its first image. The description comes from the
+title, a description and an image: the page's
+[cover](/guide/notes/#page-images) if it has one {% include since.html v="0.34.0" %}, else the first image in
+its text. The description comes from the
 note's first paragraph. To write your own, add a `description`
 [attribute](/guide/attributes/) of up to 300 characters.
 

@@ -1,6 +1,8 @@
 ---
 id: 6258669d01e947aa938cc8403a8d863f
 icon: 🧪
+page_image: files/sample.jpg
+page_image_as: cover
 status: draft
 reviewer: ""
 topic: testing

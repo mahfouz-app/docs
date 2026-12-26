@@ -1,5 +1,7 @@
 ---
 id: 62df52bdb55d6bfcbaa9381ae9c3390e
+page_image: files/sample.jpg
+page_image_as: logo
 ---
 # Reading list form
 

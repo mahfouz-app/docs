@@ -121,6 +121,10 @@ and its address on a [custom domain](/guide/custom-domains/), open the form
 too. You can also copy the link from the card or from the database's
 **Forms** menu.
 
+To put your logo or a photo above the form's title, add a
+[page image](/guide/notes/#page-images) to the form note. Visitors see it on
+the form and after they send it. {% include since.html v="0.34.0" %}
+
 When the database is published too, its page shows a button that opens the
 form, or a **Forms** menu when several published forms add rows to it (see
 [Publish a database](/guide/publishing/#publish-a-database)).
