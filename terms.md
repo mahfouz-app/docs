@@ -140,7 +140,8 @@ believe breaks these rules, and we may report it to the authorities where
 the law requires. Where we can, and where it's safe, we'll tell you why.
 
 To report a published page, use **Report this page** at the bottom of it,
-or open a [page report](https://github.com/mahfouz-app/docs/issues/new?template=report-page.yml).
+or open the [report form](https://f.mahfouz.page/report). You don't need an
+account, and reports aren't public.
 
 ### Copyright complaints
 

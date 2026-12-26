@@ -1,5 +1,6 @@
-# Issue form for reporting a published page (p.mahfouz.app). Every page's
-# footer links here as
+# Issue form for reporting a published page (p.mahfouz.app), publicly. Pages'
+# footers link to the private form (https://f.mahfouz.page/report); this is
+# the fallback it offers while it can't take reports, linked as
 #   https://github.com/mahfouz-app/docs/issues/new?template=report-page.yml&page=<page URL>
 # and GitHub fills the field whose id is `page` from that query parameter.
 name: Report a published page
