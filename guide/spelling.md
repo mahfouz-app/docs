@@ -24,7 +24,7 @@ browsers, pasted text isn't checked.
 
 ## Turning it on or off
 
-Turn **Check spelling** on or off in Settings → General. It's stored on
+Turn **Check spelling** on or off in Settings → Editor {% include since.html v="0.35.0" %}. It's stored on
 this computer only, not in the vault, so it doesn't change anything for
 your collaborators.
 

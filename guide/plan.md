@@ -34,7 +34,7 @@ vaults get members-only pages whatever plan their publishers are on.
 
 ## Settings → Plan
 
-Open **Settings → Plan** (the last section of Settings). You need to be
+Open **Settings → Plan**. You need to be
 [signed in with GitHub](/guide/github/); signed out, the page offers
 **Sign in with GitHub**. It shows:
 

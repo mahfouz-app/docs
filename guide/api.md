@@ -74,9 +74,10 @@ server as MCP.
      lasts.
 
 A token for the API works only at `/v1/` and `/v2/` {% include since.html v="0.33.0" %},
-and an MCP token works only at `/mcp`. Your users see your app under **Settings → Integrations**, where they
-can change its repositories or revoke it. **Disconnect all agents** in
-Settings → AI disconnects integrations too.
+and an MCP token works only at `/mcp`. Your users see your app under
+**Integrations** in **Settings → Agents & apps** {% include since.html v="0.35.0" %}, where they
+can change its repositories or revoke it. **Disconnect all agents** on the
+same page disconnects integrations too.
 
 ### Staying connected {#staying-connected}
 
@@ -100,8 +101,8 @@ disconnects it.
   After 30 days without a refresh, the token request answers
   `invalid_grant`, and the user has to consent again.
 
-A connection also ends when the user revokes your app under **Settings →
-Integrations**, chooses **Disconnect all agents** in Settings → AI, or signs
+A connection also ends when the user revokes your app in **Settings →
+Agents & apps**, chooses **Disconnect all agents** there, or signs
 out everywhere. Your next token request then answers `invalid_grant`, as it
 does after a reused refresh token or 30 idle days, and the API answers
 `unauthenticated`. If the user removes Mahfouz's access on GitHub,

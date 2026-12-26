@@ -16,7 +16,7 @@ approval.
 
 ## Connect an agent in the desktop app
 
-1. Open Settings → AI → External agents and turn on **Allow external
+1. Open Settings → Agents & apps {% include since.html v="0.35.0" %} and turn on **Allow external
    agents (MCP)**.
 2. Click **Connect** on the client's card:
    **Claude Code**, **Codex**, **Cursor**, **VS Code**, **Claude Desktop**
@@ -187,7 +187,7 @@ the app open.
 On [web.mahfouz.app](https://web.mahfouz.app), agents connect through a connector
 URL instead of a token:
 
-1. Open Settings → AI → External agents in the browser you use Mahfouz in,
+1. Open Settings → Agents & apps {% include since.html v="0.35.0" %} in the browser you use Mahfouz in,
    and turn on **Allow external agents (MCP)**.
 2. Copy the **Connector URL**, `https://api.mahfouz.app/mcp`, and add it as a
    custom connector in your agent: see
@@ -211,7 +211,7 @@ open.
 To let an agent work with no Mahfouz window or tab open, connect it to
 your GitHub repositories instead: see
 [Agents on GitHub](/guide/online-agents/). That comes with Pro and Max,
-for 2 or 10 repositories: on Free, Settings → AI → External agents on the
+for 2 or 10 repositories: on Free, Settings → Agents & apps on the
 web says
 **Agents can work with Mahfouz closed on Pro and Max. On Free they work while
 Mahfouz is open.**, with **See plans**, and agents connect through the tab as
@@ -248,7 +248,7 @@ The same line is on the page for
 ## Access levels {% include since.html v="0.17.0" %} {#access-levels}
 
 Each client has its own access level in each vault, chosen next to the
-vault in Settings → AI → External agents, as for
+vault in Settings → Agents & apps, as for
 [agents on GitHub](/guide/online-agents/). Each vault row there has an
 **Access:** line and, at **Edit** or **Publish** only, an **Ask before
 changes:** line ([Ask before changes](#ask-before-changes)). {% include since.html v="0.19.0" %}
@@ -274,7 +274,7 @@ Clients connected before access levels keep what they could do at
 
 At **Edit** and **Publish**, each client has its own **Ask before
 changes** setting in each vault, chosen on the line under its access level
-in Settings → AI → External agents. It was called the approval mode before
+in Settings → Agents & apps. It was called the approval mode before
 0.19.0.
 
 - **Always**: ask before every edit. Every change waits for you.
@@ -374,7 +374,7 @@ Nothing about people is ever published.
 
 ## Disconnect an agent
 
-In Settings → AI → External agents:
+In Settings → Agents & apps:
 
 - **Revoke**, on the client's own heading line {% include since.html v="0.19.0" %}, cuts it off. To use it again, connect it
   again: on desktop as a new client, with a new token; on the web by

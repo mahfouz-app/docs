@@ -74,7 +74,7 @@ so `10:30` and `http://` are typed as usual, and there are no suggestions
 inside code. <kbd>Enter</kbd> picks the highlighted emoji when what you typed
 starts its shortcode, or after you've moved through the list with the arrow
 keys; otherwise it starts a new line. To turn these suggestions off, turn off
-**Emoji suggestions when typing :** in Settings → General. Like the slash
+**Emoji suggestions when typing :** in Settings → Editor {% include since.html v="0.35.0" %}. Like the slash
 menu setting, it's stored on this computer only.
 
 An emoji is saved in the note as the character itself, not as a `:rocket:`
@@ -84,6 +84,6 @@ macOS, <kbd>Win</kbd><kbd>.</kbd> on Windows.
 
 ## Turning it off
 
-Turn off **Slash command menu** in Settings → General. This setting is
+Turn off **Slash command menu** in Settings → Editor {% include since.html v="0.35.0" %}. This setting is
 stored on this computer only, not in the vault, so it doesn't change the
 menu for your collaborators.

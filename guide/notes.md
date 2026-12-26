@@ -326,7 +326,7 @@ each starts on a new page. **Exclude files and images** leaves attachments
 out.
 
 Word and PDF use the note's font: its own [Font](/guide/attributes/) when
-it has one, else the vault's [Settings → Font](/guide/settings/#font). The
+it has one, else the vault's [Settings → Editor → Font](/guide/settings/#font). The
 dialog names it under the format cards, for example **Font: Charter (from
 this note).** or **Font: Serif (from Settings).** With **Include children**,
 the whole export uses the font of the note you're exporting; the children's

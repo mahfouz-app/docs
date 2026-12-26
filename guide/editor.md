@@ -447,7 +447,7 @@ is active"):
   (a window narrower than 700px) and for [encrypted notes](/guide/encryption/).
   On a phone, **Outline** in the note's toolbar lists the headings instead
   ([Reading and editing a note](/guide/web/#editing-on-a-phone)). {% include since.html v="0.17.0" %}
-  Turn it off in [Settings → General → **Note outline**](/guide/settings/).
+  Turn it off in [Settings → Editor → **Note outline**](/guide/settings/) {% include since.html v="0.35.0" %}.
   In a note with [numbered headings](/guide/markdown/#heading-numbers), the
   list shows each heading's number. {% include since.html v="0.14.0" %}
   Right-click a heading in the list and choose **Copy link to heading**
@@ -463,6 +463,6 @@ is active"):
   line appears (the same rule [presenting](/guide/slides/)
   uses for slide breaks). Click a thumbnail to jump there. Drag cards to
   reorder pages, or right-click one for **Move up / Move down / Delete
-  page**. It's off by default: turn it on in [Settings → General →
-  **Page previews**](/guide/settings/). Switched off, the column isn't
+  page**. It's off by default: turn it on in [Settings → Editor →
+  **Page previews**](/guide/settings/) {% include since.html v="0.35.0" %}. Switched off, the column isn't
   shown at all, its collapse bar included.
