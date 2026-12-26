@@ -1,4 +1,20 @@
 
+## 0.34.0 (2026-12-26) {#v0.34.0}
+
+### Features
+
+* Add a logo or a cover photo above any note, database or form.
+* Report a published page or form without a GitHub account; reports are private.
+* The formatting toolbar stays on one row in narrow windows: its buttons fold into menus. Show or hide each toolbar from View → Toolbars, or by right-clicking the toolbar.
+* Bookmarks and pinned tabs are now one feature, Pin: a pinned note stays open and sits first in the sidebar. Pins are kept on each device.
+
+### Bug fixes
+
+* The buttons in a published page's Edit dialog no longer stick out of the dialog.
+* Changing one setting no longer resets others, such as tab size and font, right after a vault opens.
+* Fixed connecting a calendar, turning a workflow on and signing in to members pages, which a browser security setting kept from completing.
+
+
 ## 0.33.0 (2026-12-21) {#v0.33.0}
 
 ### Features
