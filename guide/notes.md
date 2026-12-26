@@ -153,6 +153,32 @@ Sidebar and on its tab, and above the note in the editor.
   **Set icon…** from the note's ⋯ menu or its right-click menu in the
   Sidebar. There's also a **Set note icon** shortcut action with no
   default key; bind one in **Settings → Shortcuts**.
+- **Change or remove it**: click the icon above the note to pick another
+  one. **Remove** in the picker clears it.
+- **Where it's stored**: the note's frontmatter, as `icon: 🚀`. It shows
+  up in the [Attributes](/guide/attributes/) panel, where you can edit it
+  like any other attribute. If `icon:` already holds something that isn't
+  a single emoji (a value another tool such as Jekyll uses), Mahfouz
+  leaves it alone and shows no icon.
+- **Folders**: a note with children can have an icon. A plain folder
+  can't, because it has no note file to store it in.
+- **Published pages**: a [published page](/guide/publishing/) doesn't
+  show the icon, so changing it doesn't mark the page out of date.
+
+## Page images {% include since.html v="0.34.0" %} {#page-images}
+
+A note, a [database](/guide/databases/) or a [form](/guide/forms/) can have
+an image above its title: a small logo, or a photo across the top. The title
+and the note's text stay as they are.
+
+- **Add it**: hover the top of the note and click **Add image**, or choose
+  **Add image…** from the note's ⋯ menu. On a touch screen the button
+  always shows; for a database on a phone, use the ⋯ menu. It takes PNG,
+  JPEG, GIF, WebP and AVIF files.
+- **Logo or cover**: a **Logo** keeps its own size, up to 320 × 96 pixels,
+  in line with the title. A **Cover** fills the width of the note and is
+  cropped from its centre. PNG and GIF images start as a logo. JPEG, WebP
+  and AVIF images of at least 1000 × 400 pixels start as a cover.
 - **Change or remove it**: click the logo, or **Change image** on a cover.
   The menu has **Show as** (Logo or Cover), **Replace image…** and
   **Remove image**. A new image keeps the old one's **Show as**. Replacing
