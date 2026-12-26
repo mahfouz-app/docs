@@ -279,7 +279,7 @@ row to open it:
   every database view that uses it, as one commit, rollups reading it
   included. A Relation is renamed from its database column instead. Keys
   Mahfouz reads itself (below, and page settings such as `description`,
-  `icon` or `page_theme`) can't be renamed, from or to. Renaming onto a
+  `icon`, `page_image` or `page_theme`) can't be renamed, from or to. Renaming onto a
   name that already has a type, or a column a database already has, is
   refused rather than merged. If a rename stops partway, run it again to
   finish it.
