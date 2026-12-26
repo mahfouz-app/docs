@@ -155,6 +155,12 @@ once you use the feature:
   links it any more. Unpublishing the form, or deleting your account,
   deletes its waiting responses and kept files. The server also counts how
   many responses each form gets a month, for your plan's limit.
+- **Reports about a page.** When you send a report from a published page's
+  **Report this page**, or a form's **Report this form**, we receive the
+  page's address, what you wrote and your email address if you gave one.
+  We keep the report in our own private notes, to look into it and to
+  reply to you. It isn't public, and the page's owner isn't told who sent
+  it. {% include since.html v="0.34.0" %}
 - **Agents on the web.** If you connect an agent such as claude.ai to
   Mahfouz on the web, which you approve at platform.mahfouz.app, the
   server keeps the connection you approved, with its
@@ -278,8 +284,9 @@ including the Limited Use requirements.
 - **Datadog** receives error reports, timings and usage counts from the
   apps and the server, under [Datadog's privacy
   policy](https://www.datadoghq.com/legal/privacy/).
-- **GitHub** hosts this website, the app's downloads, feedback issues and
-  page reports, and signs you in. It handles data under [GitHub's privacy
+- **GitHub** hosts this website, the app's downloads, feedback issues and,
+  privately, our page reports, and signs you in. It handles data under
+  [GitHub's privacy
   statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
 - **Google** and **Microsoft** supply the events of a calendar you
   [connect](#calendars), under [Google's privacy

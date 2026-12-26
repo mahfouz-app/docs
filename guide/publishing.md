@@ -491,6 +491,12 @@ Mahfouz**; **Report this page** always stays. The plan is that of the
 account that published the page: see [Plans & billing](/guide/plan/).
 {% include since.html v="0.23.0" %}
 
+**Report this page** opens a form with the page's address filled in, for
+anyone who finds a page that breaks the [terms](/terms/). It needs no
+account. The report goes to Mahfouz, not to the page's owner, and isn't
+public. A published form has **Report this form**, which does the same.
+{% include since.html v="0.34.0" %}
+
 **Edit** opens Mahfouz on the web with the page:
 
 - **Edit original**: if you're signed in and can edit the repository the
