@@ -124,9 +124,10 @@ can style each kind of slide differently through its layout sections.
 
 - **Create them** in Vault Settings → **Slides**. **Use as default**
   applies a template to every note that doesn't pick one.
-- **Pick one for a note** from the slides-template menu on the editor
-  toolbar (next to the orientation toggle, shown once the vault has a
-  template): **Default**, a named template, or **None** to opt the note
+- **Pick one for a note** from the slides-template menu on the
+  [Page toolbar](/guide/toolbar/) {% include since.html v="0.34.0" %} (next to
+  the orientation toggle, shown once the vault has a template; in a narrow
+  window, open the Page menu first): **Default**, a named template, or **None** to opt the note
   out. The choice is stored as the note's `slides_template` attribute.
 - **Header and footer**: one line of inline Markdown drawn at the top and
   bottom of every slide. Both can use [fields](/guide/fields/) (such as

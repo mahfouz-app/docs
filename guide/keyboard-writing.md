@@ -20,7 +20,8 @@ the right sidebar and the [bottom bar](/guide/toolbar/#the-bottom-bar).
 - <kbd>F6</kbd> moves focus to the next region and
   <kbd>Shift</kbd><kbd>F6</kbd> to the previous one, in that order.
   Regions that aren't showing, such as a closed right sidebar, are
-  skipped.
+  skipped. So is the formatting toolbar when you've [hidden all of
+  it](/guide/toolbar/#show-or-hide-toolbars). {% include since.html v="0.34.0" %}
 - In the desktop app, <kbd>F6</kbd> past the bottom bar goes back to the
   editor. On the web, it goes on to the browser's own address bar and
   panes, as <kbd>F6</kbd> does on any page.
@@ -53,6 +54,10 @@ The formatting toolbar and the bottom bar are each one stop for
 | <kbd>←</kbd> / <kbd>→</kbd> | Move to the previous or next button |
 | <kbd>Home</kbd> / <kbd>End</kbd> | Move to the first or last button |
 | <kbd>Enter</kbd> or <kbd>Space</kbd> | Press the button, or open its menu |
+
+In a narrow window, a toolbar that has [folded into a
+menu](/guide/toolbar/#when-the-window-is-narrow) is one button:
+<kbd>Enter</kbd> or <kbd>Space</kbd> opens its menu. {% include since.html v="0.34.0" %}
 
 Coming back to a toolbar puts you on the button you used last. Moving onto
 **Zoom** in the bottom bar doesn't open its slider; <kbd>Enter</kbd>,
