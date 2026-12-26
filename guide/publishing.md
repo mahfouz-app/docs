@@ -77,11 +77,11 @@ redirects to the new one.
 ### What isn't published
 
 - **Attributes.** The page shows the note's body, and its
-  [page image](/guide/notes/#page-images) if it has one. {% include since.html v="0.34.0" %} Some attributes
+  [page image](/guide/notes/#page-images) if it has one. Some attributes
   change how the page looks or what a shared link shows (see
   [How a published page looks](#how-a-published-page-looks) and
   [Link previews and language](#link-previews-and-language)), but no
-  attribute's text is shown on the page.
+  attribute's text is shown on the page. {% include since.html v="0.34.0" %}
 - **Pending suggestions.** A note with [track changes](/guide/track-changes/)
   is published as it reads with every pending suggestion rejected: the
   original text. Comments, and who wrote them, aren't published.

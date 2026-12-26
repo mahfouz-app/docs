@@ -172,7 +172,8 @@ an image above its title: a small logo, or a photo across the top. The title
 and the note's text stay as they are.
 
 - **Add it**: hover the top of the note and click **Add image**, or choose
-  **Add image…** from the note's ⋯ menu. It takes PNG, JPEG, GIF, WebP and
+  **Add image…** from the note's ⋯ menu. On a touch screen the button
+  always shows; for a database on a phone, use the ⋯ menu. It takes PNG, JPEG, GIF, WebP and
   AVIF files.
 - **Logo or cover**: a **Logo** keeps its own size, up to 320 × 96 pixels,
   in line with the title. A **Cover** fills the width of the note and is
@@ -180,7 +181,7 @@ and the note's text stay as they are.
   and AVIF images of at least 1000 × 400 pixels start as a cover.
 - **Change or remove it**: click the logo, or **Change image** on a cover.
   The menu has **Show as** (Logo or Cover), **Replace image…** and
-  **Remove image**. Replacing or removing an image deletes its file when
+  **Remove image**. A replaced image keeps the way it shows. Replacing or removing an image deletes its file when
   nothing else in the vault uses it.
 - **Published pages**: a published page or form shows the image above its
   title, so changing it marks the page out of date. Images over 5 MB can't
@@ -191,8 +192,9 @@ and the note's text stay as they are.
   such as a web address or an SVG file, Mahfouz leaves it alone and shows no
   image.
 
-An [encrypted note](/guide/encryption/) can't show one. Shared notes, slides
-and exported files don't include it.
+An [encrypted note](/guide/encryption/) can't show one. Shared notes, slides,
+and PDF and Word exports don't show it. A Markdown export copies its file
+with the note.
 
 ## Pin notes to the rail {% include since.html v="0.15.0" %} {#rail-pins}
 
