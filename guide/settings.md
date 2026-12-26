@@ -146,6 +146,7 @@ note, use the web address: notes don't open `mahfouz://` links.
 | Plugins | `plugins` |
 | Notifications | `notifications` |
 | AI | `ai` |
+| Integrations | `integrations` |
 | Shortcuts | `shortcuts` |
 | Vaults | `vaults` |
 | Published pages | `published` |
