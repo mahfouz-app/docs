@@ -77,11 +77,12 @@ redirects to the new one.
 ### What isn't published
 
 - **Attributes.** The page shows the note's body, and its
-  [page image](/guide/notes/#page-images) if it has one. Some attributes
+  [page image](/guide/notes/#page-images) if it has one.
+  {% include since.html v="0.34.0" %} Some attributes
   change how the page looks or what a shared link shows (see
   [How a published page looks](#how-a-published-page-looks) and
   [Link previews and language](#link-previews-and-language)), but no
-  attribute's text is shown on the page. {% include since.html v="0.34.0" %}
+  attribute's text is shown on the page.
 - **Pending suggestions.** A note with [track changes](/guide/track-changes/)
   is published as it reads with every pending suggestion rejected: the
   original text. Comments, and who wrote them, aren't published.
@@ -205,9 +206,10 @@ A page doesn't change when you edit the note. To bring it up to date:
 - Or, in the right sidebar's **Attributes** section, click **Update** next to
   **Page out of date**. That row appears when you've changed something the
   page shows since you last published it: the title, the text and its
-  images, the page's style, or the `description` and `lang` attributes.
-  Other attributes aren't on the page, so changing them doesn't mark it out
-  of date.
+  images, the page's style, the [page image](/guide/notes/#page-images)
+  {% include since.html v="0.34.0" %}, or the `description` and `lang`
+  attributes. Other attributes aren't on the page, so changing them doesn't
+  mark it out of date.
 
 The row also appears when the page was updated from somewhere else and your
 note has changed since: from another computer, or by an agent that edited the
