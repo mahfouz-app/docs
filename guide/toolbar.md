@@ -106,8 +106,8 @@ Turn each of the six toolbars on or off from any of these:
 
 - **The menu bar**, in the desktop app: **View → Toolbars**. The web app has
   no menu bar, so use one of the other two there.
-- **The [bottom bar](#the-bottom-bar)**: its **View** menu (the eye or the
-  code brackets) → **Toolbars**.
+- **The [bottom bar](#the-bottom-bar)**: its **View** menu (an eye in
+  Preview, code brackets in Source, a terminal in Vim) → **Toolbars**.
 - **The toolbar itself**: right-click it.
 
 A check mark shows which toolbars are on. The lists in the bottom bar and on
@@ -203,7 +203,8 @@ On the right:
   [Track changes](/guide/track-changes/))
 - **Comment** (a speech bubble with a plus): comments on the selected text, or opens the comment
   under the cursor (see [Comments](/guide/track-changes/#comments))
-- **Source / Preview** (an eye in Preview, code brackets in Source): shows
+- **Source / Preview** (an eye in Preview, code brackets in Source, a
+  terminal in Vim): shows
   the mode the note is in; click it to pick Preview, Source or
   Vim {% include since.html v="0.20.0" %} (see
   [The editor](/guide/editor/)). **Toolbars**, in the same menu,
