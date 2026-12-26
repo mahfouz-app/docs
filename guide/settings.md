@@ -120,3 +120,36 @@ claude.ai to your vaults: see [External agents (MCP)](/guide/external-agents/).
 
 Some settings aren't available on the web: see [What's only in the desktop
 app](/guide/web/#whats-only-in-the-desktop-app).
+
+## Link to a settings page {% include since.html v="0.35.0" %} {#link-to-a-settings-page}
+
+A link can open Settings on one of its pages, for a message or your team's
+own instructions. In the web app it's
+`https://web.mahfouz.app/open/settings/` followed by the page's name, and in
+the desktop app `mahfouz://open/settings/` followed by the same name. For
+example, `mahfouz://open/settings/plugins` opens Settings → Plugins. In a Mahfouz
+note, use the web address: notes don't open `mahfouz://` links.
+
+| Settings page | Name in the link |
+|---|---|
+| Account | `account` |
+| Organization | `organization` |
+| Calendars | `calendars` |
+| General | `general` |
+| Plugins | `plugins` |
+| Notifications | `notifications` |
+| AI | `ai` |
+| Shortcuts | `shortcuts` |
+| Vaults | `vaults` |
+| Published pages | `published` |
+| Plan | `plan` |
+
+A vault's own tabs are `vault/` and the tab's name: `vault/storage`,
+`vault/notes`, `vault/collaborators`, `vault/fields`, `vault/attributes`,
+`vault/templates`, `vault/workflows`, `vault/dictionary`, `vault/slides` and
+`vault/publishing`. They open the vault you're using, so the same link works
+for everyone.
+
+A link only opens the page; it never changes a setting. When the page isn't
+available, such as Calendars while you're signed out, Settings opens and
+says so. If Mahfouz is already open in another browser tab, Settings opens there.
