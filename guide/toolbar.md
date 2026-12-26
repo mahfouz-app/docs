@@ -2,19 +2,26 @@
 layout: guide
 title: "The formatting toolbar"
 since: "0.4.0"
-description: "Every button on the formatting toolbar, its More menu and the bottom bar."
+description: "Every button on the six formatting toolbars, how to show or hide them, the More menu and the bottom bar."
 permalink: /guide/toolbar/
 ---
 
-The toolbar above the editor groups its buttons, with a separator between
-groups. On a phone it shows only while you edit a note, as one row just
-above the keyboard that you swipe sideways (see [Reading and editing a
-note](/guide/web/#editing-on-a-phone)). {% include since.html v="0.17.0" %} Left to right:
+The row above the editor holds six small toolbars, with a separator between
+them: **Edit**, **Text**, **Insert**, **Paragraph**, **Page** and
+**Plugins**. It's always one row: in a narrow window, toolbars
+[fold into menus](#when-the-window-is-narrow). You can also
+[hide the toolbars you don't use](#show-or-hide-toolbars). {% include since.html v="0.34.0" %}
 
-- **History**: **Undo**, **Redo**
-- **Style**: the **Heading** dropdown: Normal text / Heading 1 / Heading 2 /
-  Heading 3 / Heading 4 / Heading 5 / Heading 6 (4 to 6 {% include since.html v="0.13.0" %})
-- **Text**: **Bold**, **Italic**, **Underline**, **Strikethrough**, the
+On a phone, the toolbar shows only while you edit a note, as one row just
+above the keyboard that you swipe sideways (see [Reading and editing a
+note](/guide/web/#editing-on-a-phone)). {% include since.html v="0.17.0" %}
+
+Left to right:
+
+- **Edit**: **Undo**, **Redo** and **Find and replace** {% include since.html v="0.34.0" %}
+- **Text**: the **Heading** dropdown (Normal text / Heading 1 / Heading 2 /
+  Heading 3 / Heading 4 / Heading 5 / Heading 6; 4 to 6 {% include since.html v="0.13.0" %}),
+  **Bold**, **Italic**, **Underline**, **Strikethrough**, the
   **Subscript / Superscript** dropdown, **Highlight**, the **Code** dropdown
   and **Remove formatting** (see [Remove formatting](#remove-formatting)).
   **Code** holds **Inline code** and **Code block**, which inserts a
@@ -34,8 +41,7 @@ note](/guide/web/#editing-on-a-phone)). {% include since.html v="0.17.0" %} Left
 - **Paragraph**: the **List** dropdown (Bullet list / Numbered list /
   Checklist), **Quote** (blockquote) and the **Callout** dropdown, for
   inserting or changing a [callout](/guide/markdown/#callouts)
-- **Find**: **Find and replace**
-- **Note look**:
+- **Page**, for the whole note {% include since.html v="0.34.0" %}:
   - **Font** dropdown: whole-note font override, stored as a note attribute.
     It lists **This note** (**Default**, the vault's font from
     [Settings](/guide/settings/#font)), the **Styles** and, in Mahfouz for
@@ -46,18 +52,22 @@ note](/guide/web/#editing-on-a-phone)). {% include since.html v="0.17.0" %} Left
     100-swatch grayscale + hue grid, a native "Custom…" color picker and
     "Reset to default." Like Font, these are whole-note settings stored as
     note attributes, not formatting for the selected text.
-- **Slides**, when shown: **Page orientation** switches a slides PDF
-  export between Landscape and Portrait, and the slides-template menu
-  picks the note's [slides template](/guide/slides/)
+  - **Page orientation**: switches a slides PDF export between Landscape
+    and Portrait
+  - **Slides template** menu, once the vault has a template: picks the
+    note's [slides template](/guide/slides/)
+- **Plugins**: the buttons your enabled plugins add, such as draw.io's
+  **New diagram**, Mermaid's **Insert diagram** or Slidev's **Present**.
+  It shows only when a plugin adds one. {% include since.html v="0.34.0" %}
 
 Table, Code block and Embed aren't available while
 [Suggesting](/guide/track-changes/); their tooltips say to switch to
-Editing. The same groups, in the same order and with the same labels,
-are in the editor's [right-click menu](/guide/editor/#right-click-menus).
+Editing. What the Text, Insert and Paragraph toolbars hold is also in the
+editor's [right-click menu](/guide/editor/#right-click-menus), in the same
+order and with the same labels.
 
-Right-aligned at the end of the toolbar:
+At the end of the row:
 
-- **Attributes**: shows or hides the document attributes sidebar
 - **⋯ (More)**: the note's action menu, the same one you get by
   right-clicking the note in the Sidebar (minus "Open in new tab" and the
   publish items, which are in the bottom bar):
@@ -67,6 +77,56 @@ Right-aligned at the end of the toolbar:
   (**Reveal in File Explorer** on Windows, **Open Containing Folder** on Linux),
   **Revisions** (opens the note's history in the Details section), and **Delete** (danger). Each
   item shows its keyboard shortcut.
+
+## When the window is narrow {% include since.html v="0.34.0" %} {#when-the-window-is-narrow}
+
+The toolbar never wraps onto a second row. When there isn't room for every
+button, toolbars fold into menus, in this order:
+
+1. **Page** becomes one button with a menu.
+2. **Insert** becomes one.
+3. **Paragraph** becomes one.
+4. **Text** keeps **Heading**, **Bold** and **Italic**, and the rest go in
+   a menu beside them.
+5. **Text** keeps only **Heading** and its menu.
+6. The small arrows on the dropdown buttons go.
+7. **Edit** becomes one button with a menu.
+
+If that still isn't enough, the row scrolls sideways, and **⋯ (More)**
+stays in place at the end. Plugin buttons never fold. With more room, the
+buttons come back.
+
+A folded toolbar's menu holds everything it no longer shows in the row. Items
+show their shortcut, a check mark when they're on, and the reason when they
+can't be used right now. Hiding a toolbar leaves more room for the others.
+
+## Show or hide toolbars {% include since.html v="0.34.0" %} {#show-or-hide-toolbars}
+
+Turn each of the six toolbars on or off from any of these:
+
+- **The menu bar**, in the desktop app: **View → Toolbars**. The web app has
+  no menu bar, so use one of the other two there.
+- **The [bottom bar](#the-bottom-bar)**: its **View** menu (the eye or the
+  code brackets) → **Toolbars**.
+- **The toolbar itself**: right-click it.
+
+A check mark shows which toolbars are on. The lists in the bottom bar and on
+right-click stay open, so you can change several at once.
+
+**Toggle All Toolbars**, at the end of each list, hides all six when they
+all show. Otherwise it shows them all. When there's nothing left to show,
+the whole row goes, **⋯ (More)** included. To get it back, use the bottom
+bar or the menu bar. The note's actions are still in the menu you get by
+right-clicking the note in the sidebar.
+
+- **It's for this device only.** The choice covers every note and vault you
+  open here. Your other devices and your collaborators keep their own, and
+  nothing is saved in the vault.
+- **Hidden isn't turned off.** [Keyboard shortcuts](/guide/shortcuts/), the
+  [slash menu](/guide/slash-menu/) and the right-click menu on selected
+  text work the same, whatever is hidden.
+- **Phones keep their own toolbar.** The row above the keyboard shows every
+  button, whatever you hide.
 
 ## The bottom bar {% include since.html v="0.12.0" %} {#the-bottom-bar}
 
@@ -146,7 +206,9 @@ On the right:
 - **Source / Preview** (an eye in Preview, code brackets in Source): shows
   the mode the note is in; click it to pick Preview, Source or
   Vim {% include since.html v="0.20.0" %} (see
-  [The editor](/guide/editor/)). <kbd>Mod</kbd><kbd>Shift</kbd><kbd>P</kbd>
+  [The editor](/guide/editor/)). **Toolbars**, in the same menu,
+  [shows or hides toolbars](#show-or-hide-toolbars). {% include since.html v="0.34.0" %}
+  <kbd>Mod</kbd><kbd>Shift</kbd><kbd>P</kbd>
   (<kbd>Mod</kbd><kbd>Alt</kbd><kbd>P</kbd> on the web) switches between
   Preview and Source {% include since.html v="0.20.0" %}
 - **Appearance** (a half circle, a sun or a moon, tinted while it's Light
@@ -169,11 +231,8 @@ On the right:
   **−** and **+**. Double-click the percentage to go back to 100%.
   <kbd>Escape</kbd>, moving the pointer away or clicking elsewhere closes it
 
-A plugin with toolbar items (such as draw.io's **New diagram**,
-Mermaid's **Insert diagram** or Slidev's **Present**) adds its own buttons
-at the right end of the toolbar, just before **⋯ (More)**, but only
-while the plugin is enabled. A toolbar button with a keyboard shortcut
-can be rebound or turned off in `.config/settings.md` under
+A plugin's toolbar buttons show only while the plugin is enabled. One with
+a keyboard shortcut can be rebound or turned off in `.config/settings.md` under
 `## Shortcuts`, the same way as a plugin command (see [Presenting notes
 as slides](/guide/slides/) for an example). Plugin tabs and
 the Settings → Plugins list both show each plugin's icon.

@@ -148,7 +148,9 @@ shortcut:
   File Explorer), Revision History, plugin commands such as Present, and
   Delete. These items are greyed out when no note tab is open.
 - **View**: the sidebars, Toggle Source/Preview {% include since.html v="0.20.0" %}
-  (greyed out when no note editor shows), Line Numbers, Zoom In and Out,
+  (greyed out when no note editor shows), Line Numbers,
+  [Toolbars](/guide/toolbar/#show-or-hide-toolbars) {% include since.html v="0.34.0" %},
+  Zoom In and Out,
   Stop Presenting.
 - **Go**: All Notes, Bookmarks, Trash, Mind Map, Back, Forward.
 - **Help**: Keyboard Shortcuts, User Guide, Send Feedback.

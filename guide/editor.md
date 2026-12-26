@@ -395,8 +395,9 @@ own menu:
 - **Paste as**, with **Keep formatting** and **Plain text**
   {% include since.html v="0.21.0" %}
 - **Comment** (see [Comments](/guide/track-changes/#comments))
-- the toolbar's **Style**, **Text**, **Insert** and **Paragraph** groups,
-  in the [toolbar](/guide/toolbar/)'s order and with its labels. Each
+- what the **Text**, **Insert** and **Paragraph**
+  [toolbars](/guide/toolbar/) hold, in the same order and with the same
+  labels, even when you've hidden those toolbars {% include since.html v="0.34.0" %}. Each
   toolbar dropdown (Heading, Subscript / Superscript, Embed, List,
   Callout) is a submenu.
 

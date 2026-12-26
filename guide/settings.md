@@ -66,6 +66,11 @@ over the editor's right edge. **Page previews** (Settings → General, off by
 default) shows or hides the [page preview](/guide/editor/#outline-table-of-contents--page-preview)
 column to the left of the editor. Both are stored on this computer only.
 
+Which formatting toolbars show is stored on this computer only too, but it
+isn't in Settings: use the bottom bar's **View** menu → **Toolbars**, or
+right-click the toolbar (see [Show or hide
+toolbars](/guide/toolbar/#show-or-hide-toolbars)). {% include since.html v="0.34.0" %}
+
 Sidebar sort order (alphabetical vs. chronological) is also saved there,
 toggled from the Sidebar header.
 

@@ -89,6 +89,10 @@ dialog. The note opens in a share tab, live. While that tab is open, the
 note's own tab is read-only, so you type in one place: the share.
 **Close the share tab** makes it editable again.
 
+In a share tab where you can write, the [formatting
+toolbars](/guide/toolbar/) fold in a narrow window and can be hidden, as in
+any note. {% include since.html v="0.34.0" %}
+
 ### Save conflicts
 
 When the note changed on GitHub and in the share in the same place, the
