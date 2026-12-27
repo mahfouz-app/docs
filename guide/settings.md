@@ -117,6 +117,14 @@ template: see [Calendars & meeting notes](/guide/calendar/).
 
 Settings → AI → External agents connects AI apps such as Claude Code and
 claude.ai to your vaults: see [External agents (MCP)](/guide/external-agents/).
+In the desktop app it also lists the
+[agents connected online](/guide/external-agents/#agents-connected-online),
+with the same controls as on the web. {% include since.html v="0.35.0" %}
+
+**Integrations**, at the bottom of Settings → Agents & apps, lists the apps
+that sync with your repositories through the [Mahfouz API](/guide/api/).
+Change what each can reach, or revoke it. It's on the web and in the desktop
+app {% include since.html v="0.35.0" %}.
 
 Some settings aren't available on the web: see [What's only in the desktop
 app](/guide/web/#whats-only-in-the-desktop-app).
@@ -139,6 +147,7 @@ note, use the web address: notes don't open `mahfouz://` links.
 | Plugins | `plugins` |
 | Notifications | `notifications` |
 | AI | `ai` |
+| Agents & apps, for its integrations | `integrations` |
 | Shortcuts | `shortcuts` |
 | Vaults | `vaults` |
 | Published pages | `published` |

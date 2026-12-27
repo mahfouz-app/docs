@@ -135,8 +135,8 @@ more memory and uses agent hours faster:
 | Large | 6 GiB | 6 agent hours |
 
 **Size** next to each repository in Settings → AI → External agents picks
-it. It's in Mahfouz on the web only; the desktop app's Settings → Plan
-says where to find it. Under it, Settings shows the size's memory, how fast it uses
+it, on the web and in the desktop app {% include since.html v="0.35.0" %}.
+Under it, Settings shows the size's memory, how fast it uses
 hours, about how many of your hours are left this month at that size, and
 who chose it.
 
@@ -288,7 +288,10 @@ only start local (stdio) servers needs the desktop app instead: see
 ## Manage a connected agent
 
 An agent connected this way appears in Settings → AI → External agents
-marked **Works on GitHub**, with its repositories listed under it.
+marked **Works on GitHub**, with its repositories listed under it. In the
+desktop app it's under **Online**, with the same controls as on the web
+{% include since.html v="0.35.0" %}.
+
 {% include since.html v="0.33.0" %} A vault on Mahfouz is listed by its
 name, marked **On Mahfouz**, and an agent that reaches only such vaults is
 marked **Works on Mahfouz**. Signed in with Google or Microsoft, you add
