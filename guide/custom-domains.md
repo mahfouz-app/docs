@@ -273,8 +273,9 @@ had, and a notification says why.
 
 To change the icon, choose another image. If you replace the file and keep its
 name, the site gets the new one the next time the home page is updated. To
-remove the icon, clear the field and click **Save**. The file is then deleted
-from the vault too, unless something else in the vault uses it.
+remove the icon, clear the field and click **Save**. When you change or remove
+the icon, its old file is deleted from the vault too, unless something else in
+the vault uses it. It stays in the vault's history.
 
 The icon can be opened by anyone who has its address, also on a site whose
 pages are for members only. It shows on your domain only: the same pages on
