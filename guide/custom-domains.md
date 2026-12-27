@@ -51,20 +51,50 @@ domain's DNS settings.
      from the [command palette](/guide/command-palette/).
 2. Enter the subdomain, for example `docs.example.com`, and click
    **Connect**.
-3. The dialog shows two DNS records. Add both at your DNS provider (copy
-   each value with its copy button):
+3. The dialog shows two DNS records. Add both at your DNS provider. Each
+   name and value has a copy button (names {% include since.html v="0.35.0" %}):
    - **TXT** `_mahfouz.docs.example.com`: proves the domain is yours.
    - **CNAME** `docs.example.com` pointing to `sites.mahfouz.app`: sends
      visitors to Mahfouz.
-4. Wait for DNS. Mahfouz checks the records every 10 minutes, and the
+   Some DNS providers add your domain to the name themselves. If yours
+   does, leave the domain off the end: enter `_mahfouz.docs`, not
+   `_mahfouz.docs.example.com`.
+4. Wait for DNS. Mahfouz checks the records every minute {% include since.html v="0.35.0" %}, and the
    dialog checks every 30 seconds while it's open. Click **Check now** to
    check at once. DNS changes can take a few minutes, sometimes hours.
+   The dialog shows [what it sees of each record](#record-status).
 5. Once both records are found, Mahfouz issues a certificate for the domain,
    which usually takes a few minutes. The site goes live as soon as it's
    ready.
 
 Click **Done** to close the dialog at any time; connecting carries on
-without it.
+without it, even with Mahfouz closed.
+
+### When it's live {% include since.html v="0.35.0" %} {#when-its-live}
+
+Mahfouz tells whoever connected the domain:
+
+- **In the app**, a notification says the domain is live, with **Open
+  site**. If Mahfouz was closed, it shows the next time you open it.
+- **In your browser**, when the web app is closed, a push notification says
+  "Your custom domain is live", without naming the domain. It needs
+  [device notifications](/guide/notifications/#task-reminders-while-mahfouz-is-closed)
+  turned on in that browser, and a GitHub sign-in.
+  The desktop app can't receive one while it's quit.
+
+You also get a notification in the app when the certificate can't be issued,
+or when the request expires.
+
+### What the dialog sees of each record {% include since.html v="0.35.0" %} {#record-status}
+
+- **Found**: the record is in place.
+- **Not seen yet**: DNS has no such record yet. Check the name, then give it
+  time: DNS can go on answering "no such record" for a while after you add
+  it.
+- **Different value**: a record is there, but not with this value. For the
+  TXT record, that's often the code from an earlier try. For the CNAME, the
+  dialog says where the domain points now, when it can.
+- **Couldn't check**: DNS didn't answer. Mahfouz tries again by itself.
 
 A few things can get in the way:
 
@@ -73,7 +103,8 @@ A few things can get in the way:
 - **Domains on Cloudflare.** If your domain's DNS is on Cloudflare, add the
   CNAME as **DNS only** (the grey cloud), not proxied.
 - **The request expires.** If the records aren't found within 48 hours, the
-  request is dropped, and you connect again.
+  request expires. The dialog says so {% include since.html v="0.35.0" %}: click **Remove**, then connect
+  the domain again.
 
 Once the site is live, you can delete the TXT record if you like. The CNAME
 must stay.
