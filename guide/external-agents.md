@@ -182,6 +182,36 @@ that needs you first, such as one encrypted with git-crypt that isn't
 unlocked, isn't prompted for: the agent gets the same error it would with
 the app open.
 
+### Agents connected online {% include since.html v="0.35.0" %} {#agents-connected-online}
+
+In the desktop app, Settings → Agents & apps lists your
+**Connected clients** in two groups:
+
+- **On this computer**: the clients you connected with a token, as
+  described above.
+- **Online**: the clients connected to your Mahfouz account through the
+  [connector URL](/guide/online-agents/#set-up-your-client), such as Claude
+  or ChatGPT. It's the same list you see on the web. An agent you just
+  approved in your browser appears when you come back to Mahfouz.
+
+You can manage an online agent from either place. Change its access to each
+repository, pick a [size](/guide/online-agents/#size), add or remove
+repositories, unpublish its pages, or revoke it: see
+[Manage a connected agent](/guide/online-agents/#manage-a-connected-agent).
+
+- **Sign in to see them.** Signed out, **Online** offers **Sign in**.
+- **Allow external agents (MCP) doesn't affect them.** That switch is for
+  the clients on this computer. Online agents are listed, and keep working,
+  while it's off.
+- **Some work through a browser tab.** An agent marked **Works through a
+  browser tab** uses the vaults open in that browser, so its access is set
+  there, in Settings → Agents & apps. In the desktop app you can only
+  revoke it.
+
+Apps that sync with your repositories through the [API](/guide/api/) are
+under **Integrations**, at the bottom of the same page. There you can
+change their access or revoke them.
+
 ## Connect an agent on the web {% include since.html v="0.12.0" %} {#connect-an-agent-on-the-web}
 
 On [web.mahfouz.app](https://web.mahfouz.app), agents connect through a connector
@@ -212,7 +242,7 @@ To let an agent work with no Mahfouz window or tab open, connect it to
 your GitHub repositories instead: see
 [Agents on GitHub](/guide/online-agents/). That comes with Pro and Max,
 for 2 or 10 repositories: on Free, Settings → Agents & apps on the
-web says
+web, and in the desktop app {% include since.html v="0.35.0" %}, says
 **Agents can work with Mahfouz closed on Pro and Max. On Free they work while
 Mahfouz is open.**, with **See plans**, and agents connect through the tab as
 above. See [Plan limits](/guide/online-agents/#plan-limits).
@@ -377,12 +407,15 @@ Nothing about people is ever published.
 In Settings → Agents & apps:
 
 - **Revoke**, on the client's own heading line {% include since.html v="0.19.0" %}, cuts it off. To use it again, connect it
-  again: on desktop as a new client, with a new token; on the web by
-  approving it again.
+  again: a client on this computer as a new client, with a new token; one
+  connected online by approving it again.
 - Setting a vault to **None** {% include since.html v="0.19.0" %} takes it away from the client, and
   turns down its proposals still waiting there. Lowering a level turns
   down the waiting proposals the new level doesn't allow. {% include since.html v="0.17.0" %}
-- On the web, **Disconnect all agents** cuts off every client at once.
+- **Disconnect all agents**, on the web or beside **Online** in the desktop
+  app {% include since.html v="0.35.0" %}, cuts off every client connected online at once,
+  [integrations](/guide/api/) included. Clients on your computer stay
+  connected.
   [**Sign out everywhere**](/guide/account/#sign-out-everywhere) in
   Settings → Account {% include since.html v="0.23.0" %} disconnects every agent connected through the web, too.
 

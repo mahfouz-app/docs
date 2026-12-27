@@ -149,9 +149,16 @@ Mahfouz can use, and whether each has a key saved. **Add** opens a field for
 the key under the provider, **Replace** changes a saved one, and **Used by
 the agent** marks the one the assistant is on. {% include since.html v="0.35.0" %}
 
-**Settings → Agents & apps** connects AI apps such as Claude Code and
+**Settings → Agents & apps** {% include since.html v="0.35.0" %} connects AI apps such as Claude Code and
 claude.ai to your vaults: see [External agents (MCP)](/guide/external-agents/).
-On the web it also lists the [integrations](/guide/api/) you've connected. {% include since.html v="0.35.0" %}
+In the desktop app it also lists the
+[agents connected online](/guide/external-agents/#agents-connected-online),
+with the same controls as on the web. {% include since.html v="0.35.0" %}
+
+**Integrations**, at the bottom of Settings → Agents & apps, lists the apps
+that sync with your repositories through the [Mahfouz API](/guide/api/).
+Change what each can reach, or revoke it. It's on the web and in the desktop
+app {% include since.html v="0.35.0" %}.
 
 Some settings aren't available on the web: see [What's only in the desktop
 app](/guide/web/#whats-only-in-the-desktop-app).
