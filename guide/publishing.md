@@ -500,9 +500,12 @@ was last updated, a **Markdown** link to the [Markdown version](#the-markdown-ve
 an **Edit** link and **Report this page**.
 
 On Pro and Max, pages leave out the Mahfouz logo and **Published with
-Mahfouz**; **Report this page** always stays. The plan is that of the
+Mahfouz**. The plan is that of the
 account that published the page: see [Plans & billing](/guide/plan/).
 {% include since.html v="0.23.0" %}
+
+On p.mahfouz.app, the other links always show. A site on your own domain can
+[leave them out](/guide/custom-domains/#site-links). {% include since.html v="0.35.0" %}
 
 **Report this page** opens a form with the page's address filled in, for
 anyone who finds a page that breaks the [terms](/terms/). It needs no
