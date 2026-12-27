@@ -146,7 +146,8 @@ pages → Custom domains** show the domain's status:
 
 - **Paths follow titles.** A page's path is built from the titles of the
   published pages above it. Retitling a page, or moving its note, changes
-  its path, and the old path redirects to the new one.
+  its path, and the old path redirects to the new one. To keep a page's
+  part of the path, [choose its address](#page-address).
 - **Paths are stable.** A page keeps its path while it stays where it is.
   When two pages under the same parent would get the same path, the newer
   one gets its page id added, like `/setup-ab3de7fgh2`.
@@ -172,6 +173,45 @@ pages → Custom domains** show the domain's status:
 
 A note under the site's home page can have a domain of its own. Its pages
 are then served on that domain only, not on the outer site.
+
+### Choose a page's address {% include since.html v="0.35.0" %} {#page-address}
+
+A page's own part of its path comes from its title, so a note called
+**Git & sync** under **Guide** is at `/guide/git-sync`. To put it at
+`/guide/git`, and keep it there when you retitle the note:
+
+1. Choose **Page settings…** from the note's **⋯** menu.
+2. In **Address**, type the page's part, such as `git`. The start of the
+   address is fixed: it comes from the pages above.
+3. Click **Save**. The page moves, and its old address redirects to the new
+   one.
+
+To follow the title again, clear the field and save.
+
+The address is stored in the note as its `slug` [attribute](/guide/attributes/)
+(`slug: git`), so you can also set it in the Attributes panel, then update
+the page. A few rules:
+
+- **It's tidied like a title**: lowercase, with a hyphen for spaces and
+  punctuation, up to 60 characters. `Git & Sync` becomes `git-sync`. A whole
+  path becomes one part: `guide/git` is `guide-git`.
+- **If another page already has it**, this page gets its page id added,
+  like `/guide/git-ab3de7fgh2`, and **Page settings** says so. The id goes
+  away the next time the site's paths are worked out after the address is
+  free, with a redirect.
+- **It's only this page's part.** Retitling **Guide** still moves the pages
+  under it. Give **Guide** an address too, to hold the whole path.
+- **The home page** is always at `/`, so it has no Address field.
+- **A [members page](#members-pages)** keeps its page id as its address. An
+  address you chose is used again when the page stops being a members page.
+- **On p.mahfouz.app** the page's link doesn't change.
+
+A page keeps its last 10 old addresses. When another page takes one of
+them, that address opens the other page and stops redirecting.
+
+If your notes already have a `slug`, for example from Jekyll or Hugo, their
+pages show as out of date once after you update Mahfouz. Updating a page
+moves it to that address, with a redirect from the old one.
 
 ## Members pages on a site {% include since.html v="0.33.0" %} {#members-pages}
 
