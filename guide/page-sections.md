@@ -99,8 +99,8 @@ When a card's title is a link, the whole card opens it.
 > Initech · 2016–2020
 ```
 
-Each heading starts an entry, and the first paragraph after it is the
-entry's detail line. A line with only inline code is drawn as tags. These
+Each heading at the first one's level starts an entry, and the first paragraph
+after it is the entry's detail line. A deeper heading stays inside its entry. A line with only inline code is drawn as tags. These
 headings aren't listed in a [table of contents](/guide/markdown/#table-of-contents).
 
 ### Tags
@@ -120,8 +120,8 @@ published page:
 
 - The title moves into the hero.
 - The page uses the window's full width.
-- Each `##` heading starts a band across the page, and every second band is
-  shaded.
+- Each `#` or `##` heading after it starts a band across the page, and every
+  second band is shaded.
 
 There's nothing to turn on. In Preview, the title stays on its own line above
 the hero and the bands aren't shaded. To have an ordinary page with a hero in
