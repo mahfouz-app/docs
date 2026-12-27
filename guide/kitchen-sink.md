@@ -159,6 +159,17 @@ Published, the `day-tasks` block becomes a placeholder, and the Obsidian
 {% include kitchen-sink/kitchen_sink/heading_links.md %}
 ````
 
+## Images with a dark version: Dark images {% include since.html v="0.35.0" %}
+
+The picture follows the note's own Light or Dark, in Preview and when
+published. Its files are `files/sample.jpg` and `files/sample-dark.jpg`.
+
+`kitchen_sink/dark_images.md`
+
+````markdown
+{% include kitchen-sink/kitchen_sink/dark_images.md %}
+````
+
 ## A deck: Sample deck
 
 `kitchen_sink/sample_deck/sample_deck.md`

@@ -228,6 +228,31 @@ These parts appear only on your domain. The same pages on p.mahfouz.app,
 and their [Markdown versions](/guide/publishing/#the-markdown-version),
 show the theme without them.
 
+### Light, Dark and System {% include since.html v="0.35.0" %} {#theme-switch}
+
+When a page follows the reader's light or dark setting, the site's header
+has three buttons, **Light**, **Dark** and **System**, so readers can choose
+for themselves. **System**, the default, follows their device.
+
+- **Where it shows.** Only on pages that have both a light and a dark
+  version: the Docs and Journal themes, and custom themes based on them.
+  Default and Essay pages are always light and Mono pages always dark, so
+  they have no buttons. Neither does a page whose note sets its own
+  background or text colour, or the same page on p.mahfouz.app.
+- **The choice is kept for the whole site** for a year, in that browser.
+- **Images and the logo follow it** when they have a
+  [dark version](/guide/media/#dark-images).
+- **Paper stays light.** A page someone switched to dark still prints light.
+
+**The cookie.** Choosing Light or Dark sets one cookie on your domain,
+`__Host-mf-scheme`, which holds only `light` or `dark`. It's set only when a
+reader clicks, lasts a year, and is removed when they choose System. Mention
+it if your site has a cookie notice.
+
+**To leave the buttons out**, add a `site_theme_switch` attribute with the
+value `false` to the home page's note, and update the page. The site then
+follows each reader's device.
+
 ### The site's settings {% include since.html v="0.33.0" %} {#site-settings}
 
 Open **Page settings…** from the home page's note menu. While the note has
@@ -330,6 +355,11 @@ date are updated at once; other pages that use it show as out of date.
 - **Logo**: a PNG, JPEG, GIF, WebP or SVG image of up to 256 KB, shown
   before the site's title in the header. It must be in the vault's
   `files/` folder. **Upload…** copies an image there when you save.
+- **Dark logo** {% include since.html v="0.35.0" %}: a second logo for dark pages, so a
+  dark logo doesn't disappear on a dark header. Add a `logo_dark` row to the
+  [theme's file](#how-a-theme-is-stored), under `logo`. It follows the same
+  rules, and is used only beside a logo. Docs and Journal pages show the one
+  that matches the reader's setting, and Mono pages the dark one.
 
 ### Fonts {% include since.html v="0.33.0" %} {#theme-fonts}
 
@@ -378,6 +408,10 @@ page, including the header (`.site-header`), the navigation and the text
   can have is its logo, and its only fonts are its
   [Fonts](#theme-fonts) {% include since.html v="0.33.0" %}.
 - **`@media` works**, for example to change the layout on narrow screens.
+  Rules for `prefers-color-scheme` follow the reader's choice of
+  [Light or Dark](#theme-switch) too {% include since.html v="0.35.0" %}.
+- **An image with a dark version** is an `img` inside a `picture`, so write
+  `p img` rather than `p > img` to style both {% include since.html v="0.35.0" %}.
 - **No `!important`.** A note's own colours and font still win over the
   theme.
 - **Scoped to the page.** Every rule applies inside the page only. `html`,
@@ -402,6 +436,7 @@ logo, and its CSS. For example, `.config/themes/acme.md`:
 | based_on | docs |
 | accent | #2563eb |
 | logo | /files/acme-logo.svg |
+| logo_dark | /files/acme-logo-dark.svg |
 | font | /files/acme-sans.woff2 |
 | heading_font | Fraunces |
 | code_font | /files/acme-mono.woff2 |
@@ -415,7 +450,7 @@ logo, and its CSS. For example, `.config/themes/acme.md`:
 ```
 ````
 
-`based_on` is required; `accent` and `logo` are optional. So are `font`,
+`based_on` is required; `accent`, `logo` and `logo_dark` {% include since.html v="0.35.0" %} are optional. So are `font`,
 `heading_font` and `code_font` {% include since.html v="0.33.0" %}, the
 theme's [fonts](#theme-fonts): a Google Fonts name or a `/files/` path to a
 `.woff2` file. The file's name is
