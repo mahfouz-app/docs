@@ -20,7 +20,7 @@ Everything Mahfouz has to tell you (exports, plugin installs and updates, errors
 
 Settings → Notifications controls how notifications interrupt you:
 
-- **Device notifications** {% include since.html v="0.17.0" %} (called **System notifications** before) appear in your system's notification center while Mahfouz is in the background, for errors and things waiting on you. The switch is saved on this device only: your other devices and your collaborators keep their own choice. Each device starts from the vault's old System notifications setting, once. See [Device notifications](#device-notifications) below.
+- **Device notifications** {% include since.html v="0.17.0" %} (called **System notifications** before) appear in your system's notification center while Mahfouz is in the background, for errors and things waiting on you, and for a [custom domain](/guide/custom-domains/#when-its-live) that goes live {% include since.html v="0.35.0" %}. The switch is saved on this device only: your other devices and your collaborators keep their own choice. Each device starts from the vault's old System notifications setting, once. See [Device notifications](#device-notifications) below.
 - **Sounds** play a short tone for errors and things waiting on you. They're off by default.
 - **Mute** a category to keep its notifications in the history without pop-ups, sounds or a badge. These settings are saved in `.config/settings.md`, so they follow the vault. The categories are Exports, Plugins, Vault, Sync, Editor, Publishing, App updates and Tasks. Muting **Tasks** turns that vault's task reminders off entirely.
 
@@ -42,6 +42,8 @@ On the web, the same switch also brings your [task reminders](/guide/tasks/#remi
 - Muting **Tasks**, snoozing a task (it comes back when the snooze ends) and completing it each stop its reminder. Do not disturb applies only to the device it's set on: it doesn't silence the reminders on your other devices.
 - If Mahfouz is open in a web tab, that tab shows the reminder and the one sent while closed is skipped. The desktop app can't do that, so a reminder can show twice on a computer with the desktop app open.
 - Signing out on a device stops its reminders.
+
+The same browsers also get **Your custom domain is live** {% include since.html v="0.35.0" %} when a [custom domain](/guide/custom-domains/#when-its-live) you connected goes live. It doesn't name the domain, and tapping it opens your custom domains in Settings.
 
 The line under **Device notifications** says what to expect on this device. **Only while Mahfouz is open.** means reminders reach it only while Mahfouz is open, and the line says why when it can: you're not signed in, the browser can't receive them, or on iPhone, Mahfouz isn't on your Home Screen.
 

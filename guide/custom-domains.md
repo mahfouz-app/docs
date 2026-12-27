@@ -78,7 +78,8 @@ Mahfouz tells whoever connected the domain:
   site**. If Mahfouz was closed, it shows the next time you open it.
 - **In your browser**, when the web app is closed, a push notification says
   "Your custom domain is live", without naming the domain. It needs
-  [device notifications](/guide/notifications/) turned on in that browser.
+  [device notifications](/guide/notifications/#task-reminders-while-mahfouz-is-closed)
+  turned on in that browser, and a GitHub sign-in.
   The desktop app can't receive one while it's quit.
 
 You also get a notification in the app when the certificate can't be issued,
