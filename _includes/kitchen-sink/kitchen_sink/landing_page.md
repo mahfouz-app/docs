@@ -46,6 +46,33 @@ This note's title is followed by a hero, so its published page is a landing page
 > [Email](mailto:ada@example.com)
 > [Website](https://example.com)
 
+> [!LABEL]
+> More than notes
+
+## Labels and widths
+
+> [!CARDS|1/2 1/2 full]
+> - *People* **Everyone you work with** A person is a note
+> - *Notes* **[[Kitchen sink]]** A label above a linked title
+> - *Everywhere* **Wherever you work** Code gets a box
+>
+>   ```
+>   brew install --cask example
+>   ```
+
+The last width repeats, so these are two to a row:
+
+> [!CARDS|1/2]
+> - **One** Half
+> - **Two** Half
+> - *Italics alone* stay italics
+
+A width that can't be read leaves the cards equal:
+
+> [!CARDS|1/5]
+> - **One** Equal
+> - **Two** Equal
+
 ## Mixed content
 
 > [!CARDS]
