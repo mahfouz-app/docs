@@ -44,7 +44,7 @@ The remote rejected your credentials, or none were available. Check the credenti
 
 ### Sync paused: signed out of GitHub, or GitHub sign-in expired
 
-On the web, your GitHub sign-in ended. Syncing stops for every vault until you **Sign in** (or **Sign in again**). **Retry** syncs all the vaults it stopped. See [Signing in to GitHub](/guide/github/).
+On the web, your GitHub sign-in ended. Syncing stops for every vault until you **Sign in** (or **Sign in again**). **Retry** syncs all the vaults it stopped. See [Signing in to GitHub](/guide/github/). If your whole session ended, Mahfouz hides the vaults until you sign in with the same account: see [When your session ends](/guide/web-github/#when-your-session-ends) {% include since.html v="0.35.0" %}.
 
 ### The remote repository wasn't found
 

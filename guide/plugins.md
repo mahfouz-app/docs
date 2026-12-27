@@ -177,8 +177,9 @@ A few things differ:
 
 - **Installing needs a GitHub sign-in.** Installing or updating a plugin,
   or adding a registry, asks you to [sign in with
-  GitHub](/guide/web-github/#signing-in-with-github). Plugins you've
-  already installed keep working while you're signed out.
+  GitHub](/guide/web-github/#signing-in-with-github). [Signing
+  out](/guide/web-github/#signing-out) removes the plugins and registries
+  from that browser {% include since.html v="0.35.0" %}.
 - **Registries must be GitHub repositories.**
 - **Plugins are kept in this browser's storage**, not in the vault, and
   not on your other browsers or devices. Clearing the site's data removes

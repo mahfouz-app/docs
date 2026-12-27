@@ -66,6 +66,9 @@ shows **Reconnect "&lt;folder&gt;"** in the notification bell. Click
 **Reconnect** and allow access: Mahfouz checks the folder and picks up any
 changes made meanwhile.
 
+{% include since.html v="0.35.0" %} [Signing out](/guide/web-github/#signing-out)
+makes the browser forget the folder. Its files stay on your computer.
+
 ### One tab at a time
 
 Mahfouz runs in one tab at a time. A second tab shows **Mahfouz is open

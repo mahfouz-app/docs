@@ -102,7 +102,9 @@ before it has, the page says it can't show it yet.
 ## Sign out everywhere
 
 **Sign out** in the account menu signs out of this browser or this
-computer only. To sign out everywhere:
+computer only. On the web, it also [removes your vaults from the
+browser](/guide/web-github/#signing-out) {% include since.html v="0.35.0" %}.
+To sign out everywhere:
 
 - **On the web**, click **Sign out everywhere** in Settings → Account.
   Mahfouz asks first, then ends every browser session, revokes Mahfouz's
@@ -112,6 +114,10 @@ computer only. To sign out everywhere:
   revoked it, it says **Signed out of this browser only**: the desktop app
   and other browsers may still be signed in. Click **Open GitHub settings**
   on that notice and revoke Mahfouz to be sure.
+  {% include since.html v="0.35.0" %} It also syncs your vaults and removes
+  them from this browser. Your other browsers [hide
+  theirs](/guide/web-github/#when-your-session-ends) until you sign in there
+  again.
 - **In the desktop app**, the same row is **Revoke Mahfouz on GitHub**. It
   opens GitHub's authorized apps page, where revoking Mahfouz signs this
   computer out. Web sessions end from **Sign out everywhere** on the web.
@@ -153,10 +159,14 @@ Deleting your account:
 - deletes your [vaults on Mahfouz](/guide/vaults/#new-vault-on-mahfouz)
   at once, with their notes and history {% include since.html v="0.33.0" %}.
   The dialog counts them. Their folders on the desktop app are kept;
+- removes the vaults open in the browser you delete it from
+  {% include since.html v="0.35.0" %}. The dialog syncs them first and warns
+  about what isn't on GitHub; **Sync again** tries once more. Another browser
+  where you were signed in hides its vaults, and they can then [only be
+  removed](/guide/web-github/#after-deleting-your-account);
 - deletes your account and its ID.
 
-Your other vaults aren't touched: they're your own folders and GitHub
-repositories. Stripe keeps your invoices for as long as the law requires.
+Your own folders and GitHub repositories aren't touched. Stripe keeps your invoices for as long as the law requires.
 If you sign in again later, Mahfouz makes you a new, empty account.
 
 If something fails partway, the dialog says some of it may already be
