@@ -38,6 +38,8 @@ Left to right:
   - **Table**: opens the hover-grid size picker
   - **Embed** dropdown: inserts a block for each enabled embed plugin (such
     as Mermaid). If none are enabled, it links to Settings instead.
+  - **Section** dropdown: inserts a [page section](/guide/page-sections/),
+    such as a hero or cards {% include since.html v="0.35.0" %}
 - **Paragraph**: the **List** dropdown (Bullet list / Numbered list /
   Checklist), **Quote** (blockquote) and the **Callout** dropdown, for
   inserting or changing a [callout](/guide/markdown/#callouts)

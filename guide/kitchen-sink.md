@@ -21,6 +21,14 @@ Below is each note's source.
 {% include kitchen-sink/kitchen_sink/kitchen_sink.md %}
 ````
 
+## A landing page: Ada Lovelace {% include since.html v="0.35.0" %}
+
+`kitchen_sink/landing_page.md`
+
+````markdown
+{% include kitchen-sink/kitchen_sink/landing_page.md %}
+````
+
 ## A database: Reading list
 
 `publishView: true` publishes every view as a table, with a tab for each
