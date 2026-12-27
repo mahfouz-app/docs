@@ -132,6 +132,8 @@
     ["Agents while Mahfouz is open", always],
     ["Agents while Mahfouz is closed", function (l) { return count(l.headlessRepos, "repos"); }],
     ["Agent hours a month", function (l) { return count(l.containerHours, "hours"); }],
+    // Left out while the API doesn't send `pages` (a Worker from before page limits).
+    ["Published pages", function (l) { return l.pages.toLocaleString("en-US"); }, function (l) { return Number.isSafeInteger(l.pages); }],
     ["Custom domains", function (l) { return count(l.customDomains, ""); }],
     ["“Published with Mahfouz” on pages", function (l) { return l.hideBadge ? "Hidden" : "Shown"; }],
     ["“Report this page” on pages", function () { return "Shown"; }],
@@ -170,6 +172,8 @@
     });
     table.tHead.appendChild(headRow);
     ROWS.forEach(function (row) {
+      // A row's third entry says whether a tier's limits hold it: shown only when every tier's do.
+      if (row[2] && !tiers.every(function (t) { return row[2](t.limits); })) return;
       var tr = el("tr");
       var th = el("th", "", row[0]);
       th.setAttribute("scope", "row");

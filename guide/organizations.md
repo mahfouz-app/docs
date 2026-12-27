@@ -103,6 +103,11 @@ the price of a seat.
 The organization's plan is its own, apart from its admins' own
 [plans](/guide/plan/), and it's billed to the organization.
 
+{% include since.html v="0.35.0" %} With a plan, the organization's vaults share 5,000 published pages, and
+each person can publish or update 1,000 of them in an hour. Neither counts
+toward anyone's own plan. When the 5,000 are used, unpublish one to publish
+another.
+
 **When the seats are full**, invites are refused until a member leaves or
 you add seats. Lowering the seats below the number of members, or a plan
 that ends with more than 3 members, removes no one: invites are refused,

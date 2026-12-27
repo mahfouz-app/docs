@@ -17,6 +17,8 @@ Mahfouz is open are free, and so is one custom domain. The paid plans add:
 | Agents while Mahfouz is closed ([on GitHub](/guide/online-agents/)) | — | 2 repositories | 10 repositories |
 | [Agent hours a month](#agent-hours) {% include since.html v="0.25.0" %} | — | 300 | 800 {% include since.html v="0.29.0" %} |
 | [Custom domains](/guide/custom-domains/) {% include since.html v="0.29.0" %} | 1 | 3 | 10 |
+| [Published pages](/guide/publishing/#limits) at a time {% include since.html v="0.35.0" %} | 100 | 1,000 | 5,000 |
+| Pages published or updated in an hour {% include since.html v="0.35.0" %} | 50 | 500 | 1,000 |
 | "Published with Mahfouz" on [published pages](/guide/publishing/#the-pages-footer) | Shown | Hidden | Hidden |
 | [Custom themes](/guide/custom-domains/#custom-themes) on custom domains {% include since.html v="0.33.0" %} | — | Yes | Yes |
 | [Workflows](/guide/workflows/) {% include since.html v="0.32.0" %} | — | Yes | Yes |
@@ -39,7 +41,8 @@ Open **Settings → Plan**. You need to be
 **Sign in with GitHub**. It shows:
 
 - **Your plan**: its name, what you pay and when it renews, and for each
-  limit how much you use, such as **Agent repositories 1 of 2** and
+  limit how much you use, such as **Agent repositories 1 of 2**,
+  **Published pages 312 of 1,000** {% include since.html v="0.35.0" %} and
   **Agent hours this month 42 of 300**.
 - **The plans**, with a **Monthly** and **Yearly** switch. Paying yearly
   costs 10 months' price for 12.
@@ -150,6 +153,13 @@ stay. Upgrade, or remove another repository or domain, and they pick up
 where they left off.
 
 On Free, published pages show "Published with Mahfouz" again.
+
+### Published pages over a plan's limit {% include since.html v="0.35.0" %} {#pages-over-the-limit}
+
+Published pages never pause. If you have more than your new plan includes,
+they all stay online and you can still update them, but you can't publish new
+ones until you're under the limit. Unpublish some, or upgrade. Before the
+change, Settings → Plan lists them under **What stays online**.
 
 ## Agent hours {% include since.html v="0.25.0" %} {#agent-hours}
 
