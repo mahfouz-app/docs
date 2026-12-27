@@ -168,6 +168,13 @@ published. Its files are `files/sample.jpg` and `files/sample-dark.jpg`.
 
 ````markdown
 {% include kitchen-sink/kitchen_sink/dark_images.md %}
+
+## Keys, badges, link names and fold-outs {% include since.html v="0.35.0" %}
+
+`kitchen_sink/guide_formatting.md`
+
+````markdown
+{% include kitchen-sink/kitchen_sink/guide_formatting.md %}
 ````
 
 ## A deck: Sample deck

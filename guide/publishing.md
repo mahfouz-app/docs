@@ -453,6 +453,18 @@ picture. The image's alt text is "Diagram". {% include since.html v="0.21.0" %}
 Once a diagram is published as an image, it stays one when someone updates
 the page without the plugin, as long as the block hasn't changed.
 
+### Keys, badges and fold-outs {% include since.html v="0.35.0" %} {#keys-badges-and-fold-outs}
+
+[Keys](/guide/markdown/#keys), [badges](/guide/markdown/#badges) and
+[fold-outs](/guide/markdown/#fold-outs) look on the page as they do in Preview,
+in the page's theme, except that a fold-out starts closed. A heading's
+[link name](/guide/markdown/#link-names) is its address on the page:
+`## Setup {#setup}` is at `#setup`, and stays there when you reword the
+heading.
+
+Fold-outs are new to pages published before this version: one whose text was
+missing shows it once the page updates.
+
 ### Links between published notes
 
 A link to another note links to that note's page when the note is
