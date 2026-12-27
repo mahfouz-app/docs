@@ -141,7 +141,9 @@ out when you're done.
 
 If something couldn't be synced, the dialog says what would be lost: commits
 or changes that aren't on GitHub, files `.gitignore` keeps out of it, edits
-waiting only in this browser, or a vault that has no other copy. Then:
+waiting only in this browser, a change to a shared note that hasn't been
+sent, feedback that hasn't been sent, or a vault that has no other copy.
+Then:
 
 - **Try again** syncs and checks again.
 - **Cancel** keeps you signed in, so you can sort it out first.
@@ -168,8 +170,9 @@ If you were already signed out in a browser before Mahfouz 0.35.0, it still
 shows its vaults. To remove them, sign in there and sign out again.
 
 Vaults you opened before 0.35.0 while signed in with Google or Microsoft
-aren't tied to your account, so they aren't hidden when your session ends.
-Signing out removes them like the rest.
+aren't tied to your account, unless you belong to an
+[organization](/guide/organizations/), so they aren't hidden when your
+session ends. Signing out removes them like the rest.
 
 ### When your session ends {#when-your-session-ends}
 
