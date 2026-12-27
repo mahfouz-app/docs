@@ -250,6 +250,19 @@ If your notes already have a `redirect_from`, their pages show as out of
 date once after you update Mahfouz. Updating a page puts its old addresses
 to work.
 
+### Moving from Jekyll {% include since.html v="0.35.0" %} {#from-jekyll}
+
+Many of the attributes a Jekyll blog already has work as they are:
+
+- `redirect_from` lists [old addresses](#old-addresses).
+- `slug` sets a page's [part of its address](#page-address).
+- `date` makes a page a post on a [Journal site](#journal-sites), and
+  `description` is its summary.
+
+A Jekyll post's own address, such as `/2020/04/27/the-switch.html`, comes from
+its file name, so it isn't in the post. Add it to `redirect_from` to keep it
+working.
+
 ## Members pages on a site {% include since.html v="0.33.0" %} {#members-pages}
 
 A [members page](/guide/publishing/#members) under the site's home page is
@@ -487,6 +500,7 @@ column, up to six. The note's title isn't shown.
   from other websites are left out. A form or a database can't be a footer.
 - **To change it, edit and update the footer note.** Every page of the site
   shows the change; you don't update them one by one.
+- **Its own page** shows the text once, without a second copy as the footer.
 - **The menu leaves it out**, along with any pages under it. It still has an
   address of its own.
 - **If it can't be shown**, because it's unpublished for example, the site
