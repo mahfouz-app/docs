@@ -188,6 +188,9 @@ A page's own part of its path comes from its title, so a note called
 
 To follow the title again, clear the field and save.
 
+**Address** appears once the domain is [live](#when-its-live). Before that,
+add the `slug` attribute yourself.
+
 The address is stored in the note as its `slug` [attribute](/guide/attributes/)
 (`slug: git`), so you can also set it in the Attributes panel, then update
 the page. A few rules:
@@ -222,6 +225,10 @@ ones. On each page, list the addresses it had before:
 2. In **Old addresses**, type one address a line, such as
    `/2020/04/27/the-switch.html`.
 3. Click **Save**.
+
+**Old addresses** appears once the domain is [live](#when-its-live). To have
+them ready before you move the domain, add the `redirect_from` attribute
+yourself.
 
 Someone who opens an old address goes straight to the page. The addresses
 are stored in the note as its `redirect_from` [attribute](/guide/attributes/),

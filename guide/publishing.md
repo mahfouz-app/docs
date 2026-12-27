@@ -41,8 +41,10 @@ what goes public:
   published, and appear as plain text otherwise (see
   [Links between published notes](#links-between-published-notes)).
 - **Your vault's settings** (`.config/`) are never sent, except a
-  [custom theme](/guide/custom-domains/#custom-themes)'s CSS and logo
-  when the page uses one. The dialog lists those files too. {% include since.html v="0.33.0" %}
+  [custom theme](/guide/custom-domains/#custom-themes)'s CSS, fonts and
+  logos when the page uses one. The dialog lists those files too. {% include since.html v="0.33.0" %}
+- **Site icon to upload**: the image the note names as its
+  [site's icon](/guide/custom-domains/#site-icon), when it has one. {% include since.html v="0.35.0" %}
 - **Note IDs**: when a [database view](/guide/databases/#publishing) on
   the page shows **Note ID**, the dialog warns that the ids reveal when
   each row was created. **Page settings** warns the same way. Hide Note ID
@@ -211,6 +213,15 @@ the page shows, or **All views** (see
 with **This note and child notes**, **Set up…** connects a domain of your
 own, and **Manage…** shows its status. See
 [Custom domains](/guide/custom-domains/).
+
+For a page on a live custom domain, Page settings also has
+**Address** ([Choose a page's address](/guide/custom-domains/#page-address)),
+**Old addresses** ([Keep old addresses working](/guide/custom-domains/#old-addresses))
+and a checkbox that lists the page in the site's menu
+([Leave a page out of the menu](/guide/custom-domains/#hidden-pages)). The
+site's home page has a **Site** section instead: its title, icon, menu and
+footer ([The site's settings](/guide/custom-domains/#site-settings)).
+{% include since.html v="0.35.0" %}
 
 **Settings → Published pages** also has **Make indexed** or **Make
 unlisted** next to each page. A members page offers **Make unlisted**, which asks
