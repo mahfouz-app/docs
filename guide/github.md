@@ -65,8 +65,9 @@ Click the button, or press <kbd>Mod</kbd><kbd>0</kbd> {% include since.html v="0
   see.
 - **Settings**, **Keyboard shortcuts**, **User guide**, **Send
   feedback** and **Trash** {% include since.html v="0.14.0" %}.
-- **Sign out** and **Revoke access on GitHub**: see [Signing out](#signing-out).
-  On the web, **Sign out everywhere** is in [Settings →
+- **Sign out** and, in the desktop app, **Revoke access on GitHub**: see
+  [Signing out](#signing-out). On the web it's **Sign out…** when the browser
+  has vaults {% include since.html v="0.35.0" %}, and **Sign out everywhere** is in [Settings →
   Account](/guide/account/#sign-out-everywhere) {% include since.html v="0.23.0" %}.
 - On desktop, the version at the bottom opens **About Mahfouz**, and
   **Check for updates** checks for a new version of Mahfouz right away.
@@ -149,10 +150,18 @@ github.com under **Settings → Applications → Authorized OAuth Apps**.
 
 ## Signing out
 
-**Sign out** (in the account menu or Collaborators) removes the sign-in from this computer only. To revoke
-Mahfouz's access entirely, choose **Revoke access on GitHub** in the account
-menu, or go to github.com → **Settings → Applications → Authorized GitHub
-Apps**, and revoke Mahfouz there.
+In the desktop app, **Sign out** (in the account menu or Collaborators)
+removes the sign-in from this computer only. Your vaults stay open.
+
+{% include since.html v="0.35.0" %} On the web, **Sign out…** also removes
+your vaults from that browser, after syncing them. A vault that is a folder
+on your computer keeps its files. If your session ends by itself, the vaults
+are hidden until you sign in with the same account. See [Signing out on the
+web](/guide/web-github/#signing-out).
+
+To revoke Mahfouz's access entirely, choose **Revoke access on GitHub** in
+the desktop app's account menu, or go to github.com → **Settings →
+Applications → Authorized GitHub Apps**, and revoke Mahfouz there.
 In the desktop app, Settings → Account offers it too, as **Revoke Mahfouz on
 GitHub**
 {% include since.html v="0.23.0" %}. On the web, **Sign out everywhere** there

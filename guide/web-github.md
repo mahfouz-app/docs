@@ -22,8 +22,9 @@ choose **Only select repositories** and pick the ones you keep vaults in.
 The account menu then offers **Manage repository access** to change the
 selection later.
 
-**Sign out**, in the account menu, ends this browser's session only. To end
-every browser session and revoke Mahfouz's GitHub authorization, use
+**Sign out…**, in the account menu, ends this browser's session and removes
+your vaults from it {% include since.html v="0.35.0" %}: see [Signing
+out](#signing-out). To end every browser session and revoke Mahfouz's GitHub authorization, use
 **Sign out everywhere** in [Settings → Account](/guide/account/#sign-out-everywhere)
 {% include since.html v="0.23.0" %}; it signs the desktop app out too and
 disconnects [external agents](/guide/external-agents/) connected through the
@@ -107,17 +108,100 @@ be pushed from the desktop app.
   removed it from the selection, or the repository is gone or renamed),
   Mahfouz says **Mahfouz lost access to &lt;repository&gt;**. **Manage
   repository access** opens GitHub's page for the app.
-- **Signed out**: when your sign-in ends, every vault's sync pauses with one
-  notice, **Sync paused: signed out of GitHub** (or **expired**). **Sign in
-  again** resumes them; your changes stay in the vault meanwhile.
+- **GitHub sign-in expired**: if GitHub stops accepting your sign-in, for
+  example because you revoked Mahfouz there, every vault's sync pauses with
+  one notice, **Sync paused: GitHub sign-in expired**. **Sign in again**
+  resumes them; your changes stay in the vault meanwhile. When your whole
+  session ends, Mahfouz hides the vaults instead: see [When your session
+  ends](#when-your-session-ends) {% include since.html v="0.35.0" %}.
 
 ### Removing a GitHub vault
 
 Removing a browser-stored vault (Settings → Vaults → Remove, or Close vault)
 deletes it from this browser, unlike a folder vault, whose folder is left
-alone. The question tells you how many commits GitHub doesn't have yet and
-whether some changes aren't committed yet: those are lost. What's on GitHub
+alone. The question tells you how many commits GitHub doesn't have yet,
+whether some changes aren't committed yet, and how many files `.gitignore`
+keeps out of GitHub {% include since.html v="0.35.0" %}: those are lost. What's on GitHub
 stays, and you can open it again from there. Sync first to keep your work.
 Notes you moved out of a browser-stored vault are restored from that
 vault's Trash, so once it's removed, the vault they came from can't bring
 them back.
+
+## Signing out {% include since.html v="0.35.0" %} {#signing-out}
+
+Signing out on the web removes your vaults from that browser, so the next
+person to use it can't read your notes. On a shared computer, always sign
+out when you're done.
+
+1. Click **Sign out…** in the account menu. With no vault in the browser it
+   reads **Sign out** and signs you out right away.
+2. Mahfouz saves your notes and syncs each vault, then lists the vaults and
+   says whether everything in each one is on GitHub or on Mahfouz.
+3. If everything is, click **Sign out and remove**.
+
+If something couldn't be synced, the dialog says what would be lost: commits
+or changes that aren't on GitHub, files `.gitignore` keeps out of it, edits
+waiting only in this browser, or a vault that has no other copy. Then:
+
+- **Try again** syncs and checks again.
+- **Cancel** keeps you signed in, so you can sort it out first.
+- **Delete and sign out** signs you out and deletes what couldn't be synced
+  for good.
+
+What happens in the browser:
+
+- **Vaults kept in the browser** are deleted from it. Sign in and open them
+  again to get them back.
+- **Folders on your computer** keep all their files. Mahfouz only forgets
+  the folder, and you can open it again later.
+- **Your open tabs, pins, recent searches, notifications and installed
+  plugins** go too. A few of the browser's own settings stay, such as the
+  first day of the week and spell checking.
+
+You need to be online to sign out. If signing out fails, you stay signed in
+and nothing is removed.
+
+**Sign out everywhere** in Settings → Account does the same in the browser
+you click it in. Your other browsers hide their vaults instead (see below).
+
+If you were already signed out in a browser before Mahfouz 0.35.0, it still
+shows its vaults. To remove them, sign in there and sign out again.
+
+### When your session ends {#when-your-session-ends}
+
+A session lasts up to 30 days, and ends sooner if you use **Sign out
+everywhere** in another browser. When it ends by itself, Mahfouz hides the
+vaults in that browser and shows **Sign in to open your vaults**. Nothing is
+deleted, and changes that weren't synced are still there. Click **Sign in**
+and use the same account to open the vaults again.
+
+- **Hiding isn't encryption.** It's a screen in front of the vaults. The
+  notes are still stored in the browser, where someone with the know-how can
+  read them. On a shared computer, sign out instead.
+- **Offline**, Mahfouz keeps working until the 30 days are up. After that,
+  you need to be online to sign in before your vaults open.
+- **Remove vaults…** deletes the hidden vaults from the browser without
+  signing in. Changes that were never synced are deleted for good, and
+  Mahfouz can't show which ones until you sign in. Folders on your computer
+  keep their files.
+
+### Signing in with a different account {#signing-in-with-a-different-account}
+
+If you sign in with a different account in the same browser, the first
+account's vaults stay hidden there, with their unsynced changes, and open
+when that account signs in again. Its open tabs, pins and agent chats in that
+browser don't come back.
+
+Meanwhile a notice says **Another account's vaults are hidden**. Click
+**Remove vaults…** on it (**Remove vault…** for just one) to delete them from
+the browser. Signing out leaves
+them there: it removes your own vaults, and any opened while nobody was
+signed in.
+
+### After deleting your account {#after-deleting-your-account}
+
+[Deleting your account](/guide/account/#delete-your-account) removes the
+vaults from the browser you do it in, as signing out does. Another browser
+where you were signed in hides its vaults. The deleted account can't sign in
+again, so those can only be removed, with **Remove vaults…**. What you synced
+to GitHub is still there, and folders keep their files.
