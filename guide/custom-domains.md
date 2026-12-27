@@ -405,7 +405,7 @@ click **Add link**. A link can lead to:
   which then follows the page when you rename it.
 - **A section of a page**, such as **About** on the home page: choose the
   heading in the list. To give a heading a name of its own for links, see
-  [Link names for headings](/guide/markdown/#heading-names).
+  [Link names](/guide/markdown/#link-names).
 - **Another website**: type its `https://` address.
 
 Drag a link by its handle to move it, or press
@@ -459,9 +459,9 @@ Every published page under the home page is listed unless you say otherwise.
 To leave one out, choose **Page settings…** from its note's menu and clear
 **List in the site's menu and Previous / Next**.
 
-- **The pages under it are left out too**, and so are its posts from a
-  [Journal site](#journal-sites)'s list. **Page settings** says how many
-  pages that is.
+- **The pages under it are left out too.** **Page settings** says how many
+  that is. A [Journal site](#journal-sites) doesn't list any of them as
+  posts either.
 - **It isn't private.** The page still opens at its address, links to it
   still work, and an Indexed page is still in the site's sitemap. To hide a
   page from readers, unpublish it or make it a [members page](#members-pages).

@@ -1,5 +1,17 @@
 ---
 id: f267a0732b3a4757a42589724a315f8d
+site_menu:
+  - "[About](/#about)"
+  - "[[Kitchen sink]]"
+  - "[[Numbered headings|Headings]]"
+  - "[Example](https://example.com)"
+site_footer: "[[Site footer]]"
+site_pager: "false"
+site_hide:
+  - edit
+  - markdown
+redirect_from:
+  - /me.html
 ---
 # Ada Lovelace
 
