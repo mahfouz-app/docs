@@ -24,7 +24,7 @@ renders specially:
 | `[ ] `, `[x] `, `[] ` at line start | Checkbox (click to toggle) |
 | `> ` at line start | Blockquote |
 | `> [!NOTE]` as a quote's first line (also `TIP`, `IMPORTANT`, `WARNING`, `CAUTION`) | Callout (see [Callouts](#callouts)) |
-| `> [!HERO]` as a quote's first line (also `STATS`, `CARDS`, `TIMELINE`, `TAGS`, `BUTTONS`) | Page section (see [Page sections](/guide/page-sections/)) {% include since.html v="0.35.0" %} |
+| `> [!HERO]` as a quote's first line (also `STATS`, `CARDS`, `TIMELINE`, `TAGS`, `BUTTONS`, `LABEL`) | Page section (see [Page sections](/guide/page-sections/)) {% include since.html v="0.35.0" %} |
 | `---` on its own line | Horizontal rule **and** a page/slide break (see [Presenting](/guide/slides/)) |
 | <code>&#96;&#96;&#96;</code> fenced block | Code block, syntax highlighted (see [Code blocks](#code-blocks)) |
 | `$x^2$`, `$$…$$` | Math, inline or on its own lines (see [Math](#math)) |
