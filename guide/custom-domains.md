@@ -276,6 +276,8 @@ page of the site:
 
 - **Site title**: the name in the header. Leave it empty to use the home
   page's title.
+- **Site icon** {% include since.html v="0.35.0" %}: the picture in browser
+  tabs. See [The site's icon](#site-icon).
 - **Navigation**: **Theme** uses the theme's layout (the button says which,
   such as **Theme (Sidebar)**). **Top bar** and **Sidebar** choose one
   whatever the theme, and **None** leaves the navigation out.
@@ -284,10 +286,41 @@ page of the site:
   Links must start with `https://`.
 
 Click **Save** to write them and update the site. They're stored in the
-home page's note as the `site_title`, `site_nav` (`top`, `sidebar` or
+home page's note as the `site_title`, `site_icon`, `site_nav` (`top`, `sidebar` or
 `none`) and `site_footer` [attributes](/guide/attributes/), so you can also
 set them in its Attributes panel. They're read from the home page only: on
 any other page they do nothing.
+
+### The site's icon {% include since.html v="0.35.0" %} {#site-icon}
+
+A site can have its own icon, shown in browser tabs and bookmarks. In
+**Page settings…**, click **Upload…** beside **Site icon** and choose an
+image, then click **Save**. The image is saved to your vault's `files`
+folder. To use an image that's already in the vault, type its path instead,
+such as `/files/icon.png`. Without an icon, browsers show their own blank one.
+
+The image can be a PNG, SVG, JPEG, GIF or WebP file of up to 256 KB. A
+square PNG of about 180 by 180 pixels, with no transparent areas, works best:
+
+- PNG icons show in every browser. Safari shows SVG icons from version 26.
+- A PNG is also the icon on a phone's home screen. iPhones fill transparent
+  areas with black.
+- Browsers shrink a wide image to fit, so it can be hard to make out.
+
+An SVG file with scripts, or with links to other files, isn't accepted. If
+the image can't be used, the page still publishes, the site keeps the icon it
+had, and a notification says why.
+
+To change the icon, choose another image. If you replace the file and keep its
+name, the site gets the new one the next time the home page is updated. To
+remove the icon, clear the field and click **Save**. When you change or remove
+the icon, its old file is deleted from the vault too, unless something else in
+the vault uses it. It stays in the vault's history.
+
+The icon can be opened by anyone who has its address, also on a site whose
+pages are for members only. It shows on your domain only: the same pages on
+p.mahfouz.app, and form pages, have none. Browsers keep icons for a while, so
+a new one can take some time to show.
 
 ### Navigation {% include since.html v="0.33.0" %} {#navigation}
 
