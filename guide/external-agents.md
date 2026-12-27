@@ -184,7 +184,7 @@ the app open.
 
 ### Agents connected online {% include since.html v="0.35.0" %} {#agents-connected-online}
 
-In the desktop app, Settings → AI → External agents lists your
+In the desktop app, Settings → Agents & apps lists your
 **Connected clients** in two groups:
 
 - **On this computer**: the clients you connected with a token, as
@@ -205,11 +205,12 @@ repositories, unpublish its pages, or revoke it: see
   while it's off.
 - **Some work through a browser tab.** An agent marked **Works through a
   browser tab** uses the vaults open in that browser, so its access is set
-  there, in Settings → AI. In the desktop app you can only revoke it.
+  there, in Settings → Agents & apps. In the desktop app you can only
+  revoke it.
 
 Apps that sync with your repositories through the [API](/guide/api/) are
-in **Settings → Integrations**, which the desktop app has too. There you
-can change their access or revoke them.
+under **Integrations**, at the bottom of the same page. There you can
+change their access or revoke them.
 
 ## Connect an agent on the web {% include since.html v="0.12.0" %} {#connect-an-agent-on-the-web}
 
