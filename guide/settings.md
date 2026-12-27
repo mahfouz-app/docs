@@ -8,7 +8,36 @@ permalink: /guide/settings/
 
 Open **Settings** from the account menu (the account button at the bottom
 of the left rail), with <kbd>Mod</kbd><kbd>,</kbd> (<kbd>Mod</kbd><kbd>;</kbd>
-on the web), or on desktop from menu **Mahfouz → Settings…**. Settings apply
+on the web), or on desktop from menu **Mahfouz → Settings…**.
+
+## Find your way around {% include since.html v="0.35.0" %} {#find-your-way-around}
+
+Settings fills the window. Its pages are in the sidebar, in four groups:
+
+| Group | Pages |
+|---|---|
+| App | General, Editor, Notifications, Shortcuts |
+| Account | Account, Plan, Organization |
+| Connections | AI (desktop app only), Agents & apps, Calendars, Plugins and the pages your plugins add |
+| Vaults | Vaults, Published pages |
+
+- **Search**, at the top, finds a setting by name and says which page it's
+  on.
+- **Back to notes**, or <kbd>Esc</kbd>, closes Settings.
+- **Vaults** lists your vaults; search them by name, and click one to open
+  its own settings. They take the sidebar's place: **Vault** (Storage,
+  Collaborators), **Writing** (Notes, Templates, Fields, Dictionary),
+  **Organize** (Attributes, Workflows) and **Share** (Publishing, Slides).
+  **All settings** goes back. The guide calls these pages **Vault Settings**.
+- **On a phone**, Settings opens on the list of pages, and each page opens
+  over it.
+
+A page shows only where it applies: **Calendars**, for example, needs you to
+be signed in.
+
+## Editor and appearance
+
+These settings apply
 instantly and are stored in `.config/settings.md` (a plain Markdown file
 you can hand-edit):
 
@@ -21,7 +50,7 @@ you can hand-edit):
 
 ### Font {% include since.html v="0.33.0" %} {#font}
 
-**Settings → General → Font** is one dropdown. Its **Styles** are Serif,
+**Settings → Editor → Font** is one dropdown. Its **Styles** are Serif,
 Sans-serif and Monospace. In Mahfouz for Mac it also lists your
 **Installed fonts**, each shown in its own face, with a search box at the
 top. A line of sample text under the field shows the font you chose. The
@@ -54,15 +83,15 @@ A single note can be shown Light or Dark whatever the Color mode, from the
 **Appearance** button in its [bottom bar](/guide/toolbar/#the-bottom-bar).
 That choice is kept on this device only.
 
-**Slash command menu** (Settings → General, on by default) turns the
+**Slash command menu** (Settings → Editor, on by default) turns the
 [slash menu](/guide/slash-menu/) on or off. Unlike the settings above, it's
 stored on this computer only, not in the vault. So is **Emoji suggestions
 when typing :**, which turns the [`:` emoji suggestions](/guide/slash-menu/#emoji)
 on or off.
 
-**Note outline** (Settings → General, on by default) shows or hides the
+**Note outline** (Settings → Editor, on by default) shows or hides the
 [outline](/guide/editor/#outline-table-of-contents--page-preview) that floats
-over the editor's right edge. **Page previews** (Settings → General, off by
+over the editor's right edge. **Page previews** (Settings → Editor, off by
 default) shows or hides the [page preview](/guide/editor/#outline-table-of-contents--page-preview)
 column to the left of the editor. Both are stored on this computer only.
 
@@ -115,7 +144,12 @@ which calendars show in your daily notes, and opens the vault's meeting
 template: see [Calendars & meeting notes](/guide/calendar/).
 {% include since.html v="0.33.0" %}
 
-Settings → AI → External agents connects AI apps such as Claude Code and
+**Settings → AI** (desktop app) lists the providers the assistant inside
+Mahfouz can use, and whether each has a key saved. **Add** opens a field for
+the key under the provider, **Replace** changes a saved one, and **Used by
+the agent** marks the one the assistant is on. {% include since.html v="0.35.0" %}
+
+**Settings → Agents & apps** {% include since.html v="0.35.0" %} connects AI apps such as Claude Code and
 claude.ai to your vaults: see [External agents (MCP)](/guide/external-agents/).
 In the desktop app it also lists the
 [agents connected online](/guide/external-agents/#agents-connected-online),
@@ -140,20 +174,23 @@ note, use the web address: notes don't open `mahfouz://` links.
 
 | Settings page | Name in the link |
 |---|---|
-| Account | `account` |
-| Organization | `organization` |
-| Calendars | `calendars` |
 | General | `general` |
-| Plugins | `plugins` |
+| Editor | `editor` |
 | Notifications | `notifications` |
-| AI | `ai` |
-| Agents & apps, for its integrations | `integrations` |
 | Shortcuts | `shortcuts` |
+| Account | `account` |
+| Plan | `plan` |
+| Organization | `organization` |
+| AI (on the web, Agents & apps) | `ai` |
+| Agents & apps | `agents` |
+| Agents & apps, for its integrations | `integrations` |
+| Calendars | `calendars` |
+| Plugins | `plugins` |
 | Vaults | `vaults` |
 | Published pages | `published` |
-| Plan | `plan` |
+| Published pages → Custom domains | `domains` |
 
-A vault's own tabs are `vault/` and the tab's name: `vault/storage`,
+A vault's own pages are `vault/` and the page's name: `vault/storage`,
 `vault/notes`, `vault/collaborators`, `vault/fields`, `vault/attributes`,
 `vault/templates`, `vault/workflows`, `vault/dictionary`, `vault/slides` and
 `vault/publishing`. They open the vault you're using, so the same link works

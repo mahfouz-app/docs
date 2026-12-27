@@ -94,8 +94,8 @@ counts once.
   one first, or upgrade." Approving an agent again for repositories agents
   already reach always works.
 - **Over the limit**, after you move to a lower plan or your plan ends, the
-  repositories agents were given most recently pause. In Settings → AI →
-  External agents each shows **Paused — over your plan's limit**, with
+  repositories agents were given most recently pause. In Settings →
+  Agents & apps {% include since.html v="0.35.0" %} each shows **Paused — over your plan's limit**, with
   **Upgrade**. An agent that calls one is told:
 
   > owahab/notes is paused: your Mahfouz plan allows agents in 2
@@ -134,7 +134,7 @@ more memory and uses agent hours faster:
 | Medium | 4 GiB | 4 agent hours |
 | Large | 6 GiB | 6 agent hours |
 
-**Size** next to each repository in Settings → AI → External agents picks
+**Size** next to each repository in Settings → Agents & apps picks
 it, on the web and in the desktop app {% include since.html v="0.35.0" %}.
 Under it, Settings shows the size's memory, how fast it uses
 hours, about how many of your hours are left this month at that size, and
@@ -168,7 +168,7 @@ hours this month**, with the sizes they ran at.
 
 ## Set up your client {% include since.html v="0.22.0" %} {#set-up-your-client}
 
-Settings → AI → External agents shows a card for each client Mahfouz
+Settings → Agents & apps {% include since.html v="0.35.0" %} shows a card for each client Mahfouz
 knows, each with its own **Connect** button. **Connect** opens the
 client's section below and copies what you need: the connector URL, or the
 command to run. On the web, VS Code's button reads **Open in VS Code**.
@@ -287,7 +287,7 @@ only start local (stdio) servers needs the desktop app instead: see
 
 ## Manage a connected agent
 
-An agent connected this way appears in Settings → AI → External agents
+An agent connected this way appears in Settings → Agents & apps
 marked **Works on GitHub**, with its repositories listed under it. In the
 desktop app it's under **Online**, with the same controls as on the web
 {% include since.html v="0.35.0" %}.
@@ -367,8 +367,8 @@ GitHub.
   retry**: the page went up, but recording it in the note didn't reach
   GitHub, so Mahfouz took the page down again. Ask the agent to publish
   again.
-- **… isn't allowed for this connection; add it in Settings → External
-  agents**: the agent asked for a repository you didn't choose. Add it if
+- **… isn't allowed for this connection; add it in Settings → Agents
+  & apps**: the agent asked for a repository you didn't choose. Add it if
   you want it to have access.
 
 ## Privacy and what Mahfouz keeps

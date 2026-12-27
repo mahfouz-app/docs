@@ -11,8 +11,8 @@ permalink: /guide/account/
 You sign in to Mahfouz [with GitHub](/guide/github/), or with Google or
 Microsoft {% include since.html v="0.33.0" %}, and Mahfouz keeps a
 Mahfouz account for you: what you publish, share, connect to agents and
-pay for belongs to it. **Settings → Account**, the first section of
-Settings, shows that account.
+pay for belongs to it. **Settings → Account** shows
+that account.
 
 ## Signing in {% include since.html v="0.33.0" %} {#signing-in}
 

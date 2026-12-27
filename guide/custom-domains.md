@@ -44,7 +44,7 @@ domain's DNS settings.
    - Choose **Page settings…** from the note's menu, then **Set up…** next
      to **Custom domain**.
    - Choose **Publish ▸ Custom domain…** from the note's **⋯** menu.
-   - Open **Settings → Custom domains**, click **Add domain…**, and choose
+   - Open **Settings → Published pages → Custom domains** {% include since.html v="0.35.0" %}, click **Add domain…**, and choose
      the note. Notes that can't start a site are greyed out, with the
      reason.
    - Or run **Set up a custom domain for the active note's published site**
@@ -80,8 +80,8 @@ must stay.
 
 ## What each status means
 
-The Custom domain dialog, **Page settings** and **Settings → Custom
-domains** show the domain's status:
+The Custom domain dialog, **Page settings** and **Settings → Published
+pages → Custom domains** show the domain's status:
 
 - **Waiting for DNS**: the records aren't in place yet. The dialog lists
   them, and when the request expires.
@@ -419,7 +419,7 @@ already followed a redirect may keep using it for up to five minutes.
 ## Remove a domain
 
 Open the Custom domain dialog (**Manage…** in **Page settings**, or from
-**Settings → Custom domains**), click **Remove**, and confirm. The site stops
+**Settings → Published pages → Custom domains**), click **Remove**, and confirm. The site stops
 answering on your domain, and the pages' p.mahfouz.app addresses work
 again, within a minute; a browser that followed the redirect may take up to
 five. You can delete the DNS records afterwards.
@@ -438,7 +438,7 @@ person who connected it:
 - **Whoever connected a domain** can always remove it, even after losing
   access to the repository.
 
-**Settings → Custom domains** lists your domains and the domains on
+**Settings → Published pages → Custom domains** lists your domains and the domains on
 repositories you can push to, with **Open note** and **Manage…** (or
 **View…**) for each.
 
@@ -466,7 +466,7 @@ connected it.
 - **Over your limit**, after you move to a lower plan or your plan ends,
   domains pause until you're back within it: first any that are already
   **Suspended**, then the ones you connected most recently. Each shows
-  **Paused — over your plan's limit**, and Settings → Custom domains lists them in a banner with **Upgrade**.
+  **Paused — over your plan's limit**, and Settings → Published pages → Custom domains lists them in a banner with **Upgrade**.
 
 A paused domain stops answering, and its pages' p.mahfouz.app addresses work
 again meanwhile. Nothing is removed: the domain, its DNS records and its
