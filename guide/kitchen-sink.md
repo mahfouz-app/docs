@@ -159,6 +159,14 @@ Published, the `day-tasks` block becomes a placeholder, and the Obsidian
 {% include kitchen-sink/kitchen_sink/heading_links.md %}
 ````
 
+## Keys, badges, link names and fold-outs {% include since.html v="0.35.0" %}
+
+`kitchen_sink/guide_formatting.md`
+
+````markdown
+{% include kitchen-sink/kitchen_sink/guide_formatting.md %}
+````
+
 ## A deck: Sample deck
 
 `kitchen_sink/sample_deck/sample_deck.md`
