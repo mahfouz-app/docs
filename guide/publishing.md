@@ -341,6 +341,8 @@ A published page looks like the note does in the editor's
   has a white background, whatever the reader's dark-mode setting is. Docs
   and Journal follow the reader's light or dark setting, and Mono is always
   dark (see [Themes](#themes)). {% include since.html v="0.33.0" %}
+  An image with a [dark version](/guide/media/#dark-images) follows the
+  page. {% include since.html v="0.35.0" %}
 - **The same typography** as Preview: the same headings, lists, task
   checkboxes, tables, quotes and highlights.
 - **Callouts** (`> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]`,
