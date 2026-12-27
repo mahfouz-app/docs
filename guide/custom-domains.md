@@ -333,6 +333,9 @@ The theme's CSS can use the fonts too: `var(--font)` is the body font,
 `var(--heading-font)` the headings' and `var(--mono)` the code font. The
 font faces themselves are named `mf-body`, `mf-heading` and `mf-code`.
 
+To style a hero, cards and the other page sections, see
+[Style sections with a custom theme](/guide/page-sections/#style). {% include since.html v="0.35.0" %}
+
 ### The CSS
 
 The CSS changes how the site's pages look. You can style anything on the

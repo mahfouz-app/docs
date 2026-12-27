@@ -345,6 +345,9 @@ A published page looks like the note does in the editor's
   checkboxes, tables, quotes and highlights.
 - **Callouts** (`> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]`,
   `> [!CAUTION]`) show with their icons and colours.
+- **[Page sections](/guide/page-sections/)**: a hero, figures, cards, a
+  timeline, tags and buttons. A title followed by a hero makes the page a
+  [landing page](/guide/page-sections/#landing-pages). {% include since.html v="0.35.0" %}
 - **Code blocks** are syntax highlighted for JavaScript, TypeScript, JSX,
   Python, JSON, CSS, HTML, Rust, Go, Java, C, C++, PHP, YAML and XML. Other
   languages, and blocks over 64 KB, show as plain monospace text.

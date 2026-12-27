@@ -56,6 +56,9 @@
     - slug: markdown
       title: "Markdown"
       description: "The Markdown syntax Mahfouz understands, from headings and links to tables."
+    - slug: page-sections
+      title: "Page sections & landing pages"
+      description: "Lay out a published page with a hero, figures, cards, a timeline, tags and buttons, all written in Markdown."
     - slug: media
       title: "Images & attachments"
       description: "Add images, video, audio and other files to notes, and how Mahfouz stores them."
