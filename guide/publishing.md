@@ -94,8 +94,25 @@ redirects to the new one.
 
 - A note can be up to 1 MB, each image up to 5 MB, and the whole page up
   to 25 MB.
-- You can have up to 100 published pages at a time.
-- Publishing a lot in a short time is slowed down for a while.
+- How many pages you can have online, and publish or update in an hour,
+  depends on your [plan](/guide/plan/) {% include since.html v="0.35.0" %}:
+
+  | | Free | Pro | Max |
+  |---|---|---|---|
+  | Published pages at a time | 100 | 1,000 | 5,000 |
+  | Pages published or updated in an hour | 50 | 500 | 1,000 |
+  | [Indexed](#visibility) pages at a time | 20 | No separate limit | No separate limit |
+
+- The vaults of an [organization](/guide/organizations/#seats) with a paid
+  plan share 5,000 pages of their own {% include since.html v="0.35.0" %}. Those pages don't count toward
+  your account's.
+- At a limit, Mahfouz doesn't publish the page, and the notification says
+  what the limit is and which plan raises it {% include since.html v="0.35.0" %}.
+- Publishing child notes stops when you reach the hourly limit {% include since.html v="0.35.0" %}. The
+  notification says when you can go on: click **Publish the rest** then.
+- If you move to a lower plan with more pages than it includes, they all stay
+  online {% include since.html v="0.35.0" %}: see [Published pages over a plan's
+  limit](/guide/plan/#pages-over-the-limit).
 
 ## Visibility
 
@@ -113,13 +130,14 @@ A page is either:
 Choosing **Indexed** asks you to confirm. Search engines may keep a copy of
 an indexed page for a while after you make it unlisted again.
 
-Indexed pages need a GitHub account that's at least a week old, and you can
-have up to 20 at a time.
+Indexed pages need a GitHub account that's at least a week old. On Free you
+can have up to 20 at a time. Pro, Max and organizations with a paid plan have
+no separate limit {% include since.html v="0.35.0" %}.
 
 A new page starts with the visibility you choose. {% include since.html v="0.33.0" %} It can't be more
 public than Mahfouz allows: if the choice is refused, nothing is
 published, and the notification says why. Indexed is the one exception:
-if you reach the 20 indexed pages as it's published, the page is published
+if you reach Free's 20 indexed pages as it's published, the page is published
 unlisted instead, and the notification says so.
 
 Updating a page keeps its visibility. Unpublishing it and publishing it
@@ -268,7 +286,8 @@ notes of "Trip notes"…**). {% include since.html v="0.21.0" %}
   notification gives its link.
 - The parent's page and every child page follow your edits. {% include since.html v="0.21.0" %}
 - The child notes published along with a page start with the visibility
-  chosen for it. {% include since.html v="0.33.0" %}
+  chosen for it. {% include since.html v="0.33.0" %} When that's
+  **Members**, child notes added later start as Members too {% include since.html v="0.35.0" %}.
 - A [disk-only note](/guide/history/#auto-commit-and-disk-only-notes) isn't
   published, and neither is a note you pull from a collaborator until you
   change it yourself.
