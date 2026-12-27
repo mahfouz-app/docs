@@ -167,6 +167,10 @@ you click it in. Your other browsers hide their vaults instead (see below).
 If you were already signed out in a browser before Mahfouz 0.35.0, it still
 shows its vaults. To remove them, sign in there and sign out again.
 
+Vaults you opened before 0.35.0 while signed in with Google or Microsoft
+aren't tied to your account, so they aren't hidden when your session ends.
+Signing out removes them like the rest.
+
 ### When your session ends {#when-your-session-ends}
 
 A session lasts up to 30 days, and ends sooner if you use **Sign out
@@ -174,6 +178,10 @@ everywhere** in another browser. When it ends by itself, Mahfouz hides the
 vaults in that browser and shows **Sign in to open your vaults**. Nothing is
 deleted, and changes that weren't synced are still there. Click **Sign in**
 and use the same account to open the vaults again.
+
+If you have Mahfouz open at that moment, it saves your notes and hides
+everything at once. Text that can't be saved, such as a change to a shared
+note that hadn't been sent yet, is lost.
 
 - **Hiding isn't encryption.** It's a screen in front of the vaults. The
   notes are still stored in the browser, where someone with the know-how can
@@ -189,8 +197,8 @@ and use the same account to open the vaults again.
 
 If you sign in with a different account in the same browser, the first
 account's vaults stay hidden there, with their unsynced changes, and open
-when that account signs in again. Its open tabs, pins and agent chats in that
-browser don't come back.
+when that account signs in again. Its open tabs, pins, agent chats and
+installed plugins in that browser don't come back.
 
 Meanwhile a notice says **Another account's vaults are hidden**. Click
 **Remove vaults…** on it (**Remove vault…** for just one) to delete them from

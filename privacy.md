@@ -5,7 +5,7 @@ description: "Your notes stay on your computer. They go to a cloud or an AI only
 permalink: /privacy/
 ---
 
-*Effective 26 December 2026*
+*Effective 27 December 2026*
 
 Your notes are files in a folder on your computer, and that's where they
 stay. Mahfouz has no cloud of its own, keeps no copy of your notes, and
@@ -313,8 +313,11 @@ account in Settings → Account on the web ([how](/guide/account/#delete-your-ac
 That unpublishes your pages (their remaining records included), deletes
 your forms' waiting responses and the files they keep, ends your
 shares and agent connections, deletes your calendar connections, cancels your plan and deletes your Stripe
-customer, and deletes your account and its ID. It doesn't touch your
-vaults, and Stripe keeps your invoices for as long as the law requires.
+customer, and deletes your account and its ID. It also deletes your
+[vaults on Mahfouz](/guide/vaults/#new-vault-on-mahfouz), with their notes
+and history, and removes the copies of your vaults in the browser you
+delete it from. Your GitHub repositories and the folders on your computer
+aren't touched. Stripe keeps your invoices for as long as the law requires.
 To ask what we hold about you, or to have the remaining record of
 an unpublished page deleted, email
 [privacy@influpert.com](mailto:privacy@influpert.com). Depending on where you
