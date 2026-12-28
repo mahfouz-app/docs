@@ -18,8 +18,8 @@ Settings → **Fields**. Fields are also in the [slash menu](/guide/slash-menu/)
 For a date, type a space and <kbd>!</kbd> instead (see
 [Tasks](/guide/tasks/#set-a-date)). {% include since.html v="0.13.0" %}
 
-Fields also work in a slides template's header or footer (Vault Settings →
-**Slides**), or a note's `header` / `footer` attribute, where (unlike in
+Fields also work in a [theme's header or footer](/guide/themes/#header-and-footer)
+(Vault Settings → **Themes**) {% include since.html v="0.36.0" %}, or a note's `header` / `footer` attribute, where (unlike in
 the editor) they're evaluated fresh every time the note is presented or
 exported, so a date stays current. Write a field there as `{name}`, such
 as `{signature}`. The older `!name` still works: use it if the vault is
@@ -27,7 +27,8 @@ also opened with a version before 0.13.0, which shows `{name}` as written.
 {% include since.html v="0.13.0" %} A [token](#tokens) (`{date}`, `{iso}`, `{uuid}`, `{id}`,
 `{title}`, `{page}`, `{total}`, in any case) wins over a field with the
 same name. The Slide number and Slide count types have a value only
-there.
+there: in a PDF or a Word document they're the page's number and the number of
+pages. {% include since.html v="0.36.0" %}
 
 [Note templates](/guide/templates/) fill in fields too, when a note is
 made from one or a template is inserted. {% include since.html v="0.33.0" %}
@@ -55,8 +56,8 @@ Each field has a type: {% include since.html v="0.13.0" %}
 | Random text | A new random ID each time. |
 | Note ID | The note's ID. |
 | Note title | The note's title. |
-| Slide number | The slide's number, in headers and footers only. |
-| Slide count | The number of slides, in headers and footers only. |
+| Slide number | The slide's or page's {% include since.html v="0.36.0" %} number, in headers and footers only. |
+| Slide count | The number of slides or pages {% include since.html v="0.36.0" %}, in headers and footers only. |
 
 ### Built-in fields {% include since.html v="0.13.0" %} {#built-in}
 
@@ -72,8 +73,8 @@ take their names.
 | `iso` | An ISO 8601 timestamp |
 | `uuid` | A random UUID |
 | `id` | The note's ID {% include since.html v="0.13.0" %} |
-| `page` | The slide number (headers and footers only) |
-| `total` | The slide count (headers and footers only) |
+| `page` | The slide or page {% include since.html v="0.36.0" %} number (headers and footers only) |
+| `total` | The number of slides or pages {% include since.html v="0.36.0" %} (headers and footers only) |
 
 `title` is no longer a built-in field. A vault that already has it keeps
 it as one of its own fields, which you can change or delete; new vaults
@@ -164,7 +165,7 @@ through as written.
 | `{uuid}` | A random UUID |
 | `{id}` | The note's ID {% include since.html v="0.13.0" %} |
 | `{title}` | The note's title |
-| `{page}`, `{total}` | The slide number and slide count, in headers and footers only |
+| `{page}`, `{total}` | The slide or page {% include since.html v="0.36.0" %} number, and how many there are, in headers and footers only |
 
 A literal `{id}` already in a header or footer now expands to the note's
 ID. {% include since.html v="0.13.0" %}

@@ -461,7 +461,8 @@ is active"):
 - **Page preview** (collapsible column to the left of the editor) shows
   thumbnail cards for each "page": the note split wherever a bare `---`
   line appears (the same rule [presenting](/guide/slides/)
-  uses for slide breaks). Click a thumbnail to jump there. Drag cards to
+  uses for slide breaks). A page with a [layout](/guide/layouts/) shows it in
+  its thumbnail. {% include since.html v="0.36.0" %} Click a thumbnail to jump there. Drag cards to
   reorder pages, or right-click one for **Move up / Move down / Delete
   page**. It's off by default: turn it on in [Settings → Editor →
   **Page previews**](/guide/settings/) {% include since.html v="0.35.0" %}. Switched off, the column isn't

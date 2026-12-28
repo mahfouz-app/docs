@@ -55,9 +55,10 @@ Each of these is off until you turn it on:
 - **External agents.** **Allow external agents (MCP)** is off until you
   turn it on, and each agent reaches only the vaults you tick. On the
   desktop, agents connect to the app on your computer only. You choose
-  which of their edits wait for you: see [Approval
-  modes](/guide/external-agents/#approval-modes).
-- **Publishing.** Only the note you publish goes out. The rest of the
+  which of their edits wait for you: see [Ask before
+  changes](/guide/external-agents/#ask-before-changes).
+- **Publishing.** Only the note you publish goes out, with its images and the
+  files of the [theme](/guide/themes/) it uses, if you made one. The rest of the
   vault, its settings and [people](/guide/people/#privacy) are never sent.
 - **Plugins.** A plugin is installed only after you approve it, and it
   can reach only the web addresses it lists.
@@ -102,17 +103,17 @@ and its random id is deleted. A crash that happened while it was on is still
 reported the next time you open the app. See [Help improve
 Mahfouz](/guide/telemetry/).
 
-## Google Fonts in slides templates
+## Google Fonts in themes {#google-fonts-in-slides-templates}
 
-A [slides template](/guide/slides/#editing-a-template) font can be a
-Google Fonts family, such as Inter. The font then loads from Google
-whenever it's drawn: when you present a deck or export it as PDF, and in
-the template preview in Settings → Slides, on the desktop and on the web.
-Each load sends your IP address and the font's name to Google, under
+A [theme](/guide/themes/#brand) can use a Google Fonts family, such as Inter.
+The font then loads from Google when you present a deck or export it as PDF,
+and in readers' browsers when they open your site on your own domain. Each load
+sends that computer's IP address and the font's name to Google, under
 [Google's privacy policy](https://policies.google.com/privacy). It sends
-no note content.
+no note content. Editing a theme loads nothing from Google, and a Word file
+only names the font.
 
-To avoid it, pick a `.woff2` font file instead of a Google family: it's
+To avoid it, choose a `.woff2` font file instead of a Google family: it's
 copied into the vault's `files/` folder and never fetched from Google.
 
 ## On the web

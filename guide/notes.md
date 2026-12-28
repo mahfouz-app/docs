@@ -316,33 +316,107 @@ opens the Export dialog. Pick a format card, then **Export**:
   **PDF export** plugin: while it's off, the PDF card's **Turn on…** opens
   Settings → Plugins. See [Slides](/guide/slides/).
 
-PDF and PowerPoint ask for the page shape: **Orientation**, **Portrait** or
-**Landscape**. It starts on the note's own [Orientation](/guide/attributes/),
-or Portrait when it has none, and applies to that export only: the
-note isn't changed. {% include since.html v="0.33.0" %}
+Word and PDF also let you choose how the file looks: its
+[theme](#export-theme), its [header and footer](#export-header-footer) and its
+[paper and margins](#export-page-setup). {% include since.html v="0.36.0" %}
+
+PowerPoint asks only for **Orientation**, **Portrait** or **Landscape**. It
+starts on the note's own [Orientation](/guide/attributes/), or Portrait when
+it has none, and applies to that export only: the note isn't changed. {% include since.html v="0.33.0" %}
 
 **Include children** adds every note under this one; in a Word document
 each starts on a new page. **Exclude files and images** leaves attachments
 out.
 
-Word and PDF use the note's font: its own [Font](/guide/attributes/) when
-it has one, else the vault's [Settings → Editor → Font](/guide/settings/#font). The
-dialog names it under the format cards, for example **Font: Charter (from
-this note).** or **Font: Serif (from Settings).** With **Include children**,
-the whole export uses the font of the note you're exporting; the children's
-own fonts aren't used. {% include since.html v="0.33.0" %}
+### Theme {% include since.html v="0.36.0" %} {#export-theme}
 
-- **Word** sets the document's font: Georgia for Serif, Arial for
-  Sans-serif, Courier New for Monospace, or the installed font you chose.
-  Someone opening the document on a computer without that font sees their
-  own default font; the dialog says so. Body text and headings use it;
-  code and math keep their own fonts. Only the font for Latin text is set,
-  so Arabic, Chinese, Japanese and Korean text keep Word's own fonts. {% include since.html v="0.33.0" %}
-- **PDF** uses the note's font only when the note's
-  [slides template](/guide/slides/) sets no font anywhere (its base, a
-  layout section or the first slide): a template's font wins, and the
-  dialog says so when the note's font is an installed one. Presenting
-  doesn't change: it uses the template's fonts as before. {% include since.html v="0.33.0" %}
+**Theme** gives the file a [theme](/guide/themes/)'s primary color, logo and
+fonts. It starts on the note's own theme, or the vault's when the note has
+none. Pick another one, or **None**, to change this export only. The button
+beside it, such as **Use Acme**, goes back.
+
+In a Word document, the primary color is used for headings and links, and only
+when it's easy to read on white.
+
+### Header and footer {% include since.html v="0.36.0" %} {#export-header-footer}
+
+Turn on **Header and footer** to print them on every page. The line under the
+switch says where they come from, such as **From this note and Acme.**
+
+- The note's own `header` and `footer` [attributes](/guide/attributes/) come
+  first, then the [theme's](/guide/themes/#header-and-footer). `none` in the
+  attribute leaves that one out.
+- They can hold [fields](/guide/fields/): `{page}` is the page's number and
+  `{total}` the number of pages.
+- Either one can be another note. Write only its link, such as
+  `[[Letterhead]]`, and that note's text is used, without its title.
+- `title_slide: true` on the note leaves both off the first page.
+- One taller than a third of the page is cut off, and the notification says
+  so.
+
+### Page setup {% include since.html v="0.36.0" %} {#export-page-setup}
+
+A page is A4, portrait, with margins of 2.5 cm, unless the theme or the note
+says otherwise. Under **Page setup**:
+
+- **Paper**: **A4**, **A5**, **US Letter** or **US Legal**. A PDF also has
+  **Slides (16:9)**.
+- **Orientation**: **Portrait** or **Landscape**. It starts on the note's
+  [Orientation](/guide/attributes/), then the theme's.
+- **More** has **Margins** (**Normal**, **Narrow** or **Wide**; other
+  margins from the theme show as **Custom**) and **Gutter**, extra space on the left for binding.
+
+A line above them says where the settings come from, such as **Paper and
+margins from Acme.** Once you change one, a button takes you back to them. To
+keep a page setup, put it in the [theme](/guide/themes/#page-setup).
+
+A PDF of a [presentation](/guide/slides/) starts as slides. Pick a paper to
+print it as pages.
+
+### Fonts {#export-fonts}
+
+The dialog names the font, for example **Font: Charter (from this note).** It
+comes from the first of these that has one: {% include since.html v="0.36.0" %}
+
+1. The note's own [Font](/guide/attributes/). It's used for text and headings.
+2. The theme. Its code font is used for code, whichever font the text has.
+3. The vault's [Settings → Editor → Font](/guide/settings/#font).
+
+With **Include children**, the whole export uses the font of the note you're
+exporting; the children's own fonts aren't used. {% include since.html v="0.33.0" %}
+
+- **In Word**, Serif is Georgia, Sans-serif is Arial and Monospace is Courier
+  New. Someone who doesn't have an installed font you chose sees their own
+  default font. Word can't use a font file a theme brings, so it takes the
+  next font instead, and the notification says so. {% include since.html v="0.36.0" %} Only the font for Latin
+  text is set, so Arabic, Chinese, Japanese and Korean text keep Word's own
+  fonts. {% include since.html v="0.33.0" %}
+- **In a PDF**, a theme's font files work. In a PDF made as slides, a font in
+  the theme's slides design comes before the theme's and the vault's, but the
+  note's own font still wins. {% include since.html v="0.36.0" %}
+
+### Text that doesn't fit in a PDF {% include since.html v="0.36.0" %} {#export-cut-off}
+
+In a PDF, each [part of the note](/guide/layouts/#parts) is one page. Text
+that's too long for its page is cut off: it doesn't go on to the next one. The
+notification then says **with text cut off** and names the pages. Split those
+parts with `---`, or use smaller margins, and export again. In a Word document,
+text runs on to the next page as usual.
+
+### Plugin versions {% include since.html v="0.36.0" %} {#export-plugins}
+
+A PDF needs newer plugins for some of this: **Slidev presentations** 1.12.0
+and **PDF export** 1.4.0.
+
+- A paper size, margins or a gutter
+- A header or footer that has columns, has several lines or is a note
+- The **Wide left**, **Wide right** and **Three columns**
+  [layouts](/guide/layouts/#older-plugins)
+
+With an older plugin, the export stops and offers **Update**. Notes that use
+none of these export as before.
+
+### Tags and people {#export-tags-people}
 
 Word and PDF (and any other format a plugin adds) offer two more choices,
 both **As written** until you change them:
@@ -357,6 +431,8 @@ A `#` or `@` in code, a URL, a link, a `[[wikilink]]` or an email address
 isn't a tag or a mention, so it's left alone. Markdown offers neither
 choice: it copies the note's file exactly as written.
 
+### What the dialog remembers {#export-remembered}
+
 The dialog remembers what you chose the last time you exported: the
 format, **Include children**, the content and the **Tags** and **People**
 choices, which a Markdown export keeps for next time. Cancelling forgets
@@ -364,7 +440,12 @@ what you changed. The choices are kept on this device only, not in the
 vault. If the format you used last isn't offered any more (its plugin is
 off), the dialog opens on the first format instead. {% include since.html v="0.33.0" %}
 
-What a Word document keeps:
+The theme, the header and footer and the page setup aren't remembered: they
+start from the note and its theme every time. {% include since.html v="0.36.0" %}
+
+### What a Word document keeps {#export-word}
+
+It keeps:
 
 - Headings (as Word's heading styles, so the navigation pane works), bold,
   italic, strikethrough, inline code, highlights, and links to web pages
@@ -377,8 +458,12 @@ What a Word document keeps:
 - Blocks a plugin draws, such as diagrams, as pictures when the vault has
   that plugin on; otherwise as their code. {% include since.html v="0.21.0" %}
 - A `[TOC]` marker, as a numbered list of the headings.
+- The theme's logo, and its primary color on headings and links. {% include since.html v="0.36.0" %}
+- The header and footer, with page numbers Word keeps up to date. {% include since.html v="0.36.0" %}
+- [Layouts](/guide/layouts/): columns side by side, a picture beside its text,
+  a cover alone on its own page and a large statement. {% include since.html v="0.36.0" %}
 
-What it leaves out or changes:
+It leaves out or changes:
 
 - Links to other notes, and `[[wikilinks]]`, become plain text.
 - Math stays as its TeX source.
@@ -391,5 +476,5 @@ What it leaves out or changes:
 - The note's attributes (frontmatter) aren't exported; its title becomes
   the document's title.
 
-The page is US Letter. Encrypted notes can't be exported, and export is
+Encrypted notes can't be exported, and export is
 desktop only.

@@ -10,12 +10,17 @@ source: https://github.com/mahfouz-app/plugins/tree/main/plugins/pdf
 ---
 
 Adds **PDF** to the Export dialog: a note's menu → **Export…** (or
-<kbd>Cmd/Ctrl</kbd><kbd>Shift</kbd><kbd>E</kbd>). The note renders as a deck,
-styled by the vault's slides template, and **Save…** asks where to put the
-file once it's ready.
+<kbd>Cmd/Ctrl</kbd><kbd>Shift</kbd><kbd>E</kbd>). **Save…** asks where to put
+the file once it's ready.
 
+- A PDF comes as slides, or on paper such as A4 or US Letter, with margins and
+  the note's [theme](/guide/themes/), header and footer {% include since.html v="0.36.0" %}. This
+  needs version 1.4.0 of this plugin.
+- Each `---` in the note starts a page. Text that doesn't fit on a page is cut
+  off, and the export says on which pages {% include since.html v="0.36.0" %}.
 - It renders with [Slidev presentations](/plugins/mahfouz/slidev/), which
   installs with it.
 - Progress shows on the notification bell.
 
-See [Presenting notes as slides](/guide/slides/) for templates.
+See [Presenting notes as slides](/guide/slides/) and
+[Themes](/guide/themes/).

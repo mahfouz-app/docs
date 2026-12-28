@@ -48,11 +48,13 @@ permalink: /guide/media/
 
   Preview shows the one that matches the note's own light or dark, with the
   same width for both. **Copy**, **Download** and **Replace file…** act on
-  the one shown. On a [published page](/guide/publishing/#themes), Docs and
+  the one shown. On a [published page](/guide/themes/#pick), Docs and
   Journal show the one that matches the reader's setting, Mono shows the
   dark one, and Default and Essay always show the light one. Notes
   [shared with people](/guide/sharing/), exports and copies show the light
   one. Mahfouz keeps the dark file for as long as a note names it.
+- **An image beside text**: give that part of the note the **Image left** or
+  **Image right** [layout](/guide/layouts/#images). {% include since.html v="0.36.0" %}
 - **Remote images**: `http(s)://` image URLs only render if you've turned
   on **"Render external images in this note"** in the
   [Attributes panel](/guide/attributes/#attributes-panel), off by default, per note.

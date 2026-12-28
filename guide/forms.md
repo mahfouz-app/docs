@@ -72,7 +72,8 @@ column's type:
 | Attachment, Image | A file upload (see [Files](#files)) |
 
 Relation, rollup, color, font, audio and video columns can't be asked for,
-and neither can the attributes Mahfouz keeps for itself.
+and neither can the attributes Mahfouz keeps for itself, such as `tags`,
+`icon`, `theme`, `layout`, `header` and `footer`. {% include since.html v="0.36.0" %}
 
 One question can be **Page text** instead of a column: a longer answer
 written into the row's page, under a heading named after the question.
