@@ -24,7 +24,7 @@ renders specially:
 | `[ ] `, `[x] `, `[] ` at line start | Checkbox (click to toggle) |
 | `> ` at line start | Blockquote |
 | `> [!NOTE]` as a quote's first line (also `TIP`, `IMPORTANT`, `WARNING`, `CAUTION`) | Callout (see [Callouts](#callouts)) |
-| `> [!HERO]` as a quote's first line (also `STATS`, `CARDS`, `TIMELINE`, `TAGS`, `BUTTONS`) | Page section (see [Page sections](/guide/page-sections/)) {% include since.html v="0.35.0" %} |
+| `> [!HERO]` as a quote's first line (also `STATS`, `CARDS`, `TIMELINE`, `TAGS`, `BUTTONS`, `LABEL`) | Page section (see [Page sections](/guide/page-sections/)) {% include since.html v="0.35.0" %} |
 | `---` on its own line | Horizontal rule **and** a page/slide break (see [Presenting](/guide/slides/)) |
 | <code>&#96;&#96;&#96;</code> fenced block | Code block, syntax highlighted (see [Code blocks](#code-blocks)) |
 | `$x^2$`, `$$…$$` | Math, inline or on its own lines (see [Math](#math)) |
@@ -33,6 +33,10 @@ renders specially:
 | `<https://example.com>` | Bare autolink |
 | `[[Note Title]]` | Wikilink to another note by title |
 | `[[folder/Note Title\|text]]` | Wikilink to a note in a folder, shown as "text" |
+| `<kbd>Enter</kbd>` | A key (see [Keys](#keys)) {% include since.html v="0.35.0" %} |
+| `[text](url "badge")` | A badge (see [Badges](#badges)) {% include since.html v="0.35.0" %} |
+| `## Title {#name}` | A heading with a link name (see [Link names](#link-names)) {% include since.html v="0.35.0" %} |
+| `<details>` with a `<summary>` | A fold-out (see [Fold-outs](#fold-outs)) {% include since.html v="0.35.0" %} |
 | `#tag` | Tag (filterable in the Sidebar) |
 | `![alt](path)` alone on a line | Embedded image/video/audio, auto-detected from the file extension |
 | GitHub-style pipe table (`\| a \| b \|` rows with a `---` separator row) | Interactive table in Preview mode |
@@ -235,6 +239,91 @@ heading and exports are unchanged. The setting is the note's
 `heading_numbers: true` [attribute](/guide/attributes/), so it travels with
 the note to collaborators and other devices. Choose **Number headings**
 again to turn it off.
+
+## Link names {% include since.html v="0.35.0" %} {#link-names}
+
+A link to a heading goes by the heading's text, so it breaks when you reword
+the heading. Give the heading a name of its own and the link stays good:
+
+```markdown
+## What's in the menu {#menu-items}
+
+See [the commands](#menu-items).
+```
+
+- A name is letters, digits, `-`, `_` and `.`, in `{#…}` at the end of the
+  heading, after a space.
+- Link to it from this note with `#menu-items`, or from another with
+  `[the commands](slash_menu.md#menu-items)` or `[[Slash menu#menu-items]]`.
+- Links by the heading's text keep working. If a name is the same as another
+  heading's text, the link goes to the heading with the name.
+- In Preview the name is hidden until the cursor is on the heading. It's never
+  shown in the outline, a table of contents or a published page, and it isn't
+  a tag.
+- The heading a note opens with can't have one: a link to the note already
+  goes there. The braces stay as text.
+
+Names that start with `mf-`, `mf_` or `q-` are used by published pages, so
+they stay as text too.
+
+## Keys {% include since.html v="0.35.0" %} {#keys}
+
+Write a key between `<kbd>` and `</kbd>`, one pair for each key:
+
+```markdown
+Press <kbd>Ctrl</kbd><kbd>Enter</kbd> to follow a link.
+```
+
+Preview and published pages draw each as a keycap. A Word document shows it in
+the code font. Keep both tags on one line, with nothing else in the opening
+one; otherwise the text shows without a keycap.
+
+## Badges {% include since.html v="0.35.0" %} {#badges}
+
+A badge is a small pill beside a heading or a line, such as the version
+something arrived in. It's a link titled `"badge"`:
+
+```markdown
+## Folding code [Since 0.13.0](changelog.md "badge")
+```
+
+Clicking it follows the link. If the link goes nowhere on a published page
+(say, the note it names isn't published), the pill still shows. A badge in a
+heading isn't part of the heading's name, so it's left out of the outline,
+tables of contents and links to the heading. Other Markdown editors show it as
+an ordinary link.
+
+## Fold-outs {% include since.html v="0.35.0" %} {#fold-outs}
+
+A fold-out hides details behind a title. It's written as on GitHub, with a
+blank line after the title and before the end:
+
+```markdown
+<details>
+<summary>Why is a command dimmed?</summary>
+
+Images need an open note. **Any Markdown** works here.
+
+</details>
+```
+
+A published page starts it closed, and a reader opens it from its title. Write
+`<details open>` to start it open. A link to a heading inside opens it in
+current browsers.
+
+In Preview a fold-out is a box that starts open, so you can edit what's in it.
+Its arrow closes and opens it on your screen only: nothing is written to the
+note. Following a link into a closed one, or finding a match there, opens it.
+Click the title to edit it. The `<details>` and `</details>` lines show while
+the cursor is on them, and dragging a fold-out moves all of it.
+
+Preview draws a fold-out when its tags are on lines of their own, as above. In
+a quote, a callout or a list, or without its `</details>`, it doesn't fold:
+its title and text show in place. Fold-outs can hold others.
+
+Keys and fold-outs are the only HTML that Mahfouz draws. Any other tag is left
+out of published pages, and so is the text of a block of HTML such as
+`<div>…</div>`.
 
 ## Tables
 

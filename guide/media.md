@@ -38,6 +38,21 @@ permalink: /guide/media/
   other relative path resolves against the note's own folder (you can't
   reach outside the vault with `../../`). `file:` URLs are rejected.
   `data:` URIs render directly.
+- <span id="dark-images"></span>**A dark version** {% include since.html v="0.35.0" %}: an image can
+  have a second file for dark pages, such as a screenshot of an app in dark
+  mode. Name it in the image's title, after `dark:`:
+
+  ```markdown
+  ![This week's orders](/files/orders.png "dark: /files/orders-dark.png")
+  ```
+
+  Preview shows the one that matches the note's own light or dark, with the
+  same width for both. **Copy**, **Download** and **Replace file…** act on
+  the one shown. On a [published page](/guide/publishing/#themes), Docs and
+  Journal show the one that matches the reader's setting, Mono shows the
+  dark one, and Default and Essay always show the light one. Notes
+  [shared with people](/guide/sharing/), exports and copies show the light
+  one. Mahfouz keeps the dark file for as long as a note names it.
 - **Remote images**: `http(s)://` image URLs only render if you've turned
   on **"Render external images in this note"** in the
   [Attributes panel](/guide/attributes/#attributes-panel), off by default, per note.

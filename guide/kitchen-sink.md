@@ -29,6 +29,18 @@ Below is each note's source.
 {% include kitchen-sink/kitchen_sink/landing_page.md %}
 ````
 
+## A site's menu and footer: Site footer {% include since.html v="0.35.0" %}
+
+Ada Lovelace's `site_*` attributes set the menu, the footer and the links of a
+site on a custom domain, and its `redirect_from` an old address. This note is
+the footer.
+
+`kitchen_sink/site_footer.md`
+
+````markdown
+{% include kitchen-sink/kitchen_sink/site_footer.md %}
+````
+
 ## A database: Reading list
 
 `publishView: true` publishes every view as a table, with a tab for each
@@ -157,6 +169,25 @@ Published, the `day-tasks` block becomes a placeholder, and the Obsidian
 
 ````markdown
 {% include kitchen-sink/kitchen_sink/heading_links.md %}
+````
+
+## Images with a dark version: Dark images {% include since.html v="0.35.0" %}
+
+The picture follows the note's own Light or Dark, in Preview and when
+published. Its files are `files/sample.jpg` and `files/sample-dark.jpg`.
+
+`kitchen_sink/dark_images.md`
+
+````markdown
+{% include kitchen-sink/kitchen_sink/dark_images.md %}
+````
+
+## Keys, badges, link names and fold-outs {% include since.html v="0.35.0" %}
+
+`kitchen_sink/guide_formatting.md`
+
+````markdown
+{% include kitchen-sink/kitchen_sink/guide_formatting.md %}
 ````
 
 ## A deck: Sample deck

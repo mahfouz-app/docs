@@ -146,7 +146,8 @@ pages → Custom domains** show the domain's status:
 
 - **Paths follow titles.** A page's path is built from the titles of the
   published pages above it. Retitling a page, or moving its note, changes
-  its path, and the old path redirects to the new one.
+  its path, and the old path redirects to the new one. To keep a page's
+  part of the path, [choose its address](#page-address).
 - **Paths are stable.** A page keeps its path while it stays where it is.
   When two pages under the same parent would get the same path, the newer
   one gets its page id added, like `/setup-ab3de7fgh2`.
@@ -172,6 +173,102 @@ pages → Custom domains** show the domain's status:
 
 A note under the site's home page can have a domain of its own. Its pages
 are then served on that domain only, not on the outer site.
+
+### Choose a page's address {% include since.html v="0.35.0" %} {#page-address}
+
+A page's own part of its path comes from its title, so a note called
+**Git & sync** under **Guide** is at `/guide/git-sync`. To put it at
+`/guide/git`, and keep it there when you retitle the note:
+
+1. Choose **Page settings…** from the note's **⋯** menu.
+2. In **Address**, type the page's part, such as `git`. The start of the
+   address is fixed: it comes from the pages above.
+3. Click **Save**. The page moves, and its old address redirects to the new
+   one.
+
+To follow the title again, clear the field and save.
+
+**Address** appears once the domain is [live](#when-its-live). Before that,
+add the `slug` attribute yourself.
+
+The address is stored in the note as its `slug` [attribute](/guide/attributes/)
+(`slug: git`), so you can also set it in the Attributes panel, then update
+the page. A few rules:
+
+- **It's tidied like a title**: lowercase, with a hyphen for spaces and
+  punctuation, up to 60 characters. `Git & Sync` becomes `git-sync`. A whole
+  path becomes one part: `guide/git` is `guide-git`.
+- **If another page already has it**, this page gets its page id added,
+  like `/guide/git-ab3de7fgh2`, and **Page settings** says so. The id goes
+  away the next time the site's paths are worked out after the address is
+  free, with a redirect.
+- **It's only this page's part.** Retitling **Guide** still moves the pages
+  under it. Give **Guide** an address too, to hold the whole path.
+- **The home page** is always at `/`, so it has no Address field.
+- **A [members page](#members-pages)** keeps its page id as its address. An
+  address you chose is used again when the page stops being a members page.
+- **On p.mahfouz.app** the page's link doesn't change.
+
+A page keeps its last 10 old addresses. When another page takes one of
+them, that address opens the other page and stops redirecting.
+
+If your notes already have a `slug`, for example from Jekyll or Hugo, their
+pages show as out of date once after you update Mahfouz. Updating a page
+moves it to that address, with a redirect from the old one.
+
+### Keep old addresses working {% include since.html v="0.35.0" %} {#old-addresses}
+
+If you move a site to Mahfouz, links to its old pages can lead to the new
+ones. On each page, list the addresses it had before:
+
+1. Choose **Page settings…** from the note's **⋯** menu.
+2. In **Old addresses**, type one address a line, such as
+   `/2020/04/27/the-switch.html`.
+3. Click **Save**.
+
+**Old addresses** appears once the domain is [live](#when-its-live). To have
+them ready before you move the domain, add the `redirect_from` attribute
+yourself.
+
+Someone who opens an old address goes straight to the page. The addresses
+are stored in the note as its `redirect_from` [attribute](/guide/attributes/),
+one address or a list, the way Jekyll writes it:
+
+```yaml
+redirect_from:
+  - /2020/04/27/the-switch.html
+  - /posts/42
+```
+
+- **Small differences don't matter.** `/Posts/42`, `/posts/42/` and
+  `/posts/42.html` are the same address.
+- **A page that's there now comes first**, then a page that used to be
+  there, then old addresses. If two pages list the same one, it leads to the
+  page published first, and **Page settings** on the other says so.
+- **An address on this site only**, starting with `/`, without a `?` or `#`,
+  and not ending in `.md`. The site's own addresses can't be used, such as
+  `/robots.txt` and those starting with `/_/`.
+- **They lead to pages, not files.** The old address of a PDF or a feed
+  can't be kept yet.
+- **At most 50 for a page.** A [members page](#members-pages) isn't opened
+  by its old addresses, and a page that leaves the site takes them with it.
+
+If your notes already have a `redirect_from`, their pages show as out of
+date once after you update Mahfouz. Updating a page puts its old addresses
+to work.
+
+### Moving from Jekyll {% include since.html v="0.35.0" %} {#from-jekyll}
+
+Many of the attributes a Jekyll blog already has work as they are:
+
+- `redirect_from` lists [old addresses](#old-addresses).
+- `slug` sets a page's [part of its address](#page-address).
+- `date` makes a page a post on a [Journal site](#journal-sites), and
+  `description` is its summary.
+
+A Jekyll post's own address, such as `/2020/04/27/the-switch.html`, comes from
+its file name, so it isn't in the post. Add it to `redirect_from` to keep it
+working.
 
 ## Members pages on a site {% include since.html v="0.33.0" %} {#members-pages}
 
@@ -211,14 +308,16 @@ like on p.mahfouz.app, and with the parts that make it a website:
 
 - **A header** with the site's title and, with a
   [custom theme](#custom-themes), its logo. The title links to the home page.
-- **Navigation** to the site's pages, in a bar under the header or in a
-  sidebar (see [Navigation](#navigation)).
+- **Navigation** to the site's pages, in the header or in a sidebar (see
+  [Navigation](#navigation)), or [a menu of your own](#menu) {% include since.html v="0.35.0" %}.
 - **Breadcrumbs** above the page's text: the pages above it, from the home
   page down.
 - **Previous** and **Next** links at the bottom, to the pages before and
-  after it in the navigation.
-- **A footer** with your own text and links, if you add one, above the
-  usual [page footer](/guide/publishing/#the-pages-footer).
+  after it in the navigation. You can
+  [leave them out](#site-links) {% include since.html v="0.35.0" %}.
+- **A footer** with your own text and links, or [a note](#footer-note)
+  {% include since.html v="0.35.0" %}, above the usual
+  [page footer](/guide/publishing/#the-pages-footer).
 
 The site's layout comes from the home page's theme, so every page of the
 site has the same one: Docs puts the navigation in a sidebar, and every
@@ -228,6 +327,31 @@ These parts appear only on your domain. The same pages on p.mahfouz.app,
 and their [Markdown versions](/guide/publishing/#the-markdown-version),
 show the theme without them.
 
+### Light, Dark and System {% include since.html v="0.35.0" %} {#theme-switch}
+
+When a page follows the reader's light or dark setting, the site's header
+has three buttons, **Light**, **Dark** and **System**, so readers can choose
+for themselves. **System**, the default, follows their device.
+
+- **Where it shows.** Only on pages that have both a light and a dark
+  version: the Docs and Journal themes, and custom themes based on them.
+  Default and Essay pages are always light and Mono pages always dark, so
+  they have no buttons. Neither does a page whose note sets its own
+  background or text colour, or the same page on p.mahfouz.app.
+- **The choice is kept for the whole site** for a year, in that browser.
+- **Images and the logo follow it** when they have a
+  [dark version](/guide/media/#dark-images).
+- **Paper stays light.** A page someone switched to dark still prints light.
+
+**The cookie.** Choosing Light or Dark sets one cookie on your domain,
+`__Host-mf-scheme`, which holds only `light` or `dark`. It's set only when a
+reader clicks, lasts a year, and is removed when they choose System. Mention
+it if your site has a cookie notice.
+
+**To leave the buttons out**, add a `site_theme_switch` attribute with the
+value `false` to the home page's note, and update the page. The site then
+follows each reader's device.
+
 ### The site's settings {% include since.html v="0.33.0" %} {#site-settings}
 
 Open **Page settings…** from the home page's note menu. While the note has
@@ -236,18 +360,97 @@ page of the site:
 
 - **Site title**: the name in the header. Leave it empty to use the home
   page's title.
-- **Navigation**: **Theme** uses the theme's layout (the button says which,
-  such as **Theme (Sidebar)**). **Top bar** and **Sidebar** choose one
-  whatever the theme, and **None** leaves the navigation out.
-- **Footer**: a line of plain text. Write a link as `[label](https://…)`,
-  for example `Ada Lovelace · [Contact](https://example.com/contact)`.
-  Links must start with `https://`.
+- **Site icon** {% include since.html v="0.35.0" %}: the picture in browser
+  tabs. See [The site's icon](#site-icon).
+- **Menu** {% include since.html v="0.35.0" %}: the links in the header, instead of the site's child
+  notes. See [A menu of your own](#menu).
+- **Child notes** (called **Navigation** before 0.35.0 {% include since.html v="0.35.0" %}): where the
+  site lists its pages. **Theme** uses the theme's layout (the button says
+  which, such as **Theme (Sidebar)**). **Top bar** and **Sidebar** choose one
+  whatever the theme, and **None** leaves the list out.
+- **Previous and next links under each page** {% include since.html v="0.35.0" %}: see
+  [Leave links out](#site-links).
+- **Footer**: **A line** of plain text, or **A note**
+  {% include since.html v="0.35.0" %} (see [A note as the footer](#footer-note)). In a line, write a
+  link as `[label](https://…)`, for example
+  `Ada Lovelace · [Contact](https://example.com/contact)`. Links must start
+  with `https://`.
+- **Show under the footer** {% include since.html v="0.35.0" %}: see [Leave links out](#site-links).
 
 Click **Save** to write them and update the site. They're stored in the
-home page's note as the `site_title`, `site_nav` (`top`, `sidebar` or
-`none`) and `site_footer` [attributes](/guide/attributes/), so you can also
+home page's note as the `site_title`, `site_icon`, `site_nav` (`top`, `sidebar` or
+`none`), `site_footer`, `site_menu`, `site_pager` and `site_hide`
+[attributes](/guide/attributes/), so you can also
 set them in its Attributes panel. They're read from the home page only: on
 any other page they do nothing.
+
+### The site's icon {% include since.html v="0.35.0" %} {#site-icon}
+
+A site can have its own icon, shown in browser tabs and bookmarks. In
+**Page settings…**, click **Upload…** beside **Site icon** and choose an
+image, then click **Save**. The image is saved to your vault's `files`
+folder. To use an image that's already in the vault, type its path instead,
+such as `/files/icon.png`. Without an icon, browsers show their own blank one.
+
+The image can be a PNG, SVG, JPEG, GIF or WebP file of up to 256 KB. A
+square PNG of about 180 by 180 pixels, with no transparent areas, works best:
+
+- PNG icons show in every browser. Safari shows SVG icons from version 26.
+- A PNG is also the icon on a phone's home screen. iPhones fill transparent
+  areas with black.
+- Browsers shrink a wide image to fit, so it can be hard to make out.
+
+An SVG file with scripts, or with links to other files, isn't accepted. If
+the image can't be used, the page still publishes, the site keeps the icon it
+had, and a notification says why.
+
+To change the icon, choose another image. If you replace the file and keep its
+name, the site gets the new one the next time the home page is updated. To
+remove the icon, clear the field and click **Save**. When you change or remove
+the icon, its old file is deleted from the vault too, unless something else in
+the vault uses it. It stays in the vault's history.
+
+The icon can be opened by anyone who has its address, also on a site whose
+pages are for members only. It shows on your domain only: the same pages on
+p.mahfouz.app, and form pages, have none. Browsers keep icons for a while, so
+a new one can take some time to show.
+
+### A menu of your own {% include since.html v="0.35.0" %} {#menu}
+
+By default a site's menu lists the home page's child notes. To choose the
+links yourself, open **Page settings…** on the home page, and under **Menu**
+click **Add link**. A link can lead to:
+
+- **A page of this site.** Leave its label empty to show the page's title,
+  which then follows the page when you rename it.
+- **A section of a page**, such as **About** on the home page: choose the
+  heading in the list. To give a heading a name of its own for links, see
+  [Link names](/guide/markdown/#link-names).
+- **Another website**: type its `https://` address.
+
+Drag a link by its handle to move it, or press
+<kbd>Alt/Option</kbd><kbd>↑</kbd> or <kbd>↓</kbd> on the handle. A menu holds
+up to 30 links. On a phone, it folds into a **Menu** button.
+
+With a menu of your own, the header no longer lists the child notes. To show
+both, set **Child notes** to **Sidebar**.
+
+**Links readers can't open are left out**, with nothing in their place: a
+page that isn't published, isn't on this site, or is a
+[members page](#members-pages). **Page settings** says which links those are.
+If you rename a note the menu links to, choose it again: the next update of
+the home page leaves the link out, and a notification says so. If no link
+can be shown, the menu lists the child notes again.
+
+The menu is stored in the home page's note as its `site_menu` attribute:
+
+```yaml
+site_menu:
+  - "[About](/#about)"
+  - "[[Writing]]"
+  - "[[Open source|Code]]"
+  - "[GitHub](https://github.com/example)"
+```
 
 ### Navigation {% include since.html v="0.33.0" %} {#navigation}
 
@@ -266,7 +469,71 @@ order, give a page a `nav_order` attribute holding a number:
 - Lower numbers come first: `1`, then `2`, then `3`.
 - Decimals are allowed, so `2.5` goes between 2 and 3.
 - Pages without a number come after the numbered ones, by title.
-- Any other value, such as a word, is ignored.
+- `hidden` leaves the page out {% include since.html v="0.35.0" %}: see
+  [Leave a page out of the menu](#hidden-pages).
+- Any other value is ignored.
+
+### Leave a page out of the menu {% include since.html v="0.35.0" %} {#hidden-pages}
+
+Every published page under the home page is listed unless you say otherwise.
+To leave one out, choose **Page settings…** from its note's menu and clear
+**List in the site's menu and Previous / Next**.
+
+- **The pages under it are left out too.** **Page settings** says how many
+  that is. A [Journal site](#journal-sites) doesn't list any of them as
+  posts either.
+- **It isn't private.** The page still opens at its address, links to it
+  still work, and an Indexed page is still in the site's sitemap. To hide a
+  page from readers, unpublish it or make it a [members page](#members-pages).
+- **Your own menu can still link to it.**
+
+It's stored as `nav_order: hidden` in the page's note. That replaces the
+page's order number, so when you list it again it goes by its title.
+
+### A note as the footer {% include since.html v="0.35.0" %} {#footer-note}
+
+When a line isn't enough, write the footer as a note:
+
+1. Create a note under the home page, such as **Footer**, and publish it.
+   It has to be **Unlisted** or **Indexed**.
+2. In the home page's **Page settings…**, set **Footer** to **A note** and
+   choose it.
+
+The note's text shows at the bottom of every page. Each `##` heading starts a
+column, up to six. The note's title isn't shown.
+
+- **What it can hold.** Up to 16 KB of text, with links, images from your
+  vault, and [buttons and cards](/guide/page-sections/). `[TOC]` and images
+  from other websites are left out. A form or a database can't be a footer.
+- **To change it, edit and update the footer note.** Every page of the site
+  shows the change; you don't update them one by one.
+- **Its own page** shows the text once, without a second copy as the footer.
+- **The menu leaves it out**, along with any pages under it. It still has an
+  address of its own.
+- **If it can't be shown**, because it's unpublished for example, the site
+  has no footer, and **Page settings** says why.
+
+It's stored in the home page's note as `site_footer: "[[Footer]]"`.
+
+### Leave links out {% include since.html v="0.35.0" %} {#site-links}
+
+Two settings in the **Site** section remove links from every page of the
+site:
+
+- **Previous and next links under each page**: clear it to leave out
+  **Previous** and **Next** (`site_pager: false`).
+- **Show under the footer**: clear **Last updated**, **Edit**, **Markdown**
+  or **Report this page** to leave them out (`site_hide`, a list of
+  `updated`, `edit`, `markdown` and `report`). A page's Markdown version stays
+  at its address.
+
+Leaving out **Report this page** takes Pro or Max, on the account that
+connected the domain. If that account goes back to Free, the link shows
+again, and your choice is kept for when you upgrade.
+
+Anyone can still report any site at its `/_/report` address, such as
+`docs.example.com/_/report`. To report one page, add its path:
+`docs.example.com/_/report?path=/guides/setup`.
 
 ## Journal sites {% include since.html v="0.33.0" %} {#journal-sites}
 
@@ -330,6 +597,11 @@ date are updated at once; other pages that use it show as out of date.
 - **Logo**: a PNG, JPEG, GIF, WebP or SVG image of up to 256 KB, shown
   before the site's title in the header. It must be in the vault's
   `files/` folder. **Upload…** copies an image there when you save.
+- **Dark logo** {% include since.html v="0.35.0" %}: a second logo for dark pages, so a
+  dark logo doesn't disappear on a dark header. Add a `logo_dark` row to the
+  [theme's file](#how-a-theme-is-stored), under `logo`. It follows the same
+  rules, and is used only beside a logo. Docs and Journal pages show the one
+  that matches the reader's setting, and Mono pages the dark one.
 
 ### Fonts {% include since.html v="0.33.0" %} {#theme-fonts}
 
@@ -378,6 +650,10 @@ page, including the header (`.site-header`), the navigation and the text
   can have is its logo, and its only fonts are its
   [Fonts](#theme-fonts) {% include since.html v="0.33.0" %}.
 - **`@media` works**, for example to change the layout on narrow screens.
+  Rules for `prefers-color-scheme` follow the reader's choice of
+  [Light or Dark](#theme-switch) too {% include since.html v="0.35.0" %}.
+- **An image with a dark version** is an `img` inside a `picture`, so write
+  `p img` rather than `p > img` to style both {% include since.html v="0.35.0" %}.
 - **No `!important`.** A note's own colours and font still win over the
   theme.
 - **Scoped to the page.** Every rule applies inside the page only. `html`,
@@ -402,6 +678,7 @@ logo, and its CSS. For example, `.config/themes/acme.md`:
 | based_on | docs |
 | accent | #2563eb |
 | logo | /files/acme-logo.svg |
+| logo_dark | /files/acme-logo-dark.svg |
 | font | /files/acme-sans.woff2 |
 | heading_font | Fraunces |
 | code_font | /files/acme-mono.woff2 |
@@ -415,7 +692,7 @@ logo, and its CSS. For example, `.config/themes/acme.md`:
 ```
 ````
 
-`based_on` is required; `accent` and `logo` are optional. So are `font`,
+`based_on` is required; `accent`, `logo` and `logo_dark` {% include since.html v="0.35.0" %} are optional. So are `font`,
 `heading_font` and `code_font` {% include since.html v="0.33.0" %}, the
 theme's [fonts](#theme-fonts): a Google Fonts name or a `/files/` path to a
 `.woff2` file. The file's name is

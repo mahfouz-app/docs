@@ -41,8 +41,10 @@ what goes public:
   published, and appear as plain text otherwise (see
   [Links between published notes](#links-between-published-notes)).
 - **Your vault's settings** (`.config/`) are never sent, except a
-  [custom theme](/guide/custom-domains/#custom-themes)'s CSS and logo
-  when the page uses one. The dialog lists those files too. {% include since.html v="0.33.0" %}
+  [custom theme](/guide/custom-domains/#custom-themes)'s CSS, fonts and
+  logos when the page uses one. The dialog lists those files too. {% include since.html v="0.33.0" %}
+- **Site icon to upload**: the image the note names as its
+  [site's icon](/guide/custom-domains/#site-icon), when it has one. {% include since.html v="0.35.0" %}
 - **Note IDs**: when a [database view](/guide/databases/#publishing) on
   the page shows **Note ID**, the dialog warns that the ids reveal when
   each row was created. **Page settings** warns the same way. Hide Note ID
@@ -94,8 +96,25 @@ redirects to the new one.
 
 - A note can be up to 1 MB, each image up to 5 MB, and the whole page up
   to 25 MB.
-- You can have up to 100 published pages at a time.
-- Publishing a lot in a short time is slowed down for a while.
+- How many pages you can have online, and publish or update in an hour,
+  depends on your [plan](/guide/plan/) {% include since.html v="0.35.0" %}:
+
+  | | Free | Pro | Max |
+  |---|---|---|---|
+  | Published pages at a time | 100 | 1,000 | 5,000 |
+  | Pages published or updated in an hour | 50 | 500 | 1,000 |
+  | [Indexed](#visibility) pages at a time | 20 | No separate limit | No separate limit |
+
+- The vaults of an [organization](/guide/organizations/#seats) with a paid
+  plan share 5,000 pages of their own {% include since.html v="0.35.0" %}. Those pages don't count toward
+  your account's.
+- At a limit, Mahfouz doesn't publish the page, and the notification says
+  what the limit is and which plan raises it {% include since.html v="0.35.0" %}.
+- Publishing child notes stops when you reach the hourly limit {% include since.html v="0.35.0" %}. The
+  notification says when you can go on: click **Publish the rest** then.
+- If you move to a lower plan with more pages than it includes, they all stay
+  online {% include since.html v="0.35.0" %}: see [Published pages over a plan's
+  limit](/guide/plan/#pages-over-the-limit).
 
 ## Visibility
 
@@ -113,13 +132,14 @@ A page is either:
 Choosing **Indexed** asks you to confirm. Search engines may keep a copy of
 an indexed page for a while after you make it unlisted again.
 
-Indexed pages need a GitHub account that's at least a week old, and you can
-have up to 20 at a time.
+Indexed pages need a GitHub account that's at least a week old. On Free you
+can have up to 20 at a time. Pro, Max and organizations with a paid plan have
+no separate limit {% include since.html v="0.35.0" %}.
 
 A new page starts with the visibility you choose. {% include since.html v="0.33.0" %} It can't be more
 public than Mahfouz allows: if the choice is refused, nothing is
 published, and the notification says why. Indexed is the one exception:
-if you reach the 20 indexed pages as it's published, the page is published
+if you reach Free's 20 indexed pages as it's published, the page is published
 unlisted instead, and the notification says so.
 
 Updating a page keeps its visibility. Unpublishing it and publishing it
@@ -193,6 +213,15 @@ the page shows, or **All views** (see
 with **This note and child notes**, **Set up…** connects a domain of your
 own, and **Manage…** shows its status. See
 [Custom domains](/guide/custom-domains/).
+
+For a page on a live custom domain, Page settings also has
+**Address** ([Choose a page's address](/guide/custom-domains/#page-address)),
+**Old addresses** ([Keep old addresses working](/guide/custom-domains/#old-addresses))
+and a checkbox that lists the page in the site's menu
+([Leave a page out of the menu](/guide/custom-domains/#hidden-pages)). The
+site's home page has a **Site** section instead: its title, icon, menu and
+footer ([The site's settings](/guide/custom-domains/#site-settings)).
+{% include since.html v="0.35.0" %}
 
 **Settings → Published pages** also has **Make indexed** or **Make
 unlisted** next to each page. A members page offers **Make unlisted**, which asks
@@ -268,7 +297,8 @@ notes of "Trip notes"…**). {% include since.html v="0.21.0" %}
   notification gives its link.
 - The parent's page and every child page follow your edits. {% include since.html v="0.21.0" %}
 - The child notes published along with a page start with the visibility
-  chosen for it. {% include since.html v="0.33.0" %}
+  chosen for it. {% include since.html v="0.33.0" %} When that's
+  **Members**, child notes added later start as Members too {% include since.html v="0.35.0" %}.
 - A [disk-only note](/guide/history/#auto-commit-and-disk-only-notes) isn't
   published, and neither is a note you pull from a collaborator until you
   change it yourself.
@@ -341,13 +371,15 @@ A published page looks like the note does in the editor's
   has a white background, whatever the reader's dark-mode setting is. Docs
   and Journal follow the reader's light or dark setting, and Mono is always
   dark (see [Themes](#themes)). {% include since.html v="0.33.0" %}
+  An image with a [dark version](/guide/media/#dark-images) follows the
+  page. {% include since.html v="0.35.0" %}
 - **The same typography** as Preview: the same headings, lists, task
   checkboxes, tables, quotes and highlights.
 - **Callouts** (`> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]`,
   `> [!CAUTION]`) show with their icons and colours.
 - **[Page sections](/guide/page-sections/)**: a hero, figures, cards, a
-  timeline, tags and buttons. A title followed by a hero makes the page a
-  [landing page](/guide/page-sections/#landing-pages). {% include since.html v="0.35.0" %}
+  timeline, tags, buttons and labels. A title followed by a hero makes the
+  page a [landing page](/guide/page-sections/#landing-pages). {% include since.html v="0.35.0" %}
 - **Code blocks** are syntax highlighted for JavaScript, TypeScript, JSX,
   Python, JSON, CSS, HTML, Rust, Go, Java, C, C++, PHP, YAML and XML. Other
   languages, and blocks over 64 KB, show as plain monospace text.
@@ -451,6 +483,18 @@ picture. The image's alt text is "Diagram". {% include since.html v="0.21.0" %}
 Once a diagram is published as an image, it stays one when someone updates
 the page without the plugin, as long as the block hasn't changed.
 
+### Keys, badges and fold-outs {% include since.html v="0.35.0" %} {#keys-badges-and-fold-outs}
+
+[Keys](/guide/markdown/#keys), [badges](/guide/markdown/#badges) and
+[fold-outs](/guide/markdown/#fold-outs) look on the page as they do in Preview,
+in the page's theme, except that a fold-out starts closed. A heading's
+[link name](/guide/markdown/#link-names) is its address on the page:
+`## Setup {#setup}` is at `#setup`, and stays there when you reword the
+heading.
+
+Fold-outs are new to pages published before this version: one whose text was
+missing shows it once the page updates.
+
 ### Links between published notes
 
 A link to another note links to that note's page when the note is
@@ -498,9 +542,12 @@ was last updated, a **Markdown** link to the [Markdown version](#the-markdown-ve
 an **Edit** link and **Report this page**.
 
 On Pro and Max, pages leave out the Mahfouz logo and **Published with
-Mahfouz**; **Report this page** always stays. The plan is that of the
+Mahfouz**. The plan is that of the
 account that published the page: see [Plans & billing](/guide/plan/).
 {% include since.html v="0.23.0" %}
+
+On p.mahfouz.app, the other links always show. A site on your own domain can
+[leave them out](/guide/custom-domains/#site-links). {% include since.html v="0.35.0" %}
 
 **Report this page** opens a form with the page's address filled in, for
 anyone who finds a page that breaks the [terms](/terms/). It needs no

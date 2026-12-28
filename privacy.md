@@ -204,13 +204,27 @@ once you use the feature:
 
 ## Cookies
 
-Mahfouz's server sets cookies only for signing in, and no others:
-platform.mahfouz.app and api.mahfouz.app each set one that holds your
+Mahfouz's server sets cookies for signing in, and one for a reader's Light
+or Dark choice on some published sites, and no others.
+
+**Signing in to Mahfouz.** platform.mahfouz.app and api.mahfouz.app each set one that holds your
 session for up to 30 days; platform.mahfouz.app sets one that lasts 10
 minutes while signing in, or connecting a calendar, completes; and api.mahfouz.app sets one that
 lasts 5 minutes while you're sent to sign in, and one that lasts a minute
-when you sign out. The web app at web.mahfouz.app sets none. Published pages
-set no cookies. This website sets one only if you accept it (below), and
+when you sign out. The web app at web.mahfouz.app sets none.
+
+**Published pages.** A page anyone can read sets no cookie when it's opened.
+There are two exceptions:
+
+- On a site on its owner's own domain, a reader who clicks **Light** or
+  **Dark** gets one cookie on that domain, `__Host-mf-scheme`. It holds only
+  `light` or `dark`, lasts a year, and is removed when they choose
+  **System**.
+- A page for members asks its reader to sign in, and sets cookies for that
+  on the address it's read at: one that lasts up to 15 minutes while they sign in,
+  and one that holds their session for up to 30 days.
+
+**This website** sets one only if you accept it (below), and
 remembers your Light / Dark choice and your cookie choice in your browser
 only.
 
