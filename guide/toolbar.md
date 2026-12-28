@@ -185,18 +185,18 @@ On the left:
   a secret link, so they can read, comment on, suggest edits to or edit it
   live with you (see [Sharing a note with people](/guide/sharing/)). It
   shows only where sharing is on for your account {% include since.html v="0.16.0" %}
-- **Share** (a box with an up arrow): opens the system share sheet to send
+- **Send a copy…** (a box with an up arrow): opens the system share sheet to send
   the note to another app, such as Mail or Messages. It sends the note's
   text as Markdown, without its attributes or a database's view settings.
   Pending [suggestions](/guide/track-changes/) go as the original text
   (text proposed for deletion stays, insertions don't), and comments are
   left out. A published note's page link goes too; it opens the page as
-  last published, so update the page first if it's out of date. Share is
-  in the macOS app and in browsers that can share: Safari; Chrome and Edge
+  last published, so update the page first if it's out of date. The
+  button is in the macOS app and in browsers that can share: Safari; Chrome and Edge
   on macOS, Windows and ChromeOS; mobile browsers. An encrypted note can't
-  be shared: it has no Share button, and the command palette refuses it {% include since.html v="0.12.0" %}
-  The File menu has no Share item: use the button, the command palette or
-  a key you set for Share in Settings → Shortcuts {% include since.html v="0.14.0" %}
+  be sent: it has no **Send a copy…** button, and the command palette refuses it {% include since.html v="0.12.0" %}
+  The File menu has no item for it: use the button, the command palette or
+  a key you set for it in Settings → Shortcuts {% include since.html v="0.14.0" %}
 
 On the right:
 

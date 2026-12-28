@@ -149,8 +149,9 @@ the **Published** card, which has what you need day to day:
   [site](/guide/custom-domains/#site-settings).
 - **Unpublish…** and [**Page settings…**](#page-settings).
 
-If somebody else published the page, the card shows its URL and QR code, and
-**Update page**. Only they can change who reads it.
+If someone else published the page, or it was unpublished on another device,
+the card says so and shows its URL, its QR code and **Update page**. You can
+update the page if it's still online, but who can read it isn't shown to you.
 
 On a phone, choose **Published** from the note's **⋯** menu to open the card.
 

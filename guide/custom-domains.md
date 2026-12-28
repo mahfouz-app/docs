@@ -436,9 +436,9 @@ title or path, and a page's title opens its **Page settings**.
 Dragging, **Move up** and **Move down** are off while **Find a page** has text,
 since the list doesn't show every page then. **Move under…** still works.
 
-The ⋯ menu also has **Open page**, **Page settings…** and **Unpublish…**, and
-**Update page** for a page marked **Edits not online**, which puts its edits
-online right away.
+The ⋯ menu also has **Open page**, **Page settings…** and **Unpublish…**. A page
+marked **Edits not online**, **Rows may have changed** or **Couldn't check** has
+**Update page** too, which puts the note online as it is now, right away.
 
 Moves and orders wait for you to click **Save**. All the changes go in one commit,
 such as "Rearrange 2 pages on docs.example.com".
@@ -459,14 +459,14 @@ Save updates each page that gets a new place. Mahfouz changes as few pages as
 it can. Some pages wait, so that Save never puts edits online you didn't mean to
 publish yet:
 
-- **A page with edits that aren't online**: its note gets the new order, but
+- **A page with edits that aren't online**, marked **Edits not online**: its note gets the new order, but
   the site shows it in its old place until you next
   [update the page](/guide/publishing/#keeping-the-page-up-to-date), such as
   with **Update page** in the list.
-- **A page that shows a database's rows** waits too, since the rows may have
-  changed.
-- **A page someone else published**, or one Mahfouz can't check, waits the
-  same way.
+- **A page that shows a database's rows**, marked **Rows may have changed**,
+  waits too: Mahfouz can't tell whether they did.
+- **A page Mahfouz can't check**, marked **Couldn't check**, and **a page
+  someone else published** wait the same way.
 
 Mahfouz names the pages that will wait. A page that's kept updated never
 waits, since its edits go online anyway.
