@@ -316,7 +316,7 @@ offline; the note keeps its text.
 
 Turning Publish off for a repository, or revoking the agent, never takes
 its pages down. They stay online until you unpublish them here or in
-Settings → Published pages, and pages set to keep updated stop updating.
+Settings → Published, and pages set to keep updated stop updating.
 
 ## What the agent can do
 

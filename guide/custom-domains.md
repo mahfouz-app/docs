@@ -41,14 +41,13 @@ notes**, push access to the vault's GitHub repository, and access to your
 domain's DNS settings.
 
 1. Open the Custom domain dialog in one of these ways:
-   - Choose **Page settings…** from the note's menu, then **Set up…** next
-     to **Custom domain**.
-   - Choose **Publish ▸ Custom domain…** from the note's **⋯** menu.
-   - Open **Settings → Published pages → Custom domains** {% include since.html v="0.35.0" %}, click **Add domain…**, and choose
+   - Choose **Publish ▸ Page settings…** from the note's **⋯** menu, open
+     **Address**, and click **Add domain…** under **Your own domain** {% include since.html v="0.35.0" %}.
+   - Open **Vault Settings → Sites** {% include since.html v="0.35.0" %}, click **Add site…**, and choose
      the note. Notes that can't start a site are greyed out, with the
      reason.
-   - Or run **Set up a custom domain for the active note's published site**
-     from the [command palette](/guide/command-palette/).
+   - Or run **Open the settings of the active note's site, or set up a custom
+     domain** from the [command palette](/guide/command-palette/).
 2. Enter the subdomain, for example `docs.example.com`, and click
    **Connect**.
 3. The dialog shows two DNS records. Add both at your DNS provider. Each
@@ -111,8 +110,9 @@ must stay.
 
 ## What each status means
 
-The Custom domain dialog, **Page settings** and **Settings → Published
-pages → Custom domains** show the domain's status:
+The Custom domain dialog, **Page settings**, **Site settings**, **Vault
+Settings → Sites** and **Settings → Published** show the domain's status
+{% include since.html v="0.35.0" %}:
 
 - **Waiting for DNS**: the records aren't in place yet. The dialog lists
   them, and when the request expires.
@@ -180,8 +180,9 @@ A page's own part of its path comes from its title, so a note called
 **Git & sync** under **Guide** is at `/guide/git-sync`. To put it at
 `/guide/git`, and keep it there when you retitle the note:
 
-1. Choose **Page settings…** from the note's **⋯** menu.
-2. In **Address**, type the page's part, such as `git`. The start of the
+1. Choose **Publish ▸ Page settings…** from the note's **⋯** menu, and open
+   **Address**.
+2. Under **Address**, type the page's part, such as `git`. The start of the
    address is fixed: it comes from the pages above.
 3. Click **Save**. The page moves, and its old address redirects to the new
    one.
@@ -221,7 +222,8 @@ moves it to that address, with a redirect from the old one.
 If you move a site to Mahfouz, links to its old pages can lead to the new
 ones. On each page, list the addresses it had before:
 
-1. Choose **Page settings…** from the note's **⋯** menu.
+1. Choose **Publish ▸ Page settings…** from the note's **⋯** menu, and open
+   **Address**.
 2. In **Old addresses**, type one address a line, such as
    `/2020/04/27/the-switch.html`.
 3. Click **Save**.
@@ -354,40 +356,173 @@ follows each reader's device.
 
 ### The site's settings {% include since.html v="0.33.0" %} {#site-settings}
 
-Open **Page settings…** from the home page's note menu. While the note has
-a domain, the dialog has a **Site** section, whose settings show on every
-page of the site:
+**Site settings** holds what belongs to the whole site rather than to one
+page. Open it in one of these ways {% include since.html v="0.35.0" %}:
 
-- **Site title**: the name in the header. Leave it empty to use the home
-  page's title.
-- **Site icon** {% include since.html v="0.35.0" %}: the picture in browser
-  tabs. See [The site's icon](#site-icon).
-- **Menu** {% include since.html v="0.35.0" %}: the links in the header, instead of the site's child
-  notes. See [A menu of your own](#menu).
-- **Child notes** (called **Navigation** before 0.35.0 {% include since.html v="0.35.0" %}): where the
-  site lists its pages. **Theme** uses the theme's layout (the button says
-  which, such as **Theme (Sidebar)**). **Top bar** and **Sidebar** choose one
-  whatever the theme, and **None** leaves the list out.
-- **Previous and next links under each page** {% include since.html v="0.35.0" %}: see
-  [Leave links out](#site-links).
-- **Footer**: **A line** of plain text, or **A note**
-  {% include since.html v="0.35.0" %} (see [A note as the footer](#footer-note)). In a line, write a
-  link as `[label](https://…)`, for example
-  `Ada Lovelace · [Contact](https://example.com/contact)`. Links must start
-  with `https://`.
-- **Show under the footer** {% include since.html v="0.35.0" %}: see [Leave links out](#site-links).
+- **Vault Settings → Sites**, which lists the vault's sites: click **Site
+  settings…** beside one.
+- **Settings → Published**, which lists the sites of all your vaults.
+- **Site settings…** on the [page card](/guide/publishing/#page-card) of any
+  page on the site, or in its **Page settings**, under **Address**.
+- **Site settings…** in the [command palette](/guide/command-palette/), with a
+  page of the site open.
 
-Click **Save** to write them and update the site. They're stored in the
-home page's note as the `site_title`, `site_icon`, `site_nav` (`top`, `sidebar` or
+It fills the Settings window. **Back to sites**, or <kbd>Esc</kbd>, goes back.
+Its sections are:
+
+- **Domain**: the domain's status, its DNS records, **Open site** and
+  **Remove domain…**. Connecting or removing a domain happens at once, without
+  Save.
+- **Pages**: every page of the site. See [Order and move
+  pages](#pages).
+- **Title and icon**:
+  - **Site title**: the name in the header. Leave it empty to use the home
+    page's title.
+  - **Site icon** {% include since.html v="0.35.0" %}: the picture in browser tabs. See [The site's
+    icon](#site-icon).
+- **Theme** {% include since.html v="0.35.0" %}: the look of the whole site. See [The site's
+  theme](#site-theme).
+- **Navigation**:
+  - **Menu** {% include since.html v="0.35.0" %}: the links in the header, instead of the site's child
+    notes. See [A menu of your own](#menu).
+  - **Child notes** (called **Navigation** before 0.35.0 {% include since.html v="0.35.0" %}): where the
+    site lists its pages. **Theme** uses the theme's layout (the button says
+    which, such as **Theme (Sidebar)**). **Top bar** and **Sidebar** choose
+    one whatever the theme, and **None** leaves the list out.
+  - **Previous and next links under each page** {% include since.html v="0.35.0" %}: see
+    [Leave links out](#site-links).
+- **Footer**:
+  - **Footer**: **A line** of plain text, or **A note** {% include since.html v="0.35.0" %} (see
+    [A note as the footer](#footer-note)). In a line, write a
+    link as `[label](https://…)`, for example
+    `Ada Lovelace · [Contact](https://example.com/contact)`. Links must start
+    with `https://`.
+  - **Show under the footer** {% include since.html v="0.35.0" %}: see [Leave links out](#site-links).
+
+When you change something, **Discard** and **Save** appear at the bottom, and
+a dot marks each section you changed. **Save** updates the site. If you leave
+without saving, Mahfouz asks first {% include since.html v="0.35.0" %}.
+
+Changing anything but the domain needs the site's vault, with its home page's
+note, on this device. Without them, Site settings shows only **Domain** and a
+plain list of the site's pages.
+
+The title, icon, navigation and footer are stored in the home page's note, as
+the `site_title`, `site_icon`, `site_nav` (`top`, `sidebar` or
 `none`), `site_footer`, `site_menu`, `site_pager` and `site_hide`
 [attributes](/guide/attributes/), so you can also
 set them in its Attributes panel. They're read from the home page only: on
-any other page they do nothing.
+any other page they do nothing. Saving them updates the home page, with its
+note's text as it is now. If the note has edits that aren't online yet, they
+go online too, and the line beside **Save** says so.
+
+Before 0.35.0, these settings were in a **Site** section of the home page's
+**Page settings**.
+
+### Order and move pages {% include since.html v="0.35.0" %} {#pages}
+
+**Site settings → Pages** lists the site's pages as a tree, as your notes are
+nested in the vault. Each row shows the page's path and who can read it.
+**Home** marks the home page, **Not in menu** a page the menu leaves out, and
+**Site footer** the [footer note](#footer-note). **Find a page** searches by
+title or path, and a page's title opens its **Page settings**.
+
+- **Drag a page by its handle** to put it above or below another one, or to
+  move it under another page.
+- **Or use its ⋯ menu**: **Move up**, **Move down** and **Move under…** do the
+  same without dragging. On a touch screen, this is the way to move a page. <kbd>Alt/Option</kbd><kbd>↑</kbd> and
+  <kbd>Alt/Option</kbd><kbd>↓</kbd> move a page up and down.
+
+Dragging, **Move up** and **Move down** are off while **Find a page** has text,
+since the list doesn't show every page then. **Move under…** still works.
+
+The ⋯ menu also has **Open page**, **Page settings…** and **Unpublish…**. A page
+marked **Edits not online**, **Rows may have changed** or **Couldn't check** has
+**Update page** too, which puts the note online as it is now, right away.
+
+Moves and orders wait for you to click **Save**. All the changes go in one commit,
+such as "Rearrange 2 pages on docs.example.com".
+
+**Moving a page moves its note.** The note goes under its new parent in your
+vault too, along with the notes under it. On the site its address changes,
+and the old one redirects to the new one. This happens on Save, even when the
+page has edits you haven't published. No text is sent, so those edits stay
+offline.
+
+**Mahfouz asks before other notes go online.** If you move a note under a page
+that [publishes its child notes](/guide/publishing/#publish-child-notes), any
+notes that come along and aren't published yet would get pages of their own.
+Mahfouz names them first. If you say no, nothing is saved.
+
+**A new order needs the page to be updated.** Order is part of the page, so
+Save updates each page that gets a new place. Mahfouz changes as few pages as
+it can. Some pages wait, so that Save never puts edits online you didn't mean to
+publish yet:
+
+- **A page with edits that aren't online**, marked **Edits not online**: its note gets the new order, but
+  the site shows it in its old place until you next
+  [update the page](/guide/publishing/#keeping-the-page-up-to-date), such as
+  with **Update page** in the list.
+- **A page that shows a database's rows**, marked **Rows may have changed**,
+  waits too: Mahfouz can't tell whether they did.
+- **A page Mahfouz can't check**, marked **Couldn't check**, and **a page
+  someone else published** wait the same way.
+
+Mahfouz names the pages that will wait. A page that's kept updated never
+waits, since its edits go online anyway.
+
+**If some pages can't be updated right away**, the list says how many are still
+to update:
+
+- **At the [hourly limit](/guide/publishing/#limits)**, it says when the rest
+  go online. Mahfouz carries on by itself then, as long as it stays open.
+- **When you're offline**, or an update failed, click **Update now** to try
+  again.
+- **After you close the app**, Mahfouz remembers the pages but doesn't go on by
+  itself. When you open it again, a notification says how many are left. Click
+  **Site settings…** in it, then **Update now**.
+
+If you edit one of those notes first, its page waits for its
+next update instead.
+
+Some things can't be changed here:
+
+- **The home page** always comes first.
+- **Members pages, pages left out of the menu and the footer note** can be
+  moved, but have no order, since the menu doesn't list them.
+- **On a [Journal site](#journal-sites)**, pages can be moved but not ordered:
+  they go by date.
+- **Databases.** You can't move a page under a database, or a row out of one.
+- **[Disk-only notes](/guide/history/#auto-commit-and-disk-only-notes)** can't
+  be moved or ordered.
+- **Moving takes a GitHub sign-in.** Ordering doesn't.
+- **A page can't move where a note with the same file name already is.** Rename
+  one of them first.
+- **In a [locked vault](/guide/encryption/#a-locked-vault)**, nothing can be moved or
+  ordered.
+
+If a note changed somewhere else while you were arranging the pages, and your
+changes no longer fit, nothing is saved. Mahfouz shows the pages as they are
+now.
+
+Pages listed under **No note here** are on the site, but their notes aren't in
+this vault on this device. You can open or unpublish them.
+
+The order is stored in each note as its `nav_order` attribute. See
+[Navigation](#navigation).
+
+### The site's theme {% include since.html v="0.35.0" %} {#site-theme}
+
+**Site settings → Theme** sets the look of the whole site. It's the home page's
+[theme](/guide/publishing/#themes), and the pages under it that
+[inherit](/guide/publishing/#inherit) get it too. A page with a theme of its
+own keeps it, and the section says how many do. **Manage themes…** opens
+**Vault Settings → Themes**, where you make [custom themes](#custom-themes).
 
 ### The site's icon {% include since.html v="0.35.0" %} {#site-icon}
 
 A site can have its own icon, shown in browser tabs and bookmarks. In
-**Page settings…**, click **Upload…** beside **Site icon** and choose an
+**Site settings → Title and icon**, click **Upload…** beside **Site icon** and choose an
 image, then click **Save**. The image is saved to your vault's `files`
 folder. To use an image that's already in the vault, type its path instead,
 such as `/files/icon.png`. Without an icon, browsers show their own blank one.
@@ -418,7 +553,7 @@ a new one can take some time to show.
 ### A menu of your own {% include since.html v="0.35.0" %} {#menu}
 
 By default a site's menu lists the home page's child notes. To choose the
-links yourself, open **Page settings…** on the home page, and under **Menu**
+links yourself, open **Site settings → Navigation**, and under **Menu**
 click **Add link**. A link can lead to:
 
 - **A page of this site.** Leave its label empty to show the page's title,
@@ -437,7 +572,7 @@ both, set **Child notes** to **Sidebar**.
 
 **Links readers can't open are left out**, with nothing in their place: a
 page that isn't published, isn't on this site, or is a
-[members page](#members-pages). **Page settings** says which links those are.
+[members page](#members-pages). **Site settings** says which links those are.
 If you rename a note the menu links to, choose it again: the next update of
 the home page leaves the link out, and a notification says so. If no link
 can be shown, the menu lists the child notes again.
@@ -461,10 +596,11 @@ screen, such as a phone, a sidebar becomes a **Pages** menu above the text.
 
 Every published page under the home page is listed, Unlisted pages
 included. A site with more than 2,000 pages lists only the first 2,000, and
-the Site section says so.
+**Site settings → Navigation** says so.
 
 Pages under the same parent are listed by title. To put them in another
-order, give a page a `nav_order` attribute holding a number:
+order, [drag them in Site settings](#pages) {% include since.html v="0.35.0" %}. The order is stored in each
+note as its `nav_order` attribute, a number you can also write by hand:
 
 - Lower numbers come first: `1`, then `2`, then `3`.
 - Decimals are allowed, so `2.5` goes between 2 and 3.
@@ -476,8 +612,8 @@ order, give a page a `nav_order` attribute holding a number:
 ### Leave a page out of the menu {% include since.html v="0.35.0" %} {#hidden-pages}
 
 Every published page under the home page is listed unless you say otherwise.
-To leave one out, choose **Page settings…** from its note's menu and clear
-**List in the site's menu and Previous / Next**.
+To leave one out, choose **Publish ▸ Page settings…** from its note's menu,
+open **Address**, and clear **List in the site's menu and Previous / Next**.
 
 - **The pages under it are left out too.** **Page settings** says how many
   that is. A [Journal site](#journal-sites) doesn't list any of them as
@@ -496,7 +632,7 @@ When a line isn't enough, write the footer as a note:
 
 1. Create a note under the home page, such as **Footer**, and publish it.
    It has to be **Unlisted** or **Indexed**.
-2. In the home page's **Page settings…**, set **Footer** to **A note** and
+2. In **Site settings → Footer**, set **Footer** to **A note** and
    choose it.
 
 The note's text shows at the bottom of every page. Each `##` heading starts a
@@ -511,18 +647,18 @@ column, up to six. The note's title isn't shown.
 - **The menu leaves it out**, along with any pages under it. It still has an
   address of its own.
 - **If it can't be shown**, because it's unpublished for example, the site
-  has no footer, and **Page settings** says why.
+  has no footer, and **Site settings** says why.
 
 It's stored in the home page's note as `site_footer: "[[Footer]]"`.
 
 ### Leave links out {% include since.html v="0.35.0" %} {#site-links}
 
-Two settings in the **Site** section remove links from every page of the
+Two choices in **Site settings** remove links from every page of the
 site:
 
-- **Previous and next links under each page**: clear it to leave out
-  **Previous** and **Next** (`site_pager: false`).
-- **Show under the footer**: clear **Last updated**, **Edit**, **Markdown**
+- **Previous and next links under each page**, in **Navigation**: clear it to
+  leave out **Previous** and **Next** (`site_pager: false`).
+- **Show under the footer**, in **Footer**: clear **Last updated**, **Edit**, **Markdown**
   or **Report this page** to leave them out (`site_hide`, a list of
   `updated`, `edit`, `markdown` and `report`). A page's Markdown version stays
   at its address.
@@ -570,7 +706,8 @@ publishing again. See [Plans & billing](/guide/plan/).
 
 ### Make a theme
 
-1. Open **Vault Settings → Publishing**, and under **Custom themes** click
+1. Open **Vault Settings → Themes** (called **Publishing** before 0.35.0
+   {% include since.html v="0.35.0" %}), and under **Custom themes** click
    **New theme…**.
 2. Give it a name, and choose the built-in theme it's **Based on**.
 3. Optionally choose an **Accent** colour, a **Logo**,
@@ -578,10 +715,10 @@ publishing again. See [Plans & billing](/guide/plan/).
    **CSS** (below).
 4. Click **Save**.
 
-The theme then appears in the gallery in the publish dialog, in **Page
-settings…** and in **Default page theme**, after the built-in themes. Its
-card says **Based on Docs** (or its base) and **Custom domain**. Choose it
-for a site's home page, and every page that
+The theme then appears after the built-in themes wherever you choose one: in
+the publish dialog, **Page settings**, **Site settings** and **Default page
+theme**. Its card says **Based on Docs** (or its base) and **Custom domain**. Choose it
+in **Site settings → Theme** {% include since.html v="0.35.0" %}, and every page that
 [inherits](/guide/publishing/#inherit) its theme gets it too. It can also be
 the vault's default.
 
@@ -697,7 +834,7 @@ logo, and its CSS. For example, `.config/themes/acme.md`:
 theme's [fonts](#theme-fonts): a Google Fonts name or a `/files/` path to a
 `.woff2` file. The file's name is
 the theme's id, and it doesn't change when you rename the theme. A note that
-uses the theme has `page_theme: custom:acme`. If a file can't be read as a
+uses the theme has `theme: custom:acme`. If a file can't be read as a
 theme, Vault Settings lists it with the reason and a **Delete** button.
 
 When you publish a page with a custom theme, its CSS and logo are sent with
@@ -720,8 +857,8 @@ whether it's the vault's default:
 While the site is **Live**, each page's p.mahfouz.app address redirects to
 its address on your domain, so links you shared before keep working. The
 note's menu still copies and opens the p.mahfouz.app address, which takes
-readers to the site. **Settings → Published pages** shows each page's
-address on your domain, and marks the home page **Site · docs.example.com**.
+readers to the site. The [page card](/guide/publishing/#page-card) and
+**Settings → Published** show each page's address on your domain {% include since.html v="0.35.0" %}.
 
 When the site isn't live (in any other status, or after you remove the
 domain), the p.mahfouz.app addresses serve the pages again. A browser that
@@ -729,8 +866,8 @@ already followed a redirect may keep using it for up to five minutes.
 
 ## Remove a domain
 
-Open the Custom domain dialog (**Manage…** in **Page settings**, or from
-**Settings → Published pages → Custom domains**), click **Remove**, and confirm. The site stops
+Open [Site settings](#site-settings), click **Remove domain…** in **Domain**
+{% include since.html v="0.35.0" %}, and confirm. The site stops
 answering on your domain, and the pages' p.mahfouz.app addresses work
 again, within a minute; a browser that followed the redirect may take up to
 five. You can delete the DNS records afterwards.
@@ -749,9 +886,10 @@ person who connected it:
 - **Whoever connected a domain** can always remove it, even after losing
   access to the repository.
 
-**Settings → Published pages → Custom domains** lists your domains and the domains on
-repositories you can push to, with **Open note** and **Manage…** (or
-**View…**) for each.
+**Settings → Published** lists your domains and the domains on
+repositories you can push to, under **Sites** {% include since.html v="0.35.0" %}. **Vault Settings → Sites**
+lists the ones of that vault. Each has **Site settings…**. Without push
+access, its **Domain** section shows the status only.
 
 ## Limits
 
@@ -770,14 +908,14 @@ How many domains you can connect depends on your [plan](/guide/plan/): 1 on
 Free, 3 on Pro and 10 on Max {% include since.html v="0.29.0" %}. A domain counts toward the plan of whoever
 connected it.
 
-- **At your limit**, **Add domain…** is disabled, and Settings says how many
+- **At your limit**, **Add site…** is disabled, and **Vault Settings → Sites** says how many
   you use, such as "You're using 1 of 1 custom domains. Remove one or upgrade
   to add another." Connecting one from the Custom domain dialog is refused,
   with **Upgrade**.
 - **Over your limit**, after you move to a lower plan or your plan ends,
   domains pause until you're back within it: first any that are already
   **Suspended**, then the ones you connected most recently. Each shows
-  **Paused — over your plan's limit**, and Settings → Published pages → Custom domains lists them in a banner with **Upgrade**.
+  **Paused — over your plan's limit**, and **Vault Settings → Sites** lists them in a banner with **Upgrade**.
 
 A paused domain stops answering, and its pages' p.mahfouz.app addresses work
 again meanwhile. Nothing is removed: the domain, its DNS records and its

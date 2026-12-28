@@ -233,6 +233,8 @@ also holds what the [bottom bar](/guide/toolbar/#the-bottom-bar) has on a
 wider screen:
 
 - The save and sync status, which opens the note's **Status** card.
+- **Published**, for a published note, which opens its [page
+  card](/guide/publishing/#page-card). {% include since.html v="0.35.0" %}
 - The word count and reading time.
 - **Source** or **Preview**, and **Editing** or **Suggesting**.
 - **Suggestions**: previous, next, accept all and reject all, and track

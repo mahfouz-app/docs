@@ -19,15 +19,15 @@ Settings fills the window. Its pages are in the sidebar, in four groups:
 | App | General, Editor, Notifications, Shortcuts |
 | Account | Account, Plan, Organization |
 | Connections | AI (desktop app only), Agents & apps, Calendars, Plugins and the pages your plugins add |
-| Vaults | Vaults, Published pages |
+| Vaults | Vaults, Published |
 
 - **Search**, at the top, finds a setting by name and says which page it's
   on.
 - **Back to notes**, or <kbd>Esc</kbd>, closes Settings.
 - **Vaults** lists your vaults; search them by name, and click one to open
   its own settings. They take the sidebar's place: **Vault** (Storage,
-  Collaborators), **Writing** (Notes, Templates, Fields, Dictionary),
-  **Organize** (Attributes, Workflows) and **Share** (Publishing, Slides).
+  Collaborators), **Writing** (Notes, Templates, Fields, Dictionary, Slides),
+  **Organize** (Attributes, Workflows) and **Publishing** (Sites, Themes).
   **All settings** goes back. The guide calls these pages **Vault Settings**.
 - **On a phone**, Settings opens on the list of pages, and each page opens
   over it.
@@ -139,6 +139,15 @@ everywhere**: see [Your Mahfouz account](/guide/account/). **Settings → Plan**
 shows your plan and how to upgrade: see [Plans & billing](/guide/plan/).
 {% include since.html v="0.23.0" %}
 
+**Settings → Published** (called **Published pages** before 0.35.0 {% include since.html v="0.35.0" %}) lists
+every page and site you have online, from all your vaults: see [Everything
+you've published](/guide/publishing/#published). A vault's own pages for
+publishing are **Vault Settings → Sites** {% include since.html v="0.35.0" %}, for its [custom
+domains](/guide/custom-domains/), and **Vault Settings → Themes** (called
+**Publishing** before 0.35.0 {% include since.html v="0.35.0" %}), for its [default page
+theme](/guide/publishing/#default-theme) and [custom
+themes](/guide/custom-domains/#custom-themes).
+
 **Settings → Calendars** connects Google or Outlook calendars, chooses
 which calendars show in your daily notes, and opens the vault's meeting
 template: see [Calendars & meeting notes](/guide/calendar/).
@@ -187,13 +196,13 @@ note, use the web address: notes don't open `mahfouz://` links.
 | Calendars | `calendars` |
 | Plugins | `plugins` |
 | Vaults | `vaults` |
-| Published pages | `published` |
-| Published pages → Custom domains | `domains` |
+| Published | `published` |
+| Published, for its sites | `domains` |
 
 A vault's own pages are `vault/` and the page's name: `vault/storage`,
 `vault/notes`, `vault/collaborators`, `vault/fields`, `vault/attributes`,
-`vault/templates`, `vault/workflows`, `vault/dictionary`, `vault/slides` and
-`vault/publishing`. They open the vault you're using, so the same link works
+`vault/templates`, `vault/workflows`, `vault/dictionary`, `vault/slides`,
+`vault/sites` and `vault/publishing` (Themes). They open the vault you're using, so the same link works
 for everyone.
 
 A link only opens the page; it never changes a setting. When the page isn't

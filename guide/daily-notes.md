@@ -143,7 +143,7 @@ It inserts a block for today; change its `day:` line for another date.
 The list is drawn from your vault, so it can't go with the note
 everywhere:
 
-- [Publishing](/guide/publishing/), **Share** (sending a copy) and the
+- [Publishing](/guide/publishing/), **Send a copy…** and the
   export formats that plugins add, such as PDF, show
   `*Tasks (not published)*` in place of the block, so your tasks don't
   leave with the note.
