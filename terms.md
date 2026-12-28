@@ -62,7 +62,7 @@ is free today, we'll say so before it applies to you.
 
 
 Pro and Max add features to your Mahfouz account, such as agents that
-work while Mahfouz is closed and custom domains. [Pricing](/pricing/)
+work while Mahfouz is closed and more sites. [Pricing](/pricing/)
 lists what each includes and costs, and the [guide](/guide/plan/) says how
 to change plans.
 
@@ -89,7 +89,7 @@ to change plans.
   try fails, the plan ends and your account moves to Free.
 - **Over a plan's limits.** When your plan ends or you move to a lower
   one, anything over the new plan's limits, such as agent repositories
-  or custom domains, pauses. Nothing is deleted, and upgrading again
+  or sites, pauses. Nothing is deleted, and upgrading again
   resumes it.
 - **Prices can change.** We'll tell you before a new price applies to
   your plan, and it applies from your next renewal.

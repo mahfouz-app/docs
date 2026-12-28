@@ -164,7 +164,8 @@ member's access:
 - **Edit**: also change notes. A member without GitHub's edits are
   committed by Mahfouz in their name (see
   [Editing without GitHub](#editing-without-github)).
-- **Publish**: also publish and unpublish the vault's pages.
+- **Publish**: also publish and unpublish the vault's pages, and make and
+  manage its [sites](/guide/custom-domains/#who-can-make-a-site) {% include since.html v="0.35.0" %}.
 
 Giving **Edit** or **Publish** needs your own push access to the
 repository on GitHub. **Read** needs nothing more.

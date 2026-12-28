@@ -1,77 +1,169 @@
 ---
 layout: guide
-title: "Custom domains"
+title: "Sites and custom domains"
 since: "0.22.0"
-description: "Serve a published note and its child notes as a website on your own subdomain, such as docs.example.com."
+description: "Turn a published note and its child notes into a website at a free address, such as ada.mahfouz.page, and link your own domain to it if you have one."
 permalink: /guide/custom-domains/
 ---
 
-A custom domain serves a published note and its child notes as one website
-on a subdomain you own, such as `docs.example.com`. The note is the site's
-home page, and each page under it gets a readable address that follows your
-notes' titles, like `docs.example.com/guides/setup`. There's nothing to build
-or host: Mahfouz serves the site over HTTPS, and keeps it in step with the
-pages you publish.
+A site turns a published note and its child notes into one website. The note
+is the home page, the pages under it are in a menu, and each has a readable
+address that follows your notes' titles, like
+`ada.mahfouz.page/guides/setup`.
+
+Every site has a free address: a name you choose, followed by
+`.mahfouz.page` {% include since.html v="0.35.0" %}. There's nothing to buy or
+set up. If you have a domain, you can
+[link it to the site](#connect-a-domain) at any time. Before 0.35.0, a site
+needed a domain of your own.
+
+Mahfouz serves the site over HTTPS, and keeps it in step with the pages you
+publish.
 
 ## What a site is
 
-A site starts from one note that's [published](/guide/publishing/) with
-**Keep updated** set to **This note and child notes** (see
-[Publish child notes](/guide/publishing/#publish-child-notes)). The site
-holds that note's page and the pages of every published note under it:
+A site starts from one [published](/guide/publishing/) note. It holds that
+note's page and the pages of every published note under it:
 
 - **The note itself** is the home page, at `/`.
 - **Each page under it** is at the path of titles from the home page down,
   for example `/guides/setup` for a note **Setup** inside a note **Guides**.
-- **New child notes** join the site as soon as they're published, which
-  happens on their first commit.
+- **Child notes you publish later** join the site by themselves. To have new
+  child notes published for you, set the home page's **Keep updated** to
+  **This note and child notes** (see
+  [Publish child notes](/guide/publishing/#publish-child-notes)).
 
 Only the pages you've published are on the site. A note that isn't
 published, or that you've kept off the web, isn't there.
 
-For now, a custom domain has to be a subdomain, like `docs.example.com` or
-`notes.example.org`. A root domain such as `example.com` isn't supported
-yet.
+## Make a site {% include since.html v="0.35.0" %} {#make-a-site}
 
-## Connect a domain
+You need a published note, push access to the vault's GitHub repository, and
+room for another site on your [plan](#plan-limits). Every plan includes at
+least one. See [who can make a site](#who-can-make-a-site) for the rest.
 
-You need a domain left on your plan (every plan includes at least one
-{% include since.html v="0.29.0" %}: see [Plan limits](#plan-limits)), the note's page published with **This note and child
-notes**, push access to the vault's GitHub repository, and access to your
-domain's DNS settings.
-
-1. Open the Custom domain dialog in one of these ways:
+1. Open **Make a site** in one of these ways:
    - Choose **Publish ▸ Page settings…** from the note's **⋯** menu, open
-     **Address**, and click **Add domain…** under **Your own domain** {% include since.html v="0.35.0" %}.
-   - Open **Vault Settings → Sites** {% include since.html v="0.35.0" %}, click **Add site…**, and choose
-     the note. Notes that can't start a site are greyed out, with the
-     reason.
-   - Or run **Open the settings of the active note's site, or set up a custom
-     domain** from the [command palette](/guide/command-palette/).
+     **Address**, and click **Make a site…**.
+   - Open **Vault Settings → Sites**, click **Make a site…**, choose the
+     home page and click **Continue**. Notes that can't be one are greyed
+     out, with the reason.
+   - Choose **Make a site…** in the [command
+     palette](/guide/command-palette/), with the note open.
+2. Check the **Name**. Mahfouz fills in a free one, made from the note's title
+   and the vault's name. Type another if you like. Mahfouz says whether it's
+   available, and when it's taken, offers some that are free.
+3. Read what the site will show (below), then click **Create site**.
+
+The site is live at once, and [Site settings](#site-settings) opens at
+**Address**.
+
+### What a site makes easier to find {% include since.html v="0.35.0" %} {#what-becomes-findable}
+
+Making a site doesn't put any other note online, and who can read each page
+stays the same. It does change how easily pages are found:
+
+- **The menu lists Unlisted pages.** Until now, only someone with its link
+  could open an Unlisted page under the home page. On a site, the menu lists
+  it, at an address made from its title, so anyone who finds the site can read
+  it. The dialog says how many of your pages this is about.
+- **Search engines** are still only told about **Indexed** pages.
+- **[Members pages](#members-pages)** still ask readers to sign in, and aren't
+  in the menu.
+
+To keep a page out of the menu, [leave it out](#hidden-pages). To keep it
+from readers, unpublish it or make it a members page.
+
+### Names {% include since.html v="0.35.0" %} {#names}
+
+A name is 3 to 40 letters (a to z), digits and hyphens. It can't start or end
+with a hyphen, or have two in a row. Capital letters become small ones.
+
+Some names can't be used:
+
+- names with "mahfouz" in them, or that look like it;
+- names that could look official, such as those with the word `support`,
+  `login`, `billing`, `account` or `security` between hyphens or alone:
+  `account-support` is refused, `cybersecurity` is fine;
+- names the domain itself may need, such as `www`, `mail`, `api`, `docs` or
+  `blog`, and names ending in `-staging`. `ada-docs` and `ada-blog` are fine.
+
+When a name is taken, Mahfouz doesn't say by whom, or whether it's only
+[kept for someone](#remove-a-site).
+
+### Who can make a site {#who-can-make-a-site}
+
+You need push access to the vault's repository, or **Publish** on the vault in
+its [organization](/guide/organizations/), and one of these:
+
+- **A GitHub account that's at least 7 days old**, on any plan, Free included.
+- **Without a GitHub account** {% include since.html v="0.35.0" %}, a paid plan:
+  Pro or Max for a [vault on Mahfouz](/guide/vaults/#new-vault-on-mahfouz),
+  with a Mahfouz account that's at least 7 days old, or an organization with a
+  paid plan for one of its vaults.
+
+The same goes for linking a domain.
+
+## Change a site's name {% include since.html v="0.35.0" %} {#change-the-name}
+
+1. Open [Site settings](#site-settings), and in **Address** click **Change
+   name…**.
+2. Type the **New name**, and click **Change name**.
+
+The site moves at once. A few things to know:
+
+- **The old address goes to the new one for 90 days**, page for page, so links
+  you shared keep working. After that, anyone can take the old name.
+- **You can change a site's name 3 times in 30 days.** After the third change,
+  the dialog says when you can change it again.
+- **Until the 90 days are over, the old name is yours**: you can change back to
+  it, or use it for another site.
+- **Your own domain isn't affected.** With one linked, both free addresses go
+  to it.
+- **Readers of [members pages](#members-pages)** on the free address sign in
+  again at the new one.
+
+## Link your own domain {#connect-a-domain}
+
+If you own a domain, your site can be at an address such as
+`docs.example.com`. It has to be a subdomain, like `docs.example.com` or
+`notes.example.org`. A root domain such as `example.com` isn't supported yet.
+
+The site needs to exist first: [make one](#make-a-site) {% include since.html v="0.35.0" %}.
+You also need access to your domain's DNS settings. A domain doesn't use up
+another site on your plan.
+
+1. Open [Site settings](#site-settings), and in **Address** click **Link a
+   domain…** {% include since.html v="0.35.0" %}.
 2. Enter the subdomain, for example `docs.example.com`, and click
-   **Connect**.
-3. The dialog shows two DNS records. Add both at your DNS provider. Each
-   name and value has a copy button (names {% include since.html v="0.35.0" %}):
+   **Link domain**.
+3. The dialog shows two DNS records. Add both at your DNS provider, which is
+   often where you bought the domain. Each name and value has a copy button
+   (names {% include since.html v="0.35.0" %}):
    - **TXT** `_mahfouz.docs.example.com`: proves the domain is yours.
    - **CNAME** `docs.example.com` pointing to `sites.mahfouz.app`: sends
      visitors to Mahfouz.
    Some DNS providers add your domain to the name themselves. If yours
    does, leave the domain off the end: enter `_mahfouz.docs`, not
    `_mahfouz.docs.example.com`.
-4. Wait for DNS. Mahfouz checks the records every minute {% include since.html v="0.35.0" %}, and the
-   dialog checks every 30 seconds while it's open. Click **Check now** to
-   check at once. DNS changes can take a few minutes, sometimes hours.
-   The dialog shows [what it sees of each record](#record-status).
+4. Wait for DNS. Mahfouz checks the records every minute {% include since.html v="0.35.0" %}. Click
+   **Check records** to check at once. DNS changes can take a few minutes,
+   sometimes hours. The dialog shows [what it sees of each
+   record](#record-status).
 5. Once both records are found, Mahfouz issues a certificate for the domain,
-   which usually takes a few minutes. The site goes live as soon as it's
-   ready.
+   which usually takes a few minutes. The site moves to the domain as soon as
+   it's ready.
 
-Click **Done** to close the dialog at any time; connecting carries on
-without it, even with Mahfouz closed.
+You can close the dialog at any time. Linking carries on without it, even with
+Mahfouz closed, and **Address** in Site settings shows how far it is.
+
+**The site stays at its free address until the domain is ready** {% include since.html v="0.35.0" %}.
+After that the free address goes to the domain, page for page. If the domain
+ever stops working, the site is back at its free address.
 
 ### When it's live {% include since.html v="0.35.0" %} {#when-its-live}
 
-Mahfouz tells whoever connected the domain:
+Mahfouz tells whoever linked the domain:
 
 - **In the app**, a notification says the domain is live, with **Open
   site**. If Mahfouz was closed, it shows the next time you open it.
@@ -102,45 +194,85 @@ A few things can get in the way:
 - **Domains on Cloudflare.** If your domain's DNS is on Cloudflare, add the
   CNAME as **DNS only** (the grey cloud), not proxied.
 - **The request expires.** If the records aren't found within 48 hours, the
-  request expires. The dialog says so {% include since.html v="0.35.0" %}: click **Remove**, then connect
-  the domain again.
+  request expires. **Address** says so {% include since.html v="0.35.0" %}: click **Unlink domain…**, then
+  link the domain again.
 
-Once the site is live, you can delete the TXT record if you like. The CNAME
+Once the domain is live, you can delete the TXT record if you like. The CNAME
 must stay.
+
+### Unlink a domain {% include since.html v="0.35.0" %} {#remove-a-domain}
+
+Open [Site settings](#site-settings), click **Unlink domain…** in **Address**
+(called **Remove domain…** in earlier versions), and confirm. The site goes
+back to its free address within a minute. A browser that already followed a
+redirect to the domain may keep using it for up to five. You can delete the DNS
+records afterwards.
+
+Unlinking a domain doesn't unpublish anything, and the site keeps its pages
+and settings.
+
+### Domains connected before 0.35.0 {% include since.html v="0.35.0" %} {#older-domains}
+
+A site that was made for a domain, with Mahfouz 0.34.0 or earlier, got a free
+name too: one Mahfouz made up, such as `site-ab3de7`. Your domain works as
+before. To choose the name yourself, [change it](#change-the-name).
+
+Until you change the name, or unlink the domain in 0.35.0 or later, the site
+depends on its domain:
+
+- If the domain has never been live, the site isn't at its free address
+  either. Its pages stay at their mahfouz.page links.
+- If you remove the domain with an older version of Mahfouz, or Mahfouz
+  removes one that stopped working (see [below](#what-each-status-means)), the
+  site goes too.
 
 ## What each status means
 
-The Custom domain dialog, **Page settings**, **Site settings**, **Vault
-Settings → Sites** and **Settings → Published** show the domain's status
+**Page settings**, **Site settings**, **Vault Settings → Sites** and
+**Settings → Published** show the site's status
 {% include since.html v="0.35.0" %}:
 
-- **Waiting for DNS**: the records aren't in place yet. The dialog lists
-  them, and when the request expires.
+- **Live**: the site is up.
+- **Paused — over your plan's limit** {% include since.html v="0.23.0" %}: you have more sites
+  than your plan includes, and this one is over the limit. See [Plan
+  limits](#plan-limits). Someone else's paused site reads **Paused**.
+- **Suspended** (called **Paused** before 0.23.0 {% include since.html v="0.23.0" %}): the site's home page was unpublished, moved to another
+  repository or taken down. Publish the note again, from the same repository,
+  and the site comes back. After 30 days, a suspended site no longer counts
+  toward your plan {% include since.html v="0.35.0" %}. After 60 days it's removed, and its name is
+  [kept for you](#remove-a-site) for 90 more.
+- **Taken down** {% include since.html v="0.35.0" %}: see [Sites Mahfouz takes
+  down](#taken-down).
+
+A linked domain has a status of its own, shown in **Address** until it's live:
+
+- **Waiting for DNS**: the records aren't in place yet. **Address** lists
+  them, and says when the request expires.
 - **Issuing certificate**: the records were found, and the certificate is
   on its way.
-- **Live**: the site is up. The dialog links to it and says how many pages
-  it has.
 - **Not reaching us**: the domain stopped pointing at Mahfouz, usually
-  because its CNAME record changed or was removed. Visitors get an error,
-  and the pages' mahfouz.page links work again in the meantime. The site
+  because its CNAME record changed or was removed. Visitors to the domain get
+  an error, and the site is at its free address in the meantime
+  {% include since.html v="0.35.0" %}. The domain
   comes back by itself once the record is fixed. After 30 days, its
   certificate is released: fixing the record then starts over, and the
   records have to be found within 7 days. After 30 more days, the domain
-  is removed.
-- **Certificate failed**: the certificate couldn't be issued. The dialog
+  is unlinked.
+- **Certificate failed**: the certificate couldn't be issued. **Address**
   quotes the reason. Fix it (often a CAA record), then click **Check now**.
-  Mahfouz also starts the certificate over each week, and removes the
+  Mahfouz also starts the certificate over each week, and unlinks the
   domain after three weeks without one.
-- **Paused — over your plan's limit** {% include since.html v="0.23.0" %}: you have more domains
-  than your plan includes, and this one is over the limit. See [Plan
-  limits](#plan-limits). Someone else's paused domain reads **Paused**.
-- **Suspended** (called **Paused** before 0.23.0 {% include since.html v="0.23.0" %}): the site's home page was unpublished or taken down. Publish
-  the note again, from the same repository, and the site comes back. After
-  30 days suspended, its certificate is released: publishing the note then
-  starts over, and the records have to be found within 7 days. After 30
-  more days, the domain is removed.
-- **Removing**: the domain is being disconnected. This takes up to a
-  minute.
+- **Removing**: the domain is being unlinked. This takes up to a minute.
+
+While a site is paused, suspended or taken down, its domain doesn't open it
+either.
+
+### Sites Mahfouz takes down {% include since.html v="0.35.0" %} {#taken-down}
+
+Mahfouz can take down a site that breaks the [terms](/terms/). Neither its
+free address nor its domain opens then. You can't change or remove the site,
+and nobody can take its name. Its pages may be taken down with it. If you think it's a mistake, write
+to [support@mahfouz.app](mailto:support@mahfouz.app).
 
 ## Addresses on the site
 
@@ -158,8 +290,8 @@ Settings → Sites** and **Settings → Published** show the domain's status
   home page) redirects from its site address to its mahfouz.page address
   while it's still published.
 - **Unlisted pages get readable addresses.** On mahfouz.page, an Unlisted
-  page can only be found by its link, which holds a random id. On your
-  domain, an Unlisted page under the home page is at a path anyone could
+  page can only be found by its link, which holds a random id. On a
+  site, an Unlisted page under the home page is at a path anyone could
   guess from its title, such as `/guides/setup`. It's also listed in the
   site's [navigation](#navigation) {% include since.html v="0.33.0" %}. Keep a page you don't want found
   outside the site's notes, or unpublish it.
@@ -168,11 +300,11 @@ Settings → Sites** and **Settings → Published** show the domain's status
 - **The Markdown version** of a page is at its path followed by `.md`, and
   the home page's at `/index.md`.
 - **Search engines** read the site's own `robots.txt` and `sitemap.xml`,
-  which list its **Indexed** pages at their domain addresses (see
+  which list its **Indexed** pages at their site addresses (see
   [Visibility](/guide/publishing/#visibility)).
 
-A note under the site's home page can have a domain of its own. Its pages
-are then served on that domain only, not on the outer site.
+A note under the site's home page can be a site of its own. Its pages
+are then on that site only, not on the outer one.
 
 ### Choose a page's address {% include since.html v="0.35.0" %} {#page-address}
 
@@ -189,8 +321,8 @@ A page's own part of its path comes from its title, so a note called
 
 To follow the title again, clear the field and save.
 
-**Address** appears once the domain is [live](#when-its-live). Before that,
-add the `slug` attribute yourself.
+The field appears once the page is on a live site. Before that, add the
+`slug` attribute yourself.
 
 The address is stored in the note as its `slug` [attribute](/guide/attributes/)
 (`slug: git`), so you can also set it in the Attributes panel, then update
@@ -228,9 +360,9 @@ ones. On each page, list the addresses it had before:
    `/2020/04/27/the-switch.html`.
 3. Click **Save**.
 
-**Old addresses** appears once the domain is [live](#when-its-live). To have
-them ready before you move the domain, add the `redirect_from` attribute
-yourself.
+**Old addresses** appears once the page is on a live site. If you're moving a
+domain to Mahfouz, [make the site](#make-a-site) and add the old addresses
+first, then [link the domain](#connect-a-domain).
 
 Someone who opens an old address goes straight to the page. The addresses
 are stored in the note as its `redirect_from` [attribute](/guide/attributes/),
@@ -278,26 +410,27 @@ A [members page](/guide/publishing/#members) under the site's home page is
 on the site too, for the same readers as on m.mahfouz.co:
 
 - **Its address is its page id**, not its title, such as
-  `docs.example.com/ab3de7fgh2`, so no members page's title shows in an
+  `ada.mahfouz.page/ab3de7fgh2`, so no members page's title shows in an
   address anyone can see. A public page under a members page carries that
   id in its path. Making a page Members moves it to its id address, and
   its old address no longer leads to it.
 - **Readers sign in.** Signed out, a reader sees the sign-in page, which
-  names your domain. Signed in without access, they see that they can't
+  names your site's address. Signed in without access, they see that they can't
   open the page, which names the organization so they know whom to ask.
   The bar on the page shows the reader's name, never their email.
-- **Continue to your domain, once.** The first time a reader who's already
-  signed in to Mahfouz opens a members page on your domain, Mahfouz asks
-  **Continue to docs.example.com?**, saying the domain will see their name,
-  not their email, and only the pages published there. They click
-  **Continue**, or **Use another account**. They aren't asked again for
-  that domain while they stay signed in to Mahfouz on that browser. This
-  keeps a domain's owner from signing visitors in without their say. If
-  the domain is connected again, by anyone, readers are asked again.
-- **Signing in on your domain reaches only that domain's pages**: not
+- **Continue to your site, once.** The first time a reader who's already
+  signed in to Mahfouz opens a members page on your site, Mahfouz asks
+  **Continue to ada.mahfouz.page?**, or to your own domain, saying the site
+  will see their name, not their email, and only the pages published there.
+  They click **Continue**, or **Use another account**. They aren't asked again
+  for that address while they stay signed in to Mahfouz on that browser. This
+  keeps a site's owner from signing visitors in without their say. When the
+  site gets another address (a new name, or a domain you link), readers sign in
+  there and are asked again.
+- **Signing in on your site reaches only that site's pages**: not
   other sites, not m.mahfouz.co, and not the reader's vaults.
-- A members page's mahfouz.page address takes readers to m.mahfouz.co,
-  not to your domain.
+- A members page's own mahfouz.page link takes readers to m.mahfouz.co,
+  not to your site.
 
 Search engines never see members pages: the site's sitemap lists only its
 Indexed pages, and the site's name comes from the home page only while the
@@ -325,8 +458,8 @@ The site's layout comes from the home page's theme, so every page of the
 site has the same one: Docs puts the navigation in a sidebar, and every
 other theme in a bar at the top.
 
-These parts appear only on your domain. The same pages on mahfouz.page,
-and their [Markdown versions](/guide/publishing/#the-markdown-version),
+These parts appear only on the site. The same pages at their own mahfouz.page
+links, and their [Markdown versions](/guide/publishing/#the-markdown-version),
 show the theme without them.
 
 ### Light, Dark and System {% include since.html v="0.35.0" %} {#theme-switch}
@@ -339,13 +472,13 @@ for themselves. **System**, the default, follows their device.
   version: the Docs and Journal themes, and custom themes based on them.
   Default and Essay pages are always light and Mono pages always dark, so
   they have no buttons. Neither does a page whose note sets its own
-  background or text colour, or the same page on mahfouz.page.
+  background or text colour, or the same page at its own mahfouz.page link.
 - **The choice is kept for the whole site** for a year, in that browser.
 - **Images and the logo follow it** when they have a
   [dark version](/guide/media/#dark-images).
 - **Paper stays light.** A page someone switched to dark still prints light.
 
-**The cookie.** Choosing Light or Dark sets one cookie on your domain,
+**The cookie.** Choosing Light or Dark sets one cookie on the site's address,
 `__Host-mf-scheme`, which holds only `light` or `dark`. It's set only when a
 reader clicks, lasts a year, and is removed when they choose System. Mention
 it if your site has a cookie notice.
@@ -370,9 +503,11 @@ page. Open it in one of these ways {% include since.html v="0.35.0" %}:
 It fills the Settings window. **Back to sites**, or <kbd>Esc</kbd>, goes back.
 Its sections are:
 
-- **Domain**: the domain's status, its DNS records, **Open site** and
-  **Remove domain…**. Connecting or removing a domain happens at once, without
-  Save.
+- **Address** (called **Domain** in earlier versions) {% include since.html v="0.35.0" %}: where the site
+  is and its status, with **Copy** and **Open site**. Here you [change its
+  name](#change-the-name), [link your own domain](#connect-a-domain) or
+  [unlink it](#remove-a-domain), and [remove the site](#remove-a-site). These
+  changes happen at once, without Save.
 - **Pages**: every page of the site. See [Order and move
   pages](#pages).
 - **Title and icon**:
@@ -403,8 +538,8 @@ When you change something, **Discard** and **Save** appear at the bottom, and
 a dot marks each section you changed. **Save** updates the site. If you leave
 without saving, Mahfouz asks first {% include since.html v="0.35.0" %}.
 
-Changing anything but the domain needs the site's vault, with its home page's
-note, on this device. Without them, Site settings shows only **Domain** and a
+Changing anything but the address needs the site's vault, with its home page's
+note, on this device. Without them, Site settings shows only **Address** and a
 plain list of the site's pages.
 
 The title, icon, navigation and footer are stored in the home page's note, as
@@ -441,7 +576,7 @@ marked **Edits not online**, **Rows may have changed** or **Couldn't check** has
 **Update page** too, which puts the note online as it is now, right away.
 
 Moves and orders wait for you to click **Save**. All the changes go in one commit,
-such as "Rearrange 2 pages on docs.example.com".
+such as "Rearrange 2 pages on ada.mahfouz.page".
 
 **Moving a page moves its note.** The note goes under its new parent in your
 vault too, along with the notes under it. On the site its address changes,
@@ -546,8 +681,8 @@ the icon, its old file is deleted from the vault too, unless something else in
 the vault uses it. It stays in the vault's history.
 
 The icon can be opened by anyone who has its address, also on a site whose
-pages are for members only. It shows on your domain only: the same pages on
-mahfouz.page, and form pages, have none. Browsers keep icons for a while, so
+pages are for members only. It shows on the site only: the same pages at their
+own mahfouz.page links, and form pages, have none. Browsers keep icons for a while, so
 a new one can take some time to show.
 
 ### A menu of your own {% include since.html v="0.35.0" %} {#menu}
@@ -664,12 +799,12 @@ site:
   at its address.
 
 Leaving out **Report this page** takes Pro or Max, on the account that
-connected the domain. If that account goes back to Free, the link shows
+made the site. If that account goes back to Free, the link shows
 again, and your choice is kept for when you upgrade.
 
 Anyone can still report any site at its `/_/report` address, such as
-`docs.example.com/_/report`. To report one page, add its path:
-`docs.example.com/_/report?path=/guides/setup`.
+`ada.mahfouz.page/_/report`. To report one page, add its path:
+`ada.mahfouz.page/_/report?path=/guides/setup`.
 
 ## Journal sites {% include since.html v="0.33.0" %} {#journal-sites}
 
@@ -699,7 +834,8 @@ once, so that their dates reach the site.
 On Pro and Max, a site can use a theme of your own: your CSS, an accent
 colour and a logo, on top of one of the built-in
 [themes](/guide/publishing/#themes) (its base). Custom themes show only on
-custom domains. Anywhere else, including the same page on mahfouz.page, a
+sites, at their free address or your own domain {% include since.html v="0.35.0" %}. Anywhere else, including
+the same page at its own mahfouz.page link, a
 page with a custom theme looks like its base. A site on the Free plan looks
 like the base too, and gets its custom theme back when you upgrade, without
 publishing again. See [Plans & billing](/guide/plan/).
@@ -717,7 +853,7 @@ publishing again. See [Plans & billing](/guide/plan/).
 
 The theme then appears after the built-in themes wherever you choose one: in
 the publish dialog, **Page settings**, **Site settings** and **Default page
-theme**. Its card says **Based on Docs** (or its base) and **Custom domain**. Choose it
+theme**. Its card says **Based on Docs** (or its base) and **On sites** {% include since.html v="0.35.0" %}. Choose it
 in **Site settings → Theme** {% include since.html v="0.35.0" %}, and every page that
 [inherits](/guide/publishing/#inherit) its theme gets it too. It can also be
 the vault's default.
@@ -757,8 +893,8 @@ picks a font file and copies it into `files/` when you save the theme.
 
 - **Only `.woff2` files.** Convert a `.ttf` or `.otf` font to `.woff2`
   first. A variable font works across all its weights.
-- **Custom domains only.** Like the rest of the theme, the fonts show only
-  on a custom-domain site, on a plan that has custom themes. Anywhere else
+- **Sites only.** Like the rest of the theme, the fonts show only
+  on a site, on a plan that has custom themes. Anywhere else
   the page uses its base theme's fonts.
 - **A note's own font wins.** A note with its own **Font** keeps it, over
   the theme's body font.
@@ -854,83 +990,103 @@ whether it's the vault's default:
 
 ## What happens to mahfouz.page links {#what-happens-to-pmahfouzapp-links}
 
-While the site is **Live**, each page's mahfouz.page address redirects to
-its address on your domain, so links you shared before keep working. The
-note's menu still copies and opens the mahfouz.page address, which takes
-readers to the site. The [page card](/guide/publishing/#page-card) and
-**Settings → Published** show each page's address on your domain {% include since.html v="0.35.0" %}.
+While the site is **Live**, each page's own link, such as
+`mahfouz.page/setup-ab3de7fgh2`, goes to its address on the site, so links you
+shared before keep working. The note's menu still copies and opens the
+page's own link, which takes readers to the site. The [page card](/guide/publishing/#page-card) and
+**Settings → Published** show each page's address on the site {% include since.html v="0.35.0" %}.
 
-When the site isn't live (in any other status, or after you remove the
-domain), the mahfouz.page addresses serve the pages again. A browser that
-already followed a redirect may keep using it for up to five minutes.
+When the site isn't live (in any other status, or after you remove it), the
+pages open at their own links again. That can take a minute, or up to five in
+a browser that was sent to your own domain before.
 
-## Remove a domain
+## Remove a site {% include since.html v="0.35.0" %} {#remove-a-site}
 
-Open [Site settings](#site-settings), click **Remove domain…** in **Domain**
-{% include since.html v="0.35.0" %}, and confirm. The site stops
-answering on your domain, and the pages' mahfouz.page addresses work
-again, within a minute; a browser that followed the redirect may take up to
-five. You can delete the DNS records afterwards.
+Open [Site settings](#site-settings), click **Remove site…** in **Address**,
+then **Remove site**. The site's free address stops working, and so does its
+domain, which is unlinked.
 
-Removing a domain doesn't unpublish anything.
+- **Nothing is unpublished.** The pages stay online at their own links, and your
+  notes don't change. The title, menu and other settings stay in the home
+  page's note, in case you make a site of it again.
+- **The name is kept for you for 90 days.** You can use it for a site again,
+  the same one or another. After that, anyone can take it. Mahfouz keeps up to
+  20 removed names for an account, and past that lets the oldest go.
+- **Names the site had before** stop redirecting, and are kept for you until
+  their own 90 days are over.
 
-## Who can manage a domain
+Unpublishing the home page [suspends](#what-each-status-means) the site
+instead.
 
-A domain belongs to the repository of the note it's connected to, not to the
-person who connected it:
+If you [delete your account](/guide/account/#delete-your-account), your sites
+go with it. Nobody can take their names for 90 days, and nothing says whose
+they were.
 
-- **Anyone with push access** to the repository can connect, check and
-  remove its domains.
-- **Anyone who can read the repository** sees the domain and its status,
-  but not its DNS records, and can't change it.
-- **Whoever connected a domain** can always remove it, even after losing
-  access to the repository.
+## Who can manage a site {#who-can-manage-a-domain}
 
-**Settings → Published** lists your domains and the domains on
+A site belongs to the repository of its home page's note, not to the person
+who made it:
+
+- **Anyone with push access** to the repository can change the site's name,
+  link and unlink its domain, and remove it.
+- **Anyone who can read the repository** sees the site and its status in
+  Mahfouz, but not its domain's DNS records, and can't change it.
+- **Whoever made a site** can always remove it, and whoever linked its domain
+  can always unlink it, even after losing access to the repository.
+
+**Settings → Published** lists the sites you made and the sites in
 repositories you can push to, under **Sites** {% include since.html v="0.35.0" %}. **Vault Settings → Sites**
 lists the ones of that vault. Each has **Site settings…**. Without push
-access, its **Domain** section shows the status only.
+access, its **Address** section shows the status only.
 
 ## Limits
 
-- Your account can have as many domains as your plan includes (Free 1,
-  Pro 3, Max 10: see [Plan limits](#plan-limits)) {% include since.html v="0.29.0" %}, and a repository up to 3.
-- Your GitHub account has to be at least 7 days old to connect a domain.
-- Up to 2 of your domains can be waiting for DNS at a time.
-- One note can have one domain, and a domain serves one site.
-- You can try to connect a domain up to 10 times an hour.
-- Mahfouz can connect only so many domains in all. When it's full, you see
-  "Mahfouz can't connect more domains right now", and can try again later.
+- Your account can have as many sites as your plan includes: see [Plan
+  limits](#plan-limits).
+- A note can have one site, and a site one domain.
+- A repository can have up to 3 domains.
+- You can change a site's name 3 times in 30 days {% include since.html v="0.35.0" %}.
+- You can make sites and change names up to 30 times an hour in all {% include since.html v="0.35.0" %}.
+- Up to 2 of your domains can be waiting for DNS at a time, and you can try to
+  link one up to 10 times an hour.
+- Mahfouz can link only so many domains in all. When it's full, you see
+  "Mahfouz can't connect more domains right now", and can try again later. Your
+  site stays at its free address.
 
 ## Plan limits {% include since.html v="0.23.0" %} {#plan-limits}
 
-How many domains you can connect depends on your [plan](/guide/plan/): 1 on
-Free, 3 on Pro and 10 on Max {% include since.html v="0.29.0" %}. A domain counts toward the plan of whoever
-connected it.
+How many sites you can have depends on your [plan](/guide/plan/): 1 on
+Free, 3 on Pro and 10 on Max {% include since.html v="0.29.0" %}. A site counts once, with
+or without a domain, toward the plan of whoever made it {% include since.html v="0.35.0" %}. On Free, its
+pages show "Published with Mahfouz" [in the
+footer](/guide/publishing/#the-pages-footer).
 
-- **At your limit**, **Add site…** is disabled, and **Vault Settings → Sites** says how many
-  you use, such as "You're using 1 of 1 custom domains. Remove one or upgrade
-  to add another." Connecting one from the Custom domain dialog is refused,
-  with **Upgrade**.
+- **At your limit**, **Make a site…** is disabled in **Vault Settings →
+  Sites**, which says how many you use, such as "You're using 1 of 1 site.
+  Remove one or upgrade to make another." The **Make a site** dialog says so
+  too, with **Upgrade…**.
 - **Over your limit**, after you move to a lower plan or your plan ends,
-  domains pause until you're back within it: first any that are already
-  **Suspended**, then the ones you connected most recently. Each shows
+  sites pause until you're back within it: first any whose home page is gone,
+  then the ones you made most recently. Each shows
   **Paused — over your plan's limit**, and **Vault Settings → Sites** lists them in a banner with **Upgrade**.
 
-A paused domain stops answering, and its pages' mahfouz.page addresses work
-again meanwhile. Nothing is removed: the domain, its DNS records and its
-pages stay. Upgrade, or remove another domain, and it comes back by
-itself, which can take a few minutes while its certificate is issued again.
-Unlike a suspended domain, a paused one is never removed while it waits.
+A paused site stops answering, at its free address and at its domain, and its
+pages stay online at their own mahfouz.page links. Nothing is removed: the
+name, the domain, its DNS records and the pages stay. Upgrade, or remove
+another site, and it comes back by itself. A domain can take a few minutes
+more, while its certificate is issued again. Unlike a suspended site, a paused
+one is never removed while it waits.
 
 A domain paused before its DNS records were found is the exception: like any
 domain waiting for DNS, it's still dropped if its records aren't found within
-48 hours of connecting, and when it resumes it goes back to **Waiting for DNS**.
+48 hours of linking it, and when it resumes it goes back to **Waiting for DNS**.
 
 ## How it's stored
 
-Nothing about a custom domain is in your vault. The domain, its status and
-each page's address on the site live on Mahfouz's publishing service, like a
-page's [visibility](/guide/publishing/#visibility). Which pages are on the
-site comes from where their notes are in your vault: Mahfouz sends that from
-any device you're signed in on, after you commit or sync.
+A site's name, its domain, their status and each page's address on the site
+live on Mahfouz's publishing service, like a page's
+[visibility](/guide/publishing/#visibility), and not in your vault. The site's
+title, icon, menu, footer and theme are in your vault, as [attributes of its
+notes](#site-settings). Which pages are on the site comes from where their
+notes are in your vault: Mahfouz sends that from any device you're signed in
+on, after you commit or sync.

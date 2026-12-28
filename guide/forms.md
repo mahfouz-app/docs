@@ -118,7 +118,7 @@ responses wait, and where uploaded files go.
 The form runs on its own address, `f.mahfouz.co` {% include since.html v="0.35.0" %}. Links to
 forms shared before, on `f.mahfouz.page`, still open them. The dialog's **Form
 link** gives it, with **Copy**. The page's usual `mahfouz.page` address,
-and its address on a [custom domain](/guide/custom-domains/), open the form
+and its address on a [site](/guide/custom-domains/), open the form
 too. You can also copy the link from the card or from the database's
 **Forms** menu.
 

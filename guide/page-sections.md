@@ -185,7 +185,7 @@ it, put a line of text between the title and the hero. A label above the title, 
 between it and the hero, does the same, so put labels above the headings that
 come after the hero.
 
-On a [custom domain](/guide/custom-domains/) with a sidebar, the bands fill
+On a [site](/guide/custom-domains/) with a sidebar, the bands fill
 the column beside it.
 
 ## Style sections with a custom theme {% include since.html v="0.35.0" %} {#style}

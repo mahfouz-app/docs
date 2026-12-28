@@ -141,7 +141,7 @@ the **Published** card, which has what you need day to day:
   says **The page is behind this note**, with **Update page**, and the globe
   has a dot.
 - **The page's URL**, with **Copy**, and **Open page**. For a page on a live
-  [custom domain](/guide/custom-domains/), it's the address there.
+  [site](/guide/custom-domains/), it's the address there.
 - **QR code** (see [QR code](#qr-code)).
 - **Who can read it**: Members, Unlisted or Indexed (see
   [Visibility](#visibility)). A change applies at once.
@@ -250,8 +250,8 @@ A reader who's already signed in to Mahfouz on that browser, in the web
 app or on another members page, is signed in with one click. Someone who
 loses access can still open the page for up to a minute.
 
-On a [custom domain](/guide/custom-domains/#members-pages), members pages
-are served on the domain, the same way.
+On a [site](/guide/custom-domains/#members-pages), members pages
+are served at the site's address, the same way.
 
 ## Page settings
 
@@ -261,14 +261,13 @@ menu. It's in sections {% include since.html v="0.35.0" %}:
 
 - **Access**: **Who can read it** (see [Visibility](#visibility)) and **Keep
   updated** (see [below](#keeping-the-page-up-to-date)).
-- **Address**: the page's URL, with **Copy**. On a live custom domain you can
+- **Address**: the page's URL, with **Copy**. On a live site you can
   [choose the page's address](/guide/custom-domains/#page-address), list its
   [old addresses](/guide/custom-domains/#old-addresses) and
-  [leave it out of the menu](/guide/custom-domains/#hidden-pages). **Your own
-  domain** shows the site the page is on, its status and **Site settings…**.
-  For a page on no site it has **Add domain…**, to
-  [connect one](/guide/custom-domains/#connect-a-domain). The page must be
-  published with **This note and child notes** first.
+  [leave it out of the menu](/guide/custom-domains/#hidden-pages). **Site**
+  shows the site the page is on, its status and **Site settings…**.
+  For a page on no site it has **Make a site…**, which gives the page and its
+  child notes [a site with a free address](/guide/custom-domains/#make-a-site).
 - **Theme**: the page's look (see [Themes](#themes)).
 - **Database**, for a database only: what the page shows (see
   [Publish a database](#publish-a-database)).
@@ -376,12 +375,13 @@ aren't published from this device.** under **Keep updated**, with a **Publish
 them here…** button that asks the same question {% include since.html v="0.22.0" %}. So a child is only ever
 published under the account of someone who chose to.
 
-### Custom domains {% include since.html v="0.22.0" %} {#custom-domains}
+### Sites {% include since.html v="0.35.0" %} {#custom-domains}
 
-A parent published with **This note and child notes** can be served as a
-website on a subdomain you own, such as `docs.example.com`: the parent is
-the home page, and each child page gets an address that follows its title.
-See [Custom domains](/guide/custom-domains/).
+A published note and its child pages can be a website at a free address, such
+as `ada.mahfouz.page`: the note is the home page, a menu lists the child pages,
+and each gets an address that follows its title. You can link your own domain
+to it, such as `docs.example.com`.
+See [Sites and custom domains](/guide/custom-domains/).
 
 ## Publish a database {% include since.html v="0.33.0" %} {#publish-a-database}
 
@@ -460,7 +460,7 @@ apply to the page:
   setting. A page uses a style only: with an installed font chosen, it
   shows that font's fallback style. {% include since.html v="0.33.0" %}
 - **Page image**. A note's [logo or cover](/guide/notes/#page-images) shows
-  above the page's title. On a [custom domain](/guide/custom-domains/), a
+  above the page's title. On a [site](/guide/custom-domains/), a
   cover is as wide as the page's text column. {% include since.html v="0.34.0" %}
 - **Heading numbers**. A note with
   [numbered headings](/guide/markdown/#heading-numbers) shows them on its
@@ -481,9 +481,9 @@ A page has one of five themes:
 - **Default**: the look described above.
 - **Essay**: for long reading. Larger serif text in a narrower column, a
   centred title, small-caps section headings and quieter quotes. {% include since.html v="0.12.0" %}
-- **Docs**: for documentation. On a [custom domain](/guide/custom-domains/),
+- **Docs**: for documentation. On a [site](/guide/custom-domains/),
   the site's pages are listed in a sidebar. {% include since.html v="0.33.0" %}
-- **Journal**: for a blog. On a custom domain, the site's home page lists
+- **Journal**: for a blog. On a site, the home page lists
   its posts by date (see [Journal sites](/guide/custom-domains/#journal-sites)). {% include since.html v="0.33.0" %}
 - **Mono**: monospace text on a dark background. {% include since.html v="0.33.0" %}
 
@@ -526,7 +526,7 @@ the same one.
 
 #### Custom themes {% include since.html v="0.33.0" %} {#custom-themes}
 
-On a paid plan, a site on a custom domain can also use a theme of your own:
+On a paid plan, a [site](/guide/custom-domains/) can also use a theme of your own:
 your CSS, colour and logo on top of one of the five themes above. See
 [Custom themes](/guide/custom-domains/#custom-themes).
 
@@ -612,7 +612,7 @@ Mahfouz**. The plan is that of the
 account that published the page: see [Plans & billing](/guide/plan/).
 {% include since.html v="0.23.0" %}
 
-On mahfouz.page, the other links always show. A site on your own domain can
+At a page's own mahfouz.page link, the other links always show. A site can
 [leave them out](/guide/custom-domains/#site-links). {% include since.html v="0.35.0" %}
 
 **Report this page** opens a form with the page's address filled in, for
@@ -681,7 +681,7 @@ next update tells you, and the note stops being marked as published.
 your account has online, from every vault and device. The line at the top
 says how many of your [plan](/guide/plan/)'s pages you use.
 
-- **Sites**: each [custom domain](/guide/custom-domains/), with its vault, its
+- **Sites**: each [site](/guide/custom-domains/) you have, with its vault, its
   status and how many pages it has. Open a site to see its pages, or click
   **Site settings…**.
 - **Other pages**: the pages on no site.

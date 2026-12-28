@@ -84,8 +84,8 @@
       title: "Publishing notes to the web"
       description: "Publish a note as a page anyone with the link can read, or only your organization's members, keep it up to date, and unpublish it."
     - slug: custom-domains
-      title: "Custom domains"
-      description: "Serve a published note and its child notes as a website on your own subdomain, such as docs.example.com."
+      title: "Sites and custom domains"
+      description: "Turn a published note and its child notes into a website at a free address, such as ada.mahfouz.page, and link your own domain to it."
     - slug: sharing
       title: "Sharing a note with people"
       description: "Share one note with chosen GitHub accounts or a secret link, let them read, comment, suggest or edit it live, and stop sharing any time."
