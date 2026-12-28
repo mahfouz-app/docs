@@ -175,9 +175,10 @@ On the left:
   [Details](/guide/attributes/#note-pills--the-right-sidebar) section, with
   the note's path and history
 - **Publish** (a globe): publishes the note to the web. Once it's
-  published, the globe is tinted and opens a menu of the page's actions: **Update published page**,
-  **Copy public link**, **Open published page**, **QR code**, **Publish
-  child notes…**, **Page settings…** and **Unpublish**. A dot shows while
+  published, the globe is tinted and opens the [page
+  card](/guide/publishing/#page-card) {% include since.html v="0.35.0" %}: whether the page is up to date, its URL
+  and QR code, who can read it, **Keep updated**, **Page settings…** and
+  **Unpublish…**. A dot shows while
   the page is behind the note, and the globe shows it's busy while the
   note is being published {% include since.html v="0.21.0" %} (see [Publishing](/guide/publishing/))
 - **Share…** (two people): shares the note with chosen GitHub accounts or

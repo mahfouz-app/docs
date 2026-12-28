@@ -26,37 +26,49 @@ commit.
 ## Publish a note
 
 Click **Publish** (the globe) in the open note's [bottom bar](/guide/toolbar/#the-bottom-bar),
-or right-click the note in the sidebar and choose **Publish to web…**. The dialog says
-what goes public:
+or choose **Publish to web…** from the note's **⋯** menu or its right-click
+menu in the sidebar.
 
-- **The note**: its text, as it reads now.
+Choose **Who can read it** (see [Visibility](#visibility)). Under **Keep
+updated** {% include since.html v="0.21.0" %}, choose
+**This note** if you want the page to follow the note (see
+[Keeping the page up to date](#keeping-the-page-up-to-date)), or **This
+note and child notes** to publish the notes under it too (see
+[Publish child notes](#publish-child-notes)). **Off** publishes the page
+once. **Theme** names the look the page gets: click it to choose another
+{% include since.html v="0.35.0" %} (see [Themes](#themes)). Then click **Publish**.
+
+### What goes online {% include since.html v="0.35.0" %} {#what-goes-online}
+
+The note's text goes online as it reads now. The dialog's **What goes
+online** line sums up what is sent with it. Click it to see the files:
+
 - **Images to upload**: every image the note shows, listed by name.
   PNG, JPEG, GIF, WebP and AVIF images are published.
+- **Site icon to upload**: the image the note names as its
+  [site's icon](/guide/custom-domains/#site-icon), when it has one. {% include since.html v="0.35.0" %}
+- **Theme files to upload**: the CSS, fonts and logos of a
+  [custom theme](/guide/custom-domains/#custom-themes), when the page uses
+  one. {% include since.html v="0.33.0" %} Nothing else of your vault's
+  settings (`.config/`) is ever sent.
+
+What you should know before you publish is always in view:
+
 - **Attachments that aren't published**: any other file the note links,
-  such as a PDF or an SVG, is named here and left out.
+  such as a PDF or an SVG, is named and left out.
 - **Blocks shown as code**: any block a plugin draws, such as a diagram,
   that no plugin on in this vault can draw. It's published as its source
   text (see [Diagrams](#diagrams)). {% include since.html v="0.21.0" %}
-- **Links to other notes** link to those notes' pages when they're
-  published, and appear as plain text otherwise (see
-  [Links between published notes](#links-between-published-notes)).
-- **Your vault's settings** (`.config/`) are never sent, except a
-  [custom theme](/guide/custom-domains/#custom-themes)'s CSS, fonts and
-  logos when the page uses one. The dialog lists those files too. {% include since.html v="0.33.0" %}
-- **Site icon to upload**: the image the note names as its
-  [site's icon](/guide/custom-domains/#site-icon), when it has one. {% include since.html v="0.35.0" %}
 - **Note IDs**: when a [database view](/guide/databases/#publishing) on
   the page shows **Note ID**, the dialog warns that the ids reveal when
   each row was created. **Page settings** warns the same way. Hide Note ID
   in the view to leave it out. {% include since.html v="0.16.0" %}
 
-Choose the page's **Visibility** (see [Visibility](#visibility)) and
-**Theme** (see [Themes](#themes)). Under **Keep updated** {% include since.html v="0.21.0" %}, choose
-**This note** if you want the page to follow the note (see
-[Keeping the page up to date](#keeping-the-page-up-to-date)), or **This
-note and child notes** to publish the notes under it too (see
-[Publish child notes](#publish-child-notes)). **Off** publishes the page
-once. Then click **Publish**.
+Links to other notes go to those notes' pages when they're published, and
+appear as plain text otherwise (see
+[Links between published notes](#links-between-published-notes)).
+
+### While it's being published {#while-its-published}
 
 The dialog closes right away and the page is published in the background,
 so you can keep working. {% include since.html v="0.21.0" %} A notification shows the progress
@@ -116,9 +128,45 @@ redirects to the new one.
   online {% include since.html v="0.35.0" %}: see [Published pages over a plan's
   limit](/guide/plan/#pages-over-the-limit).
 
+## The page card {% include since.html v="0.35.0" %} {#page-card}
+
+Once a note is published, its bottom bar's globe is tinted. Click it to open
+the **Published** card, which has what you need day to day:
+
+- **Whether the page is up to date.** **Up to date** shows when Mahfouz knows
+  the page matches the note. When you've changed something since, the card
+  says **The page is behind this note**, with **Update page**, and the globe
+  has a dot.
+- **The page's URL**, with **Copy**, and **Open page**. For a page on a live
+  [custom domain](/guide/custom-domains/), it's the address there.
+- **QR code** (see [QR code](#qr-code)).
+- **Who can read it**: Members, Unlisted or Indexed (see
+  [Visibility](#visibility)). A change applies at once.
+- **Keep updated**: Off, This note, or This note and child notes (see
+  [Keeping the page up to date](#keeping-the-page-up-to-date)). It applies at
+  once too.
+- **Site settings…**, when the page is part of a
+  [site](/guide/custom-domains/#site-settings).
+- **Unpublish…** and [**Page settings…**](#page-settings).
+
+If somebody else published the page, the card shows its URL and QR code, and
+**Update page**. Only they can change who reads it.
+
+On a phone, choose **Published** from the note's **⋯** menu to open the card.
+
+**From a menu.** The note's **⋯** menu and its right-click menu in the
+sidebar have **Publish ▸**, with **Copy page URL**, **Open page**, **Update
+page**, **Unpublish…** and **Page settings…**.
+
+**From the [command palette](/guide/command-palette/).** With the note open,
+run **Copy page URL**, **Open page**, **Update page**, **Page QR code**,
+**Unpublish page…**, **Page settings…** or, for a page on a site, **Site
+settings…**. They have no default keys, but you can
+[set your own](/guide/shortcuts/).
+
 ## Visibility
 
-A page is either:
+**Who can read it** sets a page's visibility. A page is either:
 
 - **Unlisted** — the default. Anyone with the link can read it, and
   search engines are asked not to list it.
@@ -154,7 +202,8 @@ have **Read**, **Edit** or **Publish** on that vault, and anyone GitHub lets
 read the vault's repository. Nobody else can read it, and search engines
 never list it.
 
-**Choosing it.** In the publish dialog and in **Page settings**, choose
+**Choosing it.** In the publish dialog, on the [page card](#page-card) or in
+**Page settings**, choose
 **Members**. In a vault that's connected to an organization, Members is
 selected first. Elsewhere it's offered too, but needs a
 [Pro or Max plan](/guide/plan/): a members page is still read only by the
@@ -201,37 +250,39 @@ are served on the domain, the same way.
 
 ## Page settings
 
-To change a published page's options later, choose **Page settings…** from
-the note's menu. It has the same **Visibility** and **Theme** choices as the
-publish dialog, and changes the live page right away, without an update.
+**Page settings** holds everything about one page. Open it from the
+[page card](#page-card), or from **Publish ▸ Page settings…** in the note's
+menu. It's in sections {% include since.html v="0.35.0" %}:
 
-For a database, **Show** {% include since.html v="0.33.0" %} picks the view
-the page shows, or **All views** (see
-[Publish a database](#publish-a-database)). Saving it updates the page.
+- **Access**: **Who can read it** (see [Visibility](#visibility)) and **Keep
+  updated** (see [below](#keeping-the-page-up-to-date)).
+- **Address**: the page's URL, with **Copy**. On a live custom domain you can
+  [choose the page's address](/guide/custom-domains/#page-address), list its
+  [old addresses](/guide/custom-domains/#old-addresses) and
+  [leave it out of the menu](/guide/custom-domains/#hidden-pages). **Your own
+  domain** shows the site the page is on, its status and **Site settings…**.
+  For a page on no site it has **Add domain…**, to
+  [connect one](/guide/custom-domains/#connect-a-domain). The page must be
+  published with **This note and child notes** first.
+- **Theme**: the page's look (see [Themes](#themes)).
+- **Database**, for a database only: what the page shows (see
+  [Publish a database](#publish-a-database)).
 
-**Custom domain** {% include since.html v="0.22.0" %}: for a page published
-with **This note and child notes**, **Set up…** connects a domain of your
-own, and **Manage…** shows its status. See
-[Custom domains](/guide/custom-domains/).
+A dot marks each section with changes you haven't saved. **Save** saves them
+all. If you changed something in Address, Theme or Database, it also updates
+the page, with the note's text as it is now. On a phone, the sections are a
+list, and each one opens on its own.
 
-For a page on a live custom domain, Page settings also has
-**Address** ([Choose a page's address](/guide/custom-domains/#page-address)),
-**Old addresses** ([Keep old addresses working](/guide/custom-domains/#old-addresses))
-and a checkbox that lists the page in the site's menu
-([Leave a page out of the menu](/guide/custom-domains/#hidden-pages)). The
-site's home page has a **Site** section instead: its title, icon, menu and
-footer ([The site's settings](/guide/custom-domains/#site-settings)).
-{% include since.html v="0.35.0" %}
-
-**Settings → Published pages** also has **Make indexed** or **Make
-unlisted** next to each page. A members page offers **Make unlisted**, which asks
-first {% include since.html v="0.33.0" %}.
+Settings for a whole site, such as its title, menu and footer, are in
+[Site settings](/guide/custom-domains/#site-settings) {% include since.html v="0.35.0" %}.
 
 ## Keeping the page up to date
 
 A page doesn't change when you edit the note. To bring it up to date:
 
-- Choose **Update published page** from the note's menu.
+- Click the globe in the bottom bar, then **Update page** on the
+  [page card](#page-card) {% include since.html v="0.35.0" %}.
+- Or choose **Publish ▸ Update page** from the note's menu {% include since.html v="0.35.0" %}.
 - Or, in the right sidebar's **Attributes** section, click **Update** next to
   **Page out of date**. That row appears when you've changed something the
   page shows since you last published it: the title, the text and its
@@ -249,7 +300,7 @@ version of Mahfouz doesn't show the row until it's updated again.
 
 The same section shows the page's link (click it to open the page, or
 **Copy**) and **Keep updated** {% include since.html v="0.21.0" %}: **Off**, **This note** or **This note
-and child notes**, as in the publish dialog.
+and child notes**, as on the page card and in Page settings.
 
 Keeping the page updated updates it a few seconds after each commit that
 changes what the page shows, so the page follows your edits without you
@@ -265,25 +316,24 @@ asking.
 - If you're signed out, or the page belongs to another account, updates
   stop for that note and a notification says why.
 
-Once a note is published, its bottom bar's globe is tinted, with a dot
-while the page is behind the note. That menu, and the note's right-click
-menu in the sidebar, hold the page's actions, among them **Copy public
-link**, **Open published page** and **QR code**. The
-[Share](/guide/toolbar/#the-bottom-bar) button beside it sends the page's
-link along with the note's text.
+The [Share](/guide/toolbar/#the-bottom-bar) button beside the globe sends the
+page's link along with the note's text.
 
 ## QR code {% include since.html v="0.12.0" %} {#qr-code}
 
-**QR code**, in a published note's menu or on the notification after you
-publish, shows a code for the page's link. Scan it with a phone to open the
-page, or click **Download SVG** to save it. Nothing is stored.
+**QR code**, on the [page card](#page-card) {% include since.html v="0.35.0" %} or on the notification after
+you publish, shows a code for the page's link. Scan it with a phone to open
+the page, or click **Download SVG** to save it. **Page QR code** in the
+[command palette](/guide/command-palette/) shows it too, with **Copy URL** {% include since.html v="0.35.0" %}.
+Nothing is stored.
 
 ## Publish child notes {% include since.html v="0.12.0" %} {#publish-child-notes}
 
 A note's children can be published with it. Choose **This note and child
-notes** under **Keep updated** in the publish dialog or the right sidebar's **Attributes** section {% include since.html v="0.21.0" %},
-or, for a note that's already published, choose **Publish child notes…**
-from its menu. The dialog says how many
+notes** under **Keep updated**: in the publish dialog, on the
+[page card](#page-card) {% include since.html v="0.35.0" %}, in **Page settings** {% include since.html v="0.35.0" %} or in the right sidebar's
+**Attributes** section {% include since.html v="0.21.0" %}. For a note that's
+already published, Mahfouz asks first and says how many
 notes that publishes now. After you confirm, they're published in the
 background, and a notification shows the progress (**Publishing the child
 notes of "Trip notes"…**). {% include since.html v="0.21.0" %}
@@ -303,9 +353,8 @@ notes of "Trip notes"…**). {% include since.html v="0.21.0" %}
   published, and neither is a note you pull from a collaborator until you
   change it yourself.
 
-Choose **Stop publishing child notes** from the parent's menu, or **This
-note** under **Keep updated**, to turn it off. The parent's page is still
-kept updated. No new children are published; the pages already online stay
+Choose **This note** under **Keep updated** to turn it off. The parent's page
+is still kept updated. No new children are published; the pages already online stay
 up.
 
 Unpublishing a child keeps it off the web: it isn't published again with
@@ -315,10 +364,9 @@ child you move out from under the parent keeps its page.
 
 The setting travels with the vault, but it publishes nothing on a device
 until it's turned on there. On your other computer, or for a collaborator,
-the parent's menu shows **Publish child notes on this device…**, and the
-Attributes panel says **Child notes aren't published from this device.**
-under **Keep updated**, with a **Publish them here…** button that asks the
-same question {% include since.html v="0.22.0" %}. So a child is only ever
+the page card, Page settings and the Attributes panel say **Child notes
+aren't published from this device.** under **Keep updated**, with a **Publish
+them here…** button that asks the same question {% include since.html v="0.22.0" %}. So a child is only ever
 published under the account of someone who chose to.
 
 ### Custom domains {% include since.html v="0.22.0" %} {#custom-domains}
@@ -331,14 +379,15 @@ See [Custom domains](/guide/custom-domains/).
 ## Publish a database {% include since.html v="0.33.0" %} {#publish-a-database}
 
 A published [database](/guide/databases/) shows its rows as a table under
-the note's text. In the publish dialog and **Page settings**, **Show**
-picks what the table holds:
+the note's text. Choose what the table holds under **Show** in the publish
+dialog, or later in **Page settings**, in its **Database** section {% include since.html v="0.35.0" %}:
 
 - **A view**: one table of that view's rows, with its columns, sort and
   filters as saved. A board, gallery, calendar or Gantt view is shown as a
-  table too. With nothing picked, the page shows the first view.
+  table too. The publish dialog starts on the first view.
 - **All views**: one table per view, with a tab for each view above them,
   as in the app's view switcher.
+- **No rows**: the page's text alone.
 
 Each table holds up to 100 rows, and says how many it left out. With
 **All views**, the page holds up to 20 views and 1,000 rows in all; a view
@@ -349,13 +398,14 @@ row's page when the row is published from the same repository, and is plain
 text otherwise.
 
 The choice is saved in the database itself, so it follows the view when you
-rename it. If you delete the view the page shows, the page goes back to the
-first view, and the dialog says so.
+rename it. If you delete the view the page shows, the page has no rows after
+its next update, and a notification says so. Pick another view in **Page
+settings**.
 
 The table is built each time the page is published or updated, so rows
 added or changed later appear when you next update the page. Editing a row
-doesn't mark the page out of date; changing the database's views or the
-**Show** choice does.
+doesn't mark the page out of date; changing the database's views, or what
+the page shows, does.
 
 When a [form](/guide/forms/) adds rows to the database and is published,
 the database's page shows a button that opens the form, under its title.
@@ -430,7 +480,9 @@ A page has one of five themes:
   its posts by date (see [Journal sites](/guide/custom-domains/#journal-sites)). {% include since.html v="0.33.0" %}
 - **Mono**: monospace text on a dark background. {% include since.html v="0.33.0" %}
 
-Choose the theme in the publish dialog or in **Page settings…**. Each theme
+Choose the theme in the publish dialog or in **Page settings**. For a whole
+site, choose it in [Site settings](/guide/custom-domains/#site-theme) {% include since.html v="0.35.0" %}.
+Each theme
 is a card in a gallery, with a small preview and a line about what it's
 for. {% include since.html v="0.33.0" %} The theme is stored as the note's `page_theme` attribute
 (`page_theme: essay`), so you can also set it in the Attributes panel. The
@@ -451,8 +503,8 @@ pages that inherit it change with it, without being updated.
 
 #### The vault's default theme {% include since.html v="0.33.0" %} {#default-theme}
 
-**Vault Settings → Publishing → Default page theme** is the theme for pages
-that have no theme of their own and none above them. Pages kept up to date
+In **Vault Settings → Themes** (called **Publishing** before 0.35.0 {% include since.html v="0.35.0" %}),
+**Default page theme** is the theme for pages that have no theme of their own and none above them. Pages kept up to date
 get the new theme at once. Other pages that use it show as out of date
 until you update them. The default is stored in the vault's
 `.config/settings.md` as `page_theme`, so everyone with the vault gets
@@ -584,26 +636,20 @@ external agent follows its **Ask before changes** setting: it waits unless
   link {% include since.html v="0.17.0" %}. An agent can't turn on child-note publishing or change a page's
   visibility.
 - **Unpublish.** Accepting it takes the page down at once, like
-  **Unpublish** in the note's menu.
+  **Unpublish…** in the note's menu.
 
 Neither has **Undo**. To bring a page back, publish the note again from its
 menu: it gets the same address, unlisted.
 
 ## Unpublish
 
-Choose **Unpublish** from the note's menu, and confirm. The link stops
+Click **Unpublish…** on the [page card](#page-card), or choose **Publish ▸
+Unpublish…** from the note's menu, and confirm. The link stops
 working right away, and the note itself is unchanged. Publishing it again
 later gives it the same address, unlisted.
 
-**Settings → Published pages** lists every page you've published, from any
-vault or device, with its link and when it was last updated. **Unpublish**
-there works the same way.
-
-**Unpublish all…** {% include since.html v="0.29.0" %}, above the list when
-you have two or more pages, takes every one of them down after one
-confirmation, which says how many pages go and which custom domains stop
-serving. If some can't be unpublished, the rest still are; the ones left
-stay in the list, named above it, with **Retry**.
+To take down many pages at once, or a page whose note is gone, use
+[Settings → Published](#published).
 
 Unpublishing a page with a form also deletes the responses your app
 hasn't added yet, and the files the form keeps on Mahfouz's servers; the
@@ -614,6 +660,31 @@ too. **Cancel** keeps the page online.
 
 If a page is unpublished somewhere else, such as from another device, the
 next update tells you, and the note stops being marked as published.
+
+## Everything you've published {% include since.html v="0.35.0" %} {#published}
+
+**Settings → Published** (called **Published pages** before 0.35.0) lists what
+your account has online, from every vault and device. The line at the top
+says how many of your [plan](/guide/plan/)'s pages you use.
+
+- **Sites**: each [custom domain](/guide/custom-domains/), with its vault, its
+  status and how many pages it has. Open a site to see its pages, or click
+  **Site settings…**.
+- **Other pages**: the pages on no site.
+
+Each page shows its vault, its address and when it was last updated. Click its
+title to open the note, or its address to open the page. **Page settings…**
+and **Unpublish…** are beside it. A page whose note isn't on this device says
+**No note here**. It has **Make indexed** or **Make unlisted** in place of
+Page settings, and making a members page unlisted asks first. If you unpublish
+a site's home page, the whole site stops serving. The question says so.
+
+**Unpublish these…** (called **Unpublish all…** before 0.35.0), beside
+**Other pages** when there are two or more, takes them down after one
+confirmation, which says how many. It never takes down a site's pages, even
+while the site is waiting for DNS or paused, and it leaves out any page that
+may be on a site Mahfouz can't check. If some can't be unpublished, the rest
+still are; the ones left stay in the list, named above it, with **Retry**.
 
 ## How it's stored
 
