@@ -1,6 +1,6 @@
 ---
 id: 3f8c51d0a7e94b26b1d2c60e95f47a18
-page_theme: docs
+theme: docs
 ---
 # Images with a dark version
 

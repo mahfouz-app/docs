@@ -432,9 +432,16 @@ A page has one of five themes:
 
 Choose the theme in the publish dialog or in **Page settings…**. Each theme
 is a card in a gallery, with a small preview and a line about what it's
-for. {% include since.html v="0.33.0" %} The theme is stored as the note's `page_theme` attribute
-(`page_theme: essay`), so you can also set it in the Attributes panel. The
+for. {% include since.html v="0.33.0" %} The theme is stored as the note's `theme` attribute
+(`theme: essay`), so you can also set it in the Attributes panel. {% include since.html v="0.35.0" %} The
 note's own colours and font still apply on top of any theme.
+
+The attribute was `page_theme` before. Mahfouz renames it in your notes, in
+one commit, the first time it syncs each vault. The pages using it then show
+as out of date until you update them, and pages kept up to date update
+themselves. A note that already has a `theme` of its own for another tool
+(such as Jekyll's `theme: minima`) keeps both attributes as they are, and its
+page inherits its theme until you choose one. {% include since.html v="0.35.0" %}
 
 #### Inherit {% include since.html v="0.33.0" %} {#inherit}
 
@@ -445,7 +452,7 @@ above it has a theme, it takes the vault's default (below). The card says
 where the theme comes from, such as **Docs, from "Handbook"** or **Essay,
 the vault's default**.
 
-Inherit is what a note without a `page_theme` attribute gets: choosing it
+Inherit is what a note without a `theme` attribute gets: choosing it
 removes the attribute. When you change the theme of a parent page, the
 pages that inherit it change with it, without being updated.
 
@@ -455,7 +462,7 @@ pages that inherit it change with it, without being updated.
 that have no theme of their own and none above them. Pages kept up to date
 get the new theme at once. Other pages that use it show as out of date
 until you update them. The default is stored in the vault's
-`.config/settings.md` as `page_theme`, so everyone with the vault gets
+`.config/settings.md` as `theme`, so everyone with the vault gets
 the same one.
 
 #### Custom themes {% include since.html v="0.33.0" %} {#custom-themes}
@@ -633,7 +640,7 @@ change them to `publish` by hand. They travel with the note through git, so anot
 device or a collaborator sees the note as published. See
 [Names Mahfouz keeps for itself](/guide/attributes/#names-mahfouz-keeps-for-itself).
 The page's theme, description and language are ordinary attributes:
-`page_theme`, `description` and `lang`.
+`theme`, `description` and `lang`.
 
 A copy of the note (Duplicate, a template, an import, or **Copy into my
 vault**) is a new note and isn't published. Moving a note to another vault
