@@ -270,7 +270,9 @@ menu. It's in sections {% include since.html v="0.35.0" %}:
 
 A dot marks each section with changes you haven't saved. **Save** saves them
 all. If you changed something in Address, Theme or Database, it also updates
-the page, with the note's text as it is now. On a phone, the sections are a
+the page, with the note's text as it is now. Changing who can read a page
+doesn't send its edits online by itself. If a Save would, the line beside it
+says so. On a phone, the sections are a
 list, and each one opens on its own.
 
 Settings for a whole site, such as its title, menu and footer, are in

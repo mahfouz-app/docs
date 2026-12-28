@@ -413,7 +413,8 @@ the `site_title`, `site_icon`, `site_nav` (`top`, `sidebar` or
 [attributes](/guide/attributes/), so you can also
 set them in its Attributes panel. They're read from the home page only: on
 any other page they do nothing. Saving them updates the home page, with its
-note's text as it is now.
+note's text as it is now. If the note has edits that aren't online yet, they
+go online too, and the line beside **Save** says so.
 
 Before 0.35.0, these settings were in a **Site** section of the home page's
 **Page settings**.
@@ -429,10 +430,17 @@ title or path, and a page's title opens its **Page settings**.
 - **Drag a page by its handle** to put it above or below another one, or to
   move it under another page.
 - **Or use its ⋯ menu**: **Move up**, **Move down** and **Move under…** do the
-  same without dragging. <kbd>Alt/Option</kbd><kbd>↑</kbd> and
+  same without dragging. On a touch screen, this is the way to move a page. <kbd>Alt/Option</kbd><kbd>↑</kbd> and
   <kbd>Alt/Option</kbd><kbd>↓</kbd> move a page up and down.
 
-Nothing changes until you click **Save**. All the changes go in one commit,
+Dragging, **Move up** and **Move down** are off while **Find a page** has text,
+since the list doesn't show every page then. **Move under…** still works.
+
+The ⋯ menu also has **Open page**, **Page settings…** and **Unpublish…**, and
+**Update page** for a page marked **Edits not online**, which puts its edits
+online right away.
+
+Moves and orders wait for you to click **Save**. All the changes go in one commit,
 such as "Rearrange 2 pages on docs.example.com".
 
 **Moving a page moves its note.** The note goes under its new parent in your
@@ -453,17 +461,28 @@ publish yet:
 
 - **A page with edits that aren't online**: its note gets the new order, but
   the site shows it in its old place until you next
-  [update the page](/guide/publishing/#keeping-the-page-up-to-date).
+  [update the page](/guide/publishing/#keeping-the-page-up-to-date), such as
+  with **Update page** in the list.
+- **A page that shows a database's rows** waits too, since the rows may have
+  changed.
 - **A page someone else published**, or one Mahfouz can't check, waits the
   same way.
 
 Mahfouz names the pages that will wait. A page that's kept updated never
 waits, since its edits go online anyway.
 
-**If some pages can't be updated right away**, because you're offline or have
-reached the [hourly limit](/guide/publishing/#limits), the list says how many
-pages are still to update, with **Update now**. Mahfouz remembers them, even if
-you close the app. If you edit one of those notes first, its page waits for its
+**If some pages can't be updated right away**, the list says how many are still
+to update:
+
+- **At the [hourly limit](/guide/publishing/#limits)**, it says when the rest
+  go online. Mahfouz carries on by itself then, as long as it stays open.
+- **When you're offline**, or an update failed, click **Update now** to try
+  again.
+- **After you close the app**, Mahfouz remembers the pages but doesn't go on by
+  itself. When you open it again, a notification says how many are left. Click
+  **Site settings…** in it, then **Update now**.
+
+If you edit one of those notes first, its page waits for its
 next update instead.
 
 Some things can't be changed here:
@@ -477,6 +496,10 @@ Some things can't be changed here:
 - **[Disk-only notes](/guide/history/#auto-commit-and-disk-only-notes)** can't
   be moved or ordered.
 - **Moving takes a GitHub sign-in.** Ordering doesn't.
+- **A page can't move where a note with the same file name already is.** Rename
+  one of them first.
+- **In a [locked vault](/guide/encryption/#a-locked-vault)**, nothing can be moved or
+  ordered.
 
 If a note changed somewhere else while you were arranging the pages, and your
 changes no longer fit, nothing is saved. Mahfouz shows the pages as they are
