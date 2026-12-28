@@ -834,7 +834,7 @@ logo, and its CSS. For example, `.config/themes/acme.md`:
 theme's [fonts](#theme-fonts): a Google Fonts name or a `/files/` path to a
 `.woff2` file. The file's name is
 the theme's id, and it doesn't change when you rename the theme. A note that
-uses the theme has `page_theme: custom:acme`. If a file can't be read as a
+uses the theme has `theme: custom:acme`. If a file can't be read as a
 theme, Vault Settings lists it with the reason and a **Delete** button.
 
 When you publish a page with a custom theme, its CSS and logo are sent with
