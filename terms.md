@@ -5,7 +5,7 @@ description: "The terms for using the Mahfouz app, web.mahfouz.app and published
 permalink: /terms/
 ---
 
-*Effective 18 October 2026*
+*Effective 28 December 2026*
 
 These terms are an agreement between you and Influpert LLC ("we", "us"),
 the company that makes Mahfouz. They cover the Mahfouz desktop app, the web
