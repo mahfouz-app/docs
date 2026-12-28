@@ -144,7 +144,7 @@ the ones over the limit:
   still works on the vault, while the app is open. See [Agents on GitHub](/guide/online-agents/#plan-limits).
 - **Custom domains**: first the ones whose site is already **Suspended**
   (its home page was unpublished), then the ones connected most recently. A paused domain stops
-  answering, and its pages stay online at p.mahfouz.app. See [Custom
+  answering, and its pages stay online at mahfouz.page. See [Custom
   domains](/guide/custom-domains/#plan-limits).
 
 Each shows **Paused — over your plan's limit** in Settings, and Settings →

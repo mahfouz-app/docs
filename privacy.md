@@ -40,7 +40,7 @@ published pages, published forms and this website, mahfouz.app.
 | Use the AI agent | The messages you send and the notes it reads to answer | The provider whose API key you add: Anthropic, OpenAI or OpenRouter |
 | [Connect an external agent](/guide/external-agents/) | What the agent reads in the vaults you tick | That agent, such as Claude Code or Codex |
 | [Publish a note](/guide/publishing/) | That one note and its images | A public page, at the link you share |
-| [Publish a form](/guide/forms/) | The form note, its questions and their options, but never the database's name or column names | A public form at `f.mahfouz.page`; the answers people send come back to your vault |
+| [Publish a form](/guide/forms/) | The form note, its questions and their options, but never the database's name or column names | A public form at `f.mahfouz.co`; the answers people send come back to your vault |
 | [Send feedback](/guide/feedback/) | What you write, plus the app version, operating system and CPU architecture if you leave **Include diagnostics** on, and your GitHub login if you tick **Include my GitHub login** | A public GitHub issue, filed through Mahfouz's server |
 | [Connect a calendar](/guide/calendar/) {% include since.html v="0.33.0" %} | Requests to read your calendar list and events | Google or Microsoft, through Mahfouz's server |
 | [Install a plugin](/guide/plugins/) | Requests for the plugin and its files | The repository it's shared from, and the hosts the plugin lists |
@@ -290,7 +290,7 @@ including the Limited Use requirements.
 
 - **Cloudflare** hosts the web app, Mahfouz's server (`api.mahfouz.app` and
   `platform.mahfouz.app`), published pages and published forms
-  (`f.mahfouz.page`).
+  (`f.mahfouz.co`).
 - **Cloudflare Turnstile** checks that a person, not a bot, is filling in a
   [form](/guide/forms/). It runs in the visitor's browser and receives
   their IP address, under [Cloudflare's privacy

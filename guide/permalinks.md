@@ -21,12 +21,12 @@ request, an issue or a chat, so the people you work with can open the note.
 The link looks like this:
 
 ```
-https://l.mahfouz.page/a0k3v901a16f4f8bef70c2b797192393aef97a
+https://mahfouz.co/a0k3v901a16f4f8bef70c2b797192393aef97a
 ```
 
-New links are on `l.mahfouz.page` {% include since.html v="0.32.0" %}.
-Links copied before then are on `l.mahfouz.app`. They keep working, and
-they open the same note.
+New links are on `mahfouz.co` {% include since.html v="0.35.0" %}.
+Links copied before then are on `l.mahfouz.page` or `l.mahfouz.app`. They
+keep working, and they open the same note.
 
 It's made from the note's own ID and its vault's GitHub repository, on your
 device. Nothing is stored or registered anywhere, so copying works offline.
@@ -107,8 +107,8 @@ tablet, where there's no desktop app, links always open on the web.
 
 With Mahfouz for desktop installed on a Mac, a permalink clicked in another
 app, such as Mail, Messages, Slack or Safari, opens straight in the desktop
-app. No browser tab opens and nothing asks first. Links on `l.mahfouz.page`
-and on `l.mahfouz.app` both do this.
+app. No browser tab opens and nothing asks first. Links on `mahfouz.co` do
+this {% include since.html v="0.35.0" %}, and so do older ones on `l.mahfouz.page` and `l.mahfouz.app`.
 
 - macOS decides this before the browser sees the link, so it happens
   whatever you chose in **Settings → General → Open permalinks** on the web.

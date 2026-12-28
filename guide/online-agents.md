@@ -65,7 +65,7 @@ before it.
 - **Edit**: also create, change, move and delete notes, add database rows
   and tasks, and comment.
 - **Publish**: also publish and unpublish notes as public pages at
-  p.mahfouz.app, without asking you.
+  mahfouz.page, without asking you.
 
 Read is enough for a public repository. If you set a public repository to
 Edit or Publish beside a private one, Mahfouz warns you: an agent could

@@ -10,7 +10,7 @@ permalink: /terms/
 These terms are an agreement between you and Influpert LLC ("we", "us"),
 the company that makes Mahfouz. They cover the Mahfouz desktop app, the web
 app at [web.mahfouz.app](https://web.mahfouz.app), pages published with Mahfouz
-(at `p.mahfouz.app`), the plugin registry and this website, mahfouz.app. By installing
+(at `mahfouz.page`), the plugin registry and this website, mahfouz.app. By installing
 or using any of them, you agree to these terms and to the [privacy
 policy](/privacy/). If you use Mahfouz for an organization, you agree for
 that organization too.
@@ -140,7 +140,7 @@ believe breaks these rules, and we may report it to the authorities where
 the law requires. Where we can, and where it's safe, we'll tell you why.
 
 To report a published page, use **Report this page** at the bottom of it,
-or open the [report form](https://f.mahfouz.page/report). You don't need an
+or open the [report form](https://f.mahfouz.co/report). You don't need an
 account, and reports aren't public.
 
 ### Copyright complaints

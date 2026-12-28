@@ -115,8 +115,9 @@ Publish the form note from its bottom bar or its menu, as any
 says the page has a form, which database gets the responses, how long
 responses wait, and where uploaded files go.
 
-The form runs on its own address, `f.mahfouz.page`. The dialog's **Form
-link** gives it, with **Copy**. The page's usual `p.mahfouz.app` address,
+The form runs on its own address, `f.mahfouz.co` {% include since.html v="0.35.0" %}. Links to
+forms shared before, on `f.mahfouz.page`, still open them. The dialog's **Form
+link** gives it, with **Copy**. The page's usual `mahfouz.page` address,
 and its address on a [custom domain](/guide/custom-domains/), open the form
 too. You can also copy the link from the card or from the database's
 **Forms** menu.

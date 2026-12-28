@@ -84,9 +84,12 @@ your GitHub sign-in is the problem, and **Publish…**, which opens the
 dialog again with the choices you made. {% include since.html v="0.21.0" %}
 
 The page's address is the note's title followed by an id, for example
-`https://p.mahfouz.app/trip-notes-ab3de7fgh2`. If you rename the note, the
+`https://mahfouz.page/trip-notes-ab3de7fgh2`. If you rename the note, the
 next update changes the address, and the old one keeps working: it
 redirects to the new one.
+
+Pages moved to `mahfouz.page` {% include since.html v="0.35.0" %}. Links you shared before then, on
+`p.mahfouz.app`, still open the same pages.
 
 ### What isn't published
 
@@ -171,7 +174,7 @@ settings…**. They have no default keys, but you can
 
 - **Unlisted** — the default. Anyone with the link can read it, and
   search engines are asked not to list it.
-- **Indexed** — listed in p.mahfouz.app's sitemap, so it can appear in
+- **Indexed** — listed in mahfouz.page's sitemap, so it can appear in
   search results. That can take a day or more.
 - **Members** {% include since.html v="0.33.0" %} — only the members of an
   [organization](/guide/organizations/) with access to the vault, and the
@@ -226,9 +229,10 @@ when a vault was connected stay public.
 **Forms.** A members page can't hold a [form](/guide/forms/): publish a
 note with a form as Unlisted or Indexed.
 
-**Reading one.** A members page lives at `m.mahfouz.page`, at the same
-path its p.mahfouz.app address would have; that address takes readers
-there.
+**Reading one.** A members page lives at `m.mahfouz.co`, at the same
+path its mahfouz.page address would have; that address takes readers
+there. Older links, on `m.mahfouz.page`, still lead to it, but readers sign in
+again the first time {% include since.html v="0.35.0" %}.
 
 - **Signed out**, the reader sees **Sign in to read this page**, with
   **Continue with Google**, **Continue with Microsoft** and **Continue with
@@ -593,7 +597,7 @@ Changing either attribute marks the page out of date.
 ### The Markdown version
 
 Every page is also available as Markdown at its address followed by `.md`,
-for example `https://p.mahfouz.app/trip-notes-ab3de7fgh2.md`. Its images
+for example `https://mahfouz.page/trip-notes-ab3de7fgh2.md`. Its images
 point at the published copies. A published database's row titles
 are plain text there. {% include since.html v="0.33.0" %}
 
@@ -608,7 +612,7 @@ Mahfouz**. The plan is that of the
 account that published the page: see [Plans & billing](/guide/plan/).
 {% include since.html v="0.23.0" %}
 
-On p.mahfouz.app, the other links always show. A site on your own domain can
+On mahfouz.page, the other links always show. A site on your own domain can
 [leave them out](/guide/custom-domains/#site-links). {% include since.html v="0.35.0" %}
 
 **Report this page** opens a form with the page's address filled in, for

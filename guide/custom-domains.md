@@ -122,7 +122,7 @@ Settings → Sites** and **Settings → Published** show the domain's status
   it has.
 - **Not reaching us**: the domain stopped pointing at Mahfouz, usually
   because its CNAME record changed or was removed. Visitors get an error,
-  and the pages' p.mahfouz.app links work again in the meantime. The site
+  and the pages' mahfouz.page links work again in the meantime. The site
   comes back by itself once the record is fixed. After 30 days, its
   certificate is released: fixing the record then starts over, and the
   records have to be found within 7 days. After 30 more days, the domain
@@ -155,16 +155,16 @@ Settings → Sites** and **Settings → Published** show the domain's status
   paths skip the unpublished page: with **Guides** unpublished,
   `/guides/setup` becomes `/setup`. The old addresses redirect.
 - **A page that leaves the site** (unpublished, or moved out from under the
-  home page) redirects from its site address to its p.mahfouz.app address
+  home page) redirects from its site address to its mahfouz.page address
   while it's still published.
-- **Unlisted pages get readable addresses.** On p.mahfouz.app, an Unlisted
+- **Unlisted pages get readable addresses.** On mahfouz.page, an Unlisted
   page can only be found by its link, which holds a random id. On your
   domain, an Unlisted page under the home page is at a path anyone could
   guess from its title, such as `/guides/setup`. It's also listed in the
   site's [navigation](#navigation) {% include since.html v="0.33.0" %}. Keep a page you don't want found
   outside the site's notes, or unpublish it.
 - **Links between the site's pages** use their site addresses. Links to
-  other published pages keep their p.mahfouz.app addresses.
+  other published pages keep their mahfouz.page addresses.
 - **The Markdown version** of a page is at its path followed by `.md`, and
   the home page's at `/index.md`.
 - **Search engines** read the site's own `robots.txt` and `sitemap.xml`,
@@ -208,7 +208,7 @@ the page. A few rules:
 - **The home page** is always at `/`, so it has no Address field.
 - **A [members page](#members-pages)** keeps its page id as its address. An
   address you chose is used again when the page stops being a members page.
-- **On p.mahfouz.app** the page's link doesn't change.
+- **On mahfouz.page** the page's link doesn't change.
 
 A page keeps its last 10 old addresses. When another page takes one of
 them, that address opens the other page and stops redirecting.
@@ -275,7 +275,7 @@ working.
 ## Members pages on a site {% include since.html v="0.33.0" %} {#members-pages}
 
 A [members page](/guide/publishing/#members) under the site's home page is
-on the site too, for the same readers as on m.mahfouz.page:
+on the site too, for the same readers as on m.mahfouz.co:
 
 - **Its address is its page id**, not its title, such as
   `docs.example.com/ab3de7fgh2`, so no members page's title shows in an
@@ -295,8 +295,8 @@ on the site too, for the same readers as on m.mahfouz.page:
   keeps a domain's owner from signing visitors in without their say. If
   the domain is connected again, by anyone, readers are asked again.
 - **Signing in on your domain reaches only that domain's pages**: not
-  other sites, not m.mahfouz.page, and not the reader's vaults.
-- A members page's p.mahfouz.app address takes readers to m.mahfouz.page,
+  other sites, not m.mahfouz.co, and not the reader's vaults.
+- A members page's mahfouz.page address takes readers to m.mahfouz.co,
   not to your domain.
 
 Search engines never see members pages: the site's sitemap lists only its
@@ -306,7 +306,7 @@ home page is public.
 ## How a site looks {% include since.html v="0.33.0" %} {#how-a-site-looks}
 
 Each page on the site is drawn with its [theme](/guide/publishing/#themes),
-like on p.mahfouz.app, and with the parts that make it a website:
+like on mahfouz.page, and with the parts that make it a website:
 
 - **A header** with the site's title and, with a
   [custom theme](#custom-themes), its logo. The title links to the home page.
@@ -325,7 +325,7 @@ The site's layout comes from the home page's theme, so every page of the
 site has the same one: Docs puts the navigation in a sidebar, and every
 other theme in a bar at the top.
 
-These parts appear only on your domain. The same pages on p.mahfouz.app,
+These parts appear only on your domain. The same pages on mahfouz.page,
 and their [Markdown versions](/guide/publishing/#the-markdown-version),
 show the theme without them.
 
@@ -339,7 +339,7 @@ for themselves. **System**, the default, follows their device.
   version: the Docs and Journal themes, and custom themes based on them.
   Default and Essay pages are always light and Mono pages always dark, so
   they have no buttons. Neither does a page whose note sets its own
-  background or text colour, or the same page on p.mahfouz.app.
+  background or text colour, or the same page on mahfouz.page.
 - **The choice is kept for the whole site** for a year, in that browser.
 - **Images and the logo follow it** when they have a
   [dark version](/guide/media/#dark-images).
@@ -547,7 +547,7 @@ the vault uses it. It stays in the vault's history.
 
 The icon can be opened by anyone who has its address, also on a site whose
 pages are for members only. It shows on your domain only: the same pages on
-p.mahfouz.app, and form pages, have none. Browsers keep icons for a while, so
+mahfouz.page, and form pages, have none. Browsers keep icons for a while, so
 a new one can take some time to show.
 
 ### A menu of your own {% include since.html v="0.35.0" %} {#menu}
@@ -699,7 +699,7 @@ once, so that their dates reach the site.
 On Pro and Max, a site can use a theme of your own: your CSS, an accent
 colour and a logo, on top of one of the built-in
 [themes](/guide/publishing/#themes) (its base). Custom themes show only on
-custom domains. Anywhere else, including the same page on p.mahfouz.app, a
+custom domains. Anywhere else, including the same page on mahfouz.page, a
 page with a custom theme looks like its base. A site on the Free plan looks
 like the base too, and gets its custom theme back when you upgrade, without
 publishing again. See [Plans & billing](/guide/plan/).
@@ -852,23 +852,23 @@ whether it's the vault's default:
 - **Switch them to Docs** (or whichever theme it was based on) sets them,
   and the vault's default if it used the theme, to its base.
 
-## What happens to p.mahfouz.app links
+## What happens to mahfouz.page links {#what-happens-to-pmahfouzapp-links}
 
-While the site is **Live**, each page's p.mahfouz.app address redirects to
+While the site is **Live**, each page's mahfouz.page address redirects to
 its address on your domain, so links you shared before keep working. The
-note's menu still copies and opens the p.mahfouz.app address, which takes
+note's menu still copies and opens the mahfouz.page address, which takes
 readers to the site. The [page card](/guide/publishing/#page-card) and
 **Settings → Published** show each page's address on your domain {% include since.html v="0.35.0" %}.
 
 When the site isn't live (in any other status, or after you remove the
-domain), the p.mahfouz.app addresses serve the pages again. A browser that
+domain), the mahfouz.page addresses serve the pages again. A browser that
 already followed a redirect may keep using it for up to five minutes.
 
 ## Remove a domain
 
 Open [Site settings](#site-settings), click **Remove domain…** in **Domain**
 {% include since.html v="0.35.0" %}, and confirm. The site stops
-answering on your domain, and the pages' p.mahfouz.app addresses work
+answering on your domain, and the pages' mahfouz.page addresses work
 again, within a minute; a browser that followed the redirect may take up to
 five. You can delete the DNS records afterwards.
 
@@ -917,7 +917,7 @@ connected it.
   **Suspended**, then the ones you connected most recently. Each shows
   **Paused — over your plan's limit**, and **Vault Settings → Sites** lists them in a banner with **Upgrade**.
 
-A paused domain stops answering, and its pages' p.mahfouz.app addresses work
+A paused domain stops answering, and its pages' mahfouz.page addresses work
 again meanwhile. Nothing is removed: the domain, its DNS records and its
 pages stay. Upgrade, or remove another domain, and it comes back by
 itself, which can take a few minutes while its certificate is issued again.
