@@ -32,7 +32,7 @@ We don't offer a bug bounty.
   `api.mahfouz.app`, which answers the web app's requests and the desktop
   app's publishing and feedback and hosts the MCP connector, and
   `platform.mahfouz.app`, which handles sign-in and approving agents.
-- Published pages at `p.mahfouz.app`.
+- Published pages at `mahfouz.page`.
 - This website, `mahfouz.app`, and the official `mahfouz` [plugin
   registry](/plugins/).
 
@@ -111,7 +111,7 @@ authorized.
   Your GitHub sign-in goes along only when you choose to include your
   login, and only so the server can check it with GitHub.
 - **Published pages are kept apart.** Pages live on their own domain,
-  `p.mahfouz.app`, with a strict content security policy, so a page can't
+  `mahfouz.page`, with a strict content security policy, so a page can't
   reach your Mahfouz session.
 - **Strict web settings.** web.mahfouz.app uses HTTPS only, a content security
   policy that lets it talk only to itself and api.mahfouz.app, and refuses to be framed by

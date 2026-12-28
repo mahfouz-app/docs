@@ -5,7 +5,7 @@ description: "Your notes stay on your computer. They go to a cloud or an AI only
 permalink: /privacy/
 ---
 
-*Effective 27 December 2026*
+*Effective 28 December 2026*
 
 Your notes are files in a folder on your computer, and that's where they
 stay. Mahfouz has no cloud of its own, keeps no copy of your notes, and
@@ -40,7 +40,7 @@ published pages, published forms and this website, mahfouz.app.
 | Use the AI agent | The messages you send and the notes it reads to answer | The provider whose API key you add: Anthropic, OpenAI or OpenRouter |
 | [Connect an external agent](/guide/external-agents/) | What the agent reads in the vaults you tick | That agent, such as Claude Code or Codex |
 | [Publish a note](/guide/publishing/) | That one note and its images | A public page, at the link you share |
-| [Publish a form](/guide/forms/) | The form note, its questions and their options, but never the database's name or column names | A public form at `f.mahfouz.page`; the answers people send come back to your vault |
+| [Publish a form](/guide/forms/) | The form note, its questions and their options, but never the database's name or column names | A public form at `f.mahfouz.co`; the answers people send come back to your vault |
 | [Send feedback](/guide/feedback/) | What you write, plus the app version, operating system and CPU architecture if you leave **Include diagnostics** on, and your GitHub login if you tick **Include my GitHub login** | A public GitHub issue, filed through Mahfouz's server |
 | [Connect a calendar](/guide/calendar/) {% include since.html v="0.33.0" %} | Requests to read your calendar list and events | Google or Microsoft, through Mahfouz's server |
 | [Install a plugin](/guide/plugins/) | Requests for the plugin and its files | The repository it's shared from, and the hosts the plugin lists |
@@ -142,6 +142,14 @@ once you use the feature:
   the note, its images and the page are deleted. A short record stays: the
   page's title, link, your GitHub account ID and when it was published and
   unpublished.
+- **Sites.** When you [make a site](/guide/custom-domains/) of a published
+  page, the server keeps its name, your own domain if you link one, your
+  account ID and when you made it, until you remove it. A name you change or
+  remove is kept with your account ID for 90 days more, so that nobody else
+  can take it. If you delete your account, it's kept for those 90 days without
+  your ID. If we take a site down for breaking the [terms](/terms/), its name
+  stays blocked, and we keep that name with your account ID and the reason
+  until you delete your account. {% include since.html v="0.35.0" %}
 - **Form responses.** When you [publish a form](/guide/forms/), the
   answers people send, and the files they upload, wait in an encrypted
   inbox on the server until your app adds them to your vault, or, for a
@@ -216,8 +224,8 @@ when you sign out. The web app at web.mahfouz.app sets none.
 **Published pages.** A page anyone can read sets no cookie when it's opened.
 There are two exceptions:
 
-- On a site on its owner's own domain, a reader who clicks **Light** or
-  **Dark** gets one cookie on that domain, `__Host-mf-scheme`. It holds only
+- On a [site](/guide/custom-domains/), a reader who clicks **Light** or
+  **Dark** gets one cookie on that site's address, `__Host-mf-scheme`. It holds only
   `light` or `dark`, lasts a year, and is removed when they choose
   **System**.
 - A page for members asks its reader to sign in, and sets cookies for that
@@ -290,7 +298,7 @@ including the Limited Use requirements.
 
 - **Cloudflare** hosts the web app, Mahfouz's server (`api.mahfouz.app` and
   `platform.mahfouz.app`), published pages and published forms
-  (`f.mahfouz.page`).
+  (`f.mahfouz.co`).
 - **Cloudflare Turnstile** checks that a person, not a bot, is filling in a
   [form](/guide/forms/). It runs in the visitor's browser and receives
   their IP address, under [Cloudflare's privacy

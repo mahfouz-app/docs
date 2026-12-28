@@ -43,7 +43,7 @@ On the web, the same switch also brings your [task reminders](/guide/tasks/#remi
 - If Mahfouz is open in a web tab, that tab shows the reminder and the one sent while closed is skipped. The desktop app can't do that, so a reminder can show twice on a computer with the desktop app open.
 - Signing out on a device stops its reminders.
 
-The same browsers also get **Your custom domain is live** {% include since.html v="0.35.0" %} when a [custom domain](/guide/custom-domains/#when-its-live) you connected goes live. It doesn't name the domain, and tapping it opens **Settings → Published**, which lists your sites.
+The same browsers also get **Your custom domain is live** {% include since.html v="0.35.0" %} when a [custom domain](/guide/custom-domains/#when-its-live) you linked to a site goes live. It doesn't name the domain, and tapping it opens **Settings → Published**, which lists your sites.
 
 The line under **Device notifications** says what to expect on this device. **Only while Mahfouz is open.** means reminders reach it only while Mahfouz is open, and the line says why when it can: you're not signed in, the browser can't receive them, or on iPhone, Mahfouz isn't on your Home Screen.
 

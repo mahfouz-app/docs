@@ -134,7 +134,7 @@
     ["Agent hours a month", function (l) { return count(l.containerHours, "hours"); }],
     // Left out while the API doesn't send `pages` (a Worker from before page limits).
     ["Published pages", function (l) { return l.pages.toLocaleString("en-US"); }, function (l) { return Number.isSafeInteger(l.pages); }],
-    ["Custom domains", function (l) { return count(l.customDomains, ""); }],
+    ["Sites, at a free address or your own domain", function (l) { return count(l.customDomains, ""); }],
     ["“Published with Mahfouz” on pages", function (l) { return l.hideBadge ? "Hidden" : "Shown"; }],
     ["“Report this page” on pages", function () { return "Shown"; }],
     ["Support", function (l) { return SUPPORT[l.support] || String(l.support); }],

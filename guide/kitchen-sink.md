@@ -32,7 +32,7 @@ Below is each note's source.
 ## A site's menu and footer: Site footer {% include since.html v="0.35.0" %}
 
 Ada Lovelace's `site_*` attributes set the menu, the footer and the links of a
-site on a custom domain, and its `redirect_from` an old address. This note is
+site, and its `redirect_from` an old address. This note is
 the footer.
 
 `kitchen_sink/site_footer.md`

@@ -1,10 +1,10 @@
-# Issue form for reporting a published page (p.mahfouz.app), publicly. Pages'
-# footers link to the private form (https://f.mahfouz.page/report); this is
+# Issue form for reporting a published page (mahfouz.page), publicly. Pages'
+# footers link to the private form (https://f.mahfouz.co/report); this is
 # the fallback it offers while it can't take reports, linked as
 #   https://github.com/mahfouz-app/docs/issues/new?template=report-page.yml&page=<page URL>
 # and GitHub fills the field whose id is `page` from that query parameter.
 name: Report a published page
-description: Report a page on p.mahfouz.app that breaks the rules, infringes your rights or exposes private information.
+description: Report a page on mahfouz.page that breaks the rules, infringes your rights or exposes private information.
 title: "Report: "
 labels: ["report-page"]
 body:
@@ -17,7 +17,7 @@ body:
     attributes:
       label: Page URL
       description: The address of the page you're reporting.
-      placeholder: https://p.mahfouz.app/...
+      placeholder: https://mahfouz.page/...
     validations:
       required: true
   - type: dropdown

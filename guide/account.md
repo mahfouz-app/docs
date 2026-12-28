@@ -143,8 +143,9 @@ can't be undone.
 
 Deleting your account:
 
-- unpublishes every page you published, and disconnects your custom
-  domains;
+- unpublishes every page you published, and removes your
+  [sites](/guide/custom-domains/#remove-a-site) {% include since.html v="0.35.0" %} and unlinks your
+  custom domains;
 - ends the notes you shared, and removes you from notes shared with you;
 - cancels your [plan](/guide/plan/) at once, with no refund for the time
   left, and deletes your billing details at Stripe;

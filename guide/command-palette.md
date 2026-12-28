@@ -28,8 +28,8 @@ Type to match against:
   from the keyboard](/guide/keyboard-writing/#note-actions-in-the-palette)). {% include since.html v="0.20.0" %}
   A published note also has **Copy page URL**, **Open page**, **Update
   page**, **Page QR code**, **Unpublish page…** and **Page settings…**, and a
-  page on a custom domain has **Site settings…** (see [The page
-  card](/guide/publishing/#page-card)). {% include since.html v="0.35.0" %}
+  page on a [site](/guide/custom-domains/) has **Site settings…**, any other
+  **Make a site…** (see [The page card](/guide/publishing/#page-card)). {% include since.html v="0.35.0" %}
 - **Settings**: the Settings pages and the individual settings on them.
   Picking one opens Settings on that page.
 
