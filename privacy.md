@@ -148,7 +148,8 @@ once you use the feature:
   remove is kept with your account ID for 90 days more, so that nobody else
   can take it. If you delete your account, it's kept for those 90 days without
   your ID. If we take a site down for breaking the [terms](/terms/), its name
-  stays blocked. {% include since.html v="0.35.0" %}
+  stays blocked, and we keep that name with your account ID and the reason
+  until you delete your account. {% include since.html v="0.35.0" %}
 - **Form responses.** When you [publish a form](/guide/forms/), the
   answers people send, and the files they upload, wait in an encrypted
   inbox on the server until your app adds them to your vault, or, for a

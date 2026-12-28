@@ -94,13 +94,9 @@ When a name is taken, Mahfouz doesn't say by whom, or whether it's only
 ### Who can make a site {#who-can-make-a-site}
 
 You need push access to the vault's repository, or **Publish** on the vault in
-its [organization](/guide/organizations/), and one of these:
-
-- **A GitHub account that's at least 7 days old**, on any plan, Free included.
-- **Without a GitHub account** {% include since.html v="0.35.0" %}, a paid plan:
-  Pro or Max for a [vault on Mahfouz](/guide/vaults/#new-vault-on-mahfouz),
-  with a Mahfouz account that's at least 7 days old, or an organization with a
-  paid plan for one of its vaults.
+its [organization](/guide/organizations/), and a GitHub account that's at
+least 7 days old. Any plan will do, Free included. If you sign in with Google
+or Microsoft, link GitHub first in **Settings → Account**.
 
 The same goes for linking a domain.
 
