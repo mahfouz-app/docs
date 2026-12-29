@@ -169,6 +169,14 @@ Its columns are aligned left, center and right. In Preview, click a grip for a r
 | [Links](https://mahfouz.app) | Preview | Done |
 | Images | ![Team](/files/sample.jpg) | Done |
 
+A blank cell keeps its place: it has its border, and the values after it stay under their own columns.
+
+| Project |  | Language | Stars |
+|---|---|---|---|
+| Dotfiles | Ada's |  | 111 |
+|  |  | Go | 6 |
+| Notes | | | |
+
 ## Media
 
 ![A team around a laptop (photo: Brooke Cagle, Unsplash)](/files/sample.jpg)
