@@ -789,10 +789,11 @@ site:
 
 - **Previous and next links under each page**, in **Navigation**: clear it to
   leave out **Previous** and **Next** (`site_pager: false`).
-- **Show under the footer**, in **Footer**: clear **Last updated**, **Edit**, **Markdown**
-  or **Report this page** to leave them out (`site_hide`, a list of
-  `updated`, `edit`, `markdown` and `report`). A page's Markdown version stays
-  at its address.
+- **Show under the footer**, in **Footer**: clear **Last updated**, **Edit**, **Markdown**,
+  **PDF** {% include since.html v="0.36.0" %} or **Report this page** to leave them out (`site_hide`, a list of
+  `updated`, `edit`, `markdown`, `pdf` and `report`). A page's Markdown and PDF
+  versions stay at their addresses. With only one of the two left, the footer
+  shows that link in place of the **Download** menu.
 
 Leaving out **Report this page** takes Pro or Max, on the account that
 made the site. If that account goes back to Free, the link shows
