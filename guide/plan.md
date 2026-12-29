@@ -10,18 +10,19 @@ permalink: /guide/plan/
 
 Your Mahfouz account is on one of three plans: **Free**, **Pro** or
 **Max**. Notes, tasks, people, databases, publishing and agents while
-Mahfouz is open are free, and so is one custom domain. The paid plans add:
+Mahfouz is open are free, and so is one [site](/guide/custom-domains/), at a
+free address or your own domain {% include since.html v="0.35.0" %}. The paid plans add:
 
 | | Free | Pro | Max |
 |---|---|---|---|
 | Agents while Mahfouz is closed ([on GitHub](/guide/online-agents/)) | — | 2 repositories | 10 repositories |
 | [Agent hours a month](#agent-hours) {% include since.html v="0.25.0" %} | — | 300 | 800 {% include since.html v="0.29.0" %} |
-| [Custom domains](/guide/custom-domains/) {% include since.html v="0.29.0" %} | 1 | 3 | 10 |
+| [Sites](/guide/custom-domains/), at a free address or your own domain (custom domains before 0.35.0 {% include since.html v="0.35.0" %}) | 1 | 3 | 10 |
 | [Published pages](/guide/publishing/#limits) at a time {% include since.html v="0.35.0" %} | 100 | 1,000 | 5,000 |
 | Pages published or updated in an hour {% include since.html v="0.35.0" %} | 50 | 500 | 1,000 |
 | "Published with Mahfouz" on [published pages](/guide/publishing/#the-pages-footer) | Shown | Hidden | Hidden |
-| [Leave out **Report this page**](/guide/custom-domains/#site-links) on custom domains {% include since.html v="0.35.0" %} | — | Yes | Yes |
-| [Your own themes](/guide/themes/) on custom domains {% include since.html v="0.33.0" %} | — | Yes | Yes |
+| [Leave out **Report this page**](/guide/custom-domains/#site-links) on sites {% include since.html v="0.35.0" %} | — | Yes | Yes |
+| [Your own themes](/guide/themes/) on sites {% include since.html v="0.33.0" %} | — | Yes | Yes |
 | [Workflows](/guide/workflows/) {% include since.html v="0.32.0" %} | — | Yes | Yes |
 | [Members-only pages](/guide/publishing/#members) {% include since.html v="0.33.0" %} | — | Yes | Yes |
 | Support | Community | Email | Priority |
@@ -116,7 +117,7 @@ then you keep what you paid for, and Settings → Plan says what's coming:
 - **Pro ends on Dec 3, 2026. You'll move to Free then.** **Keep Pro** undoes
   the cancel.
 
-Under it, **What pauses on …** lists the repositories and domains that will
+Under it, **What pauses on …** lists the repositories and sites that will
 be over the new plan's limits: see [What pauses](#what-pauses).
 
 ## When a payment fails
@@ -134,7 +135,7 @@ cancels the plan and you move to Free.
 ## What pauses when you're over a limit {#what-pauses}
 
 When you move to a lower plan, or your plan ends, you can have more agent
-repositories or custom domains than the new plan includes. Mahfouz pauses
+repositories or sites than the new plan includes. Mahfouz pauses
 the ones over the limit:
 
 - **Agent repositories**: the ones agents on GitHub were given access to
@@ -142,15 +143,15 @@ the ones over the limit:
   the web a Pro or Max agent is always one of them. Only an agent connected
   to the [desktop app's own MCP server](/guide/external-agents/#connect-an-agent-in-the-desktop-app)
   still works on the vault, while the app is open. See [Agents on GitHub](/guide/online-agents/#plan-limits).
-- **Custom domains**: first the ones whose site is already **Suspended**
-  (its home page was unpublished), then the ones connected most recently. A paused domain stops
-  answering, and its pages stay online at p.mahfouz.app. See [Custom
-  domains](/guide/custom-domains/#plan-limits).
+- **Sites** (custom domains before 0.35.0 {% include since.html v="0.35.0" %}): first the ones whose home page was
+  unpublished, then the ones made most recently. A paused site stops
+  answering, at its free address and at its own domain, and its pages stay
+  online at their own mahfouz.page links. See [Sites](/guide/custom-domains/#plan-limits).
 
 Each shows **Paused — over your plan's limit** in Settings, and Settings →
 Plan lists them under **Paused until you upgrade**. Nothing is deleted:
-the repositories' working copies, the domains' DNS records and every page
-stay. Upgrade, or remove another repository or domain, and they pick up
+the repositories' working copies, the sites' names, their domains' DNS records
+and every page stay. Upgrade, or remove another repository or site, and they pick up
 where they left off.
 
 On Free, published pages show "Published with Mahfouz" again.
@@ -209,7 +210,7 @@ have no limit.
 
 Mahfouz may give an account a plan for free. Settings → Plan then shows
 **Max · Complimentary**: there's nothing to pay, nothing renews, and
-there's no limit on agent repositories, agent hours or custom domains. If you also
+there's no limit on agent repositories, agent hours or sites. If you also
 still have a subscription in Stripe, the page says so, with **Manage
 billing** to cancel it there.
 

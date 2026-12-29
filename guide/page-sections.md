@@ -188,7 +188,7 @@ come after the hero.
 A part of the note with a [layout](/guide/layouts/) is a band of its own. The
 first part stays the hero, whatever layout it has. {% include since.html v="0.36.0" %}
 
-On a [custom domain](/guide/custom-domains/) with a sidebar, the bands fill
+On a [site](/guide/custom-domains/) with a sidebar, the bands fill
 the column beside it.
 
 ## Style sections with a custom theme {% include since.html v="0.35.0" %} {#style}

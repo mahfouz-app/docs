@@ -5,12 +5,12 @@ description: "The terms for using the Mahfouz app, web.mahfouz.app and published
 permalink: /terms/
 ---
 
-*Effective 18 October 2026*
+*Effective 28 December 2026*
 
 These terms are an agreement between you and Influpert LLC ("we", "us"),
 the company that makes Mahfouz. They cover the Mahfouz desktop app, the web
 app at [web.mahfouz.app](https://web.mahfouz.app), pages published with Mahfouz
-(at `p.mahfouz.app`), the plugin registry and this website, mahfouz.app. By installing
+(at `mahfouz.page`), the plugin registry and this website, mahfouz.app. By installing
 or using any of them, you agree to these terms and to the [privacy
 policy](/privacy/). If you use Mahfouz for an organization, you agree for
 that organization too.
@@ -62,7 +62,7 @@ is free today, we'll say so before it applies to you.
 
 
 Pro and Max add features to your Mahfouz account, such as agents that
-work while Mahfouz is closed and custom domains. [Pricing](/pricing/)
+work while Mahfouz is closed and more sites. [Pricing](/pricing/)
 lists what each includes and costs, and the [guide](/guide/plan/) says how
 to change plans.
 
@@ -89,7 +89,7 @@ to change plans.
   try fails, the plan ends and your account moves to Free.
 - **Over a plan's limits.** When your plan ends or you move to a lower
   one, anything over the new plan's limits, such as agent repositories
-  or custom domains, pauses. Nothing is deleted, and upgrading again
+  or sites, pauses. Nothing is deleted, and upgrading again
   resumes it.
 - **Prices can change.** We'll tell you before a new price applies to
   your plan, and it applies from your next renewal.
@@ -140,7 +140,7 @@ believe breaks these rules, and we may report it to the authorities where
 the law requires. Where we can, and where it's safe, we'll tell you why.
 
 To report a published page, use **Report this page** at the bottom of it,
-or open the [report form](https://f.mahfouz.page/report). You don't need an
+or open the [report form](https://f.mahfouz.co/report). You don't need an
 account, and reports aren't public.
 
 ### Copyright complaints

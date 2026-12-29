@@ -439,7 +439,7 @@ theme back from the vault's [history](/guide/git/).
 
 ## Where each part shows {% include since.html v="0.36.0" %} {#where-it-shows}
 
-| Part | Page on a Mahfouz link | Your own domain, on Pro or Max | Slides | PDF on paper | Word |
+| Part | Page on a Mahfouz link | A site, on Pro or Max | Slides | PDF on paper | Word |
 |---|---|---|---|---|---|
 | The built-in theme it's based on | Yes | Yes | Yes | Yes | Only its color and kind of font |
 | Primary color | No | Yes | Yes | Yes | Yes |
@@ -452,7 +452,7 @@ theme back from the vault's [history](/guide/git/).
 | CSS | No | Yes | Yes | Yes | No |
 
 - **Pages on a Mahfouz link** look like the built-in theme yours is based on.
-  So does your own domain on the Free plan, and it gets your theme back when
+  So does a site on the Free plan, and it gets your theme back when
   you [upgrade](/guide/plan/), without publishing again.
 - **Slides, PDFs and Word files** use your theme on every plan.
 - **A PDF of a deck** is the shape of its slides, 16:9, and has no paper or

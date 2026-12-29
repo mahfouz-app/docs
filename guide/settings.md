@@ -143,8 +143,8 @@ shows your plan and how to upgrade: see [Plans & billing](/guide/plan/).
 **Settings → Published** (called **Published pages** before 0.35.0 {% include since.html v="0.35.0" %}) lists
 every page and site you have online, from all your vaults: see [Everything
 you've published](/guide/publishing/#published). A vault's own pages for
-publishing are **Vault Settings → Sites** {% include since.html v="0.35.0" %}, for its [custom
-domains](/guide/custom-domains/), and **Vault Settings → Themes** (called
+publishing are **Vault Settings → Sites** {% include since.html v="0.35.0" %}, for its
+[sites](/guide/custom-domains/), and **Vault Settings → Themes** (called
 **Publishing** before 0.35.0 {% include since.html v="0.35.0" %}), for its
 [themes](/guide/themes/) and its [default
 one](/guide/themes/#default-theme), which slides, PDFs and Word files use

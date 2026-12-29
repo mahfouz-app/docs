@@ -1,4 +1,28 @@
 
+## 0.35.0 (2026-12-29) {#v0.35.0}
+
+### Features
+
+* Changes two devices make to different parts of one theme are combined when they sync, instead of asking you to pick one version.
+* Make a site without owning a domain: pick a name like ada.mahfouz.page and it's live at once
+* Published pages are now on mahfouz.page, and note links on mahfouz.co. Addresses you've already shared keep working.
+* A published page opened over http now goes to https, so browsers no longer call a site on your own domain "Not secure".
+* Publishing is easier to find your way around: a page card with the link and QR code, and settings for a whole site in one place, where you can reorder and move its pages.
+* A note's theme is now stored in its `theme` attribute instead of `page_theme`; your notes are renamed for you.
+* Page settings and Publish now scroll when they're taller than the window, so Save is always in reach.
+* Sites on your own domain can have their own menu, footer, icon, page addresses and redirects, and a Light and Dark switch. Notes and pages gain keys, badges, fold-outs, section labels and card widths, and paid plans can publish more pages.
+* Build landing pages with hero, stats, cards, timeline, tags and button sections.
+* Custom domains now show the status of each DNS record, go live by themselves, and tell you when they're live.
+* Settings → Agents & apps in the desktop app now lists the agents and integrations connected to your account online, with the same controls as on the web.
+* Settings now fills the window, with its pages grouped.
+* Links can open Settings on a section, on the web and on desktop.
+
+### Bug fixes
+
+* Signing out on the web now removes your vaults from that browser, after syncing them, and a session that ends hides them until you sign in again.
+* Clearing an image or file attribute no longer deletes a file that another note still uses.
+
+
 ## 0.34.0 (2026-12-26) {#v0.34.0}
 
 ### Features
