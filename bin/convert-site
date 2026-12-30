@@ -1,0 +1,486 @@
+#!/usr/bin/env bun
+// Turns this Jekyll site into Mahfouz notes: the `site/` folder of the KB
+// vault, which mahfouz.app is published from once it moves. Deleted with the
+// Jekyll sources after the switch.
+//
+//   bin/convert-site --site _site --out <vault>/site [--openapi openapi.json]
+//
+// --site is a fresh `jekyll build` of the same checkout: a heading's link name
+// is the id the live page gives it, so no link anyone holds stops working.
+//
+// It can be run again at any time. It writes only the notes it makes itself,
+// and of a note already there it keeps the id, whether it's published and
+// every attribute it doesn't set. The pages in BY_HAND are written in the KB,
+// and links to them are checked but the files never touched.
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { basename, dirname, join, posix } from "node:path";
+
+const root = join(import.meta.dir, "..");
+const arg = (name: string) => {
+  const i = process.argv.indexOf(`--${name}`);
+  return i < 0 ? null : (process.argv[i + 1] ?? null);
+};
+const site = arg("site");
+const out = arg("out");
+if (!site || !out || basename(out) !== "site") {
+  console.error("usage: bin/convert-site --site <jekyll build> --out <vault>/site [--openapi <file>]");
+  process.exit(2);
+}
+
+const problems: string[] = [];
+const notes: string[] = [];
+const read = (path: string) => readFileSync(join(root, path), "utf8");
+
+/** Pages written in the KB: address to note. */
+const BY_HAND: Record<string, string> = {
+  "/": "site.md",
+  "/download/": "download.md",
+  "/pricing/": "pricing.md",
+  "/plugins/": "plugins/plugins.md",
+  "/compare/": "compare/compare.md",
+  "/compare/mahfouz-vs-obsidian/": "compare/mahfouz-vs-obsidian.md",
+  "/compare/mahfouz-vs-notion/": "compare/mahfouz-vs-notion.md",
+  "/compare/mahfouz-vs-confluence/": "compare/mahfouz-vs-confluence.md",
+  "/compare/mahfouz-vs-appflowy/": "compare/mahfouz-vs-appflowy.md",
+};
+
+/**
+ * Words that only make sense on the Jekyll site. Each has to be found: one
+ * that isn't means the page changed, and stops the run.
+ */
+const REPLACE: Record<string, [string, string][]> = {
+  "privacy.md": [
+    // The button that reopens the cookie question. The site's own code asks it (step 3d).
+    [
+      '<p data-cookie-settings hidden><strong>Your choice:</strong> <span data-cookie-choice>Not chosen yet</span>. <a href="#counting-visits" data-cookie-change>Change your cookie choice</a></p>\n\n',
+      "",
+    ],
+  ],
+};
+
+interface Page {
+  /** Its file here, for messages. */
+  source: string;
+  /** Its note, from `site/`. */
+  note: string;
+  /** Its address on the live site. */
+  url: string;
+  title: string;
+  /** The Markdown under the title, still with Jekyll's tags. */
+  body: string;
+  since?: string;
+  attributes: Record<string, string>;
+}
+
+const quoted = (s: string) => JSON.stringify(s);
+
+/** A page's front matter: its one-line `key: value` pairs, which are all these files have. */
+function frontMatter(source: string): { data: Record<string, string>; body: string } {
+  const text = read(source);
+  const m = /^---\n([\s\S]*?)\n---\n/.exec(text);
+  if (!m) throw new Error(`${source}: no front matter`);
+  const data = Bun.YAML.parse(m[1]!) as Record<string, unknown>;
+  return { data: Object.fromEntries(Object.entries(data).map(([k, v]) => [k, Array.isArray(v) ? v.join(" ") : String(v)])), body: text.slice(m[0].length) };
+}
+
+const pages: Page[] = [];
+
+// ---------------------------------------------------------------- the guide
+
+interface Entry {
+  slug: string;
+  title: string;
+  description: string;
+}
+const groups = Bun.YAML.parse(read("_data/guide.yml")) as { group: string; pages: Entry[] }[];
+
+{
+  const { data, body } = frontMatter("guide/index.md");
+  const at = body.indexOf("{%- for g in site.data.guide %}");
+  if (at < 0) throw new Error("guide/index.md: its list of pages has moved");
+  const list = groups.map((g) => `## ${g.group}\n\n${g.pages.map((p) => `- [${p.title}](/guide/${p.slug}/): ${p.description}`).join("\n")}\n`).join("\n");
+  pages.push({
+    source: "guide/index.md",
+    note: "guide/guide.md",
+    url: "/guide/",
+    title: data.title!,
+    body: `${body.slice(0, at).trimEnd()}\n\n${list}`,
+    attributes: { description: quoted(data.description!), slug: "guide", section_nav: "sidebar" },
+  });
+}
+
+let order = 0;
+const listed = new Set<string>();
+for (const g of groups)
+  for (const p of g.pages) {
+    const source = `guide/${p.slug}.md`;
+    const { data, body } = frontMatter(source);
+    listed.add(source);
+    pages.push({
+      source,
+      note: source,
+      url: `/guide/${p.slug}/`,
+      title: data.title!,
+      since: data.since,
+      body: p.slug === "api-reference" ? await apiReference(body) : body,
+      attributes: { description: quoted(data.description!), slug: p.slug, nav_order: String(++order), nav_group: quoted(g.group) },
+    });
+  }
+
+// Every other guide page isn't in the menu.
+for (const file of readdirSync(join(root, "guide")).sort()) {
+  const source = `guide/${file}`;
+  if (file === "index.md" || listed.has(source) || !file.endsWith(".md")) continue;
+  const { data, body } = frontMatter(source);
+  const slug = file.slice(0, -3);
+  if (!data.title && slug !== "kitchen-sink") problems.push(`${source}: no title`);
+  pages.push({
+    source,
+    note: source,
+    url: `/guide/${slug}/`,
+    title: data.title ?? "Kitchen sink",
+    since: data.since,
+    body,
+    attributes: { description: quoted(data.description!), slug, nav_order: "hidden" },
+  });
+}
+
+// ------------------------------------------------- the pages beside the guide
+
+for (const source of ["changelog.md", "acknowledgements.md", "license.md", "privacy.md", "security.md", "terms.md", "plugins/policy.md"]) {
+  const { data, body } = frontMatter(source);
+  const slug = basename(source, ".md");
+  pages.push({
+    source,
+    note: source,
+    url: `/${source.slice(0, -3)}/`,
+    title: data.title!,
+    body: source === "acknowledgements.md" ? acknowledgements(body) : body,
+    attributes: { description: quoted(data.description!), slug, nav_order: "hidden" },
+  });
+}
+
+function acknowledgements(body: string): string {
+  const at = body.indexOf("{% for p in site.data.third_party");
+  if (at < 0) throw new Error("acknowledgements.md: its table has moved");
+  const parts = JSON.parse(read("_data/third_party.json")) as { name: string; url: string; version: string; license: string }[];
+  const cell = (s: string) => String(s).replace(/([|*_[\]<>`~])/g, "\\$1");
+  return body.slice(0, at) + parts.map((p) => `| [${cell(p.name)}](${p.url}) | ${cell(p.version)} | ${cell(p.license)} |\n`).join("");
+}
+
+// ------------------------------------------------------------------- plugins
+
+{
+  const registries = Bun.YAML.parse(read("_data/plugin_registries.yml")) as Record<string, { name: string; url: string }> | { id?: string; name: string; url: string }[];
+  const platforms: Record<string, string> = (Bun.YAML.parse(read("_data/plugin_options.yml")) as { platforms: Record<string, string> }).platforms;
+  for (const registry of readdirSync(join(root, "_plugins")).sort())
+    for (const file of readdirSync(join(root, "_plugins", registry)).sort()) {
+      const source = `_plugins/${registry}/${file}`;
+      const { data, body } = frontMatter(source);
+      const slug = file.slice(0, -3);
+      const from = Array.isArray(registries) ? registries.find((r) => (r.id ?? r.name) === registry) : registries[registry];
+      if (!from) throw new Error(`${source}: ${registry} isn't in plugin_registries.yml`);
+      const install = `https://web.mahfouz.app/plugins/install?plugin=${encodeURIComponent(`${registry}/${slug}`)}&registry=${encodeURIComponent(from.url)}`;
+      const facts = [
+        ["Platforms", data.platforms!.split(" ").map((p) => platforms[p] ?? p).join(", ")],
+        ["Requires", `Mahfouz ${data.requires} or later`],
+        ["Category", data.category!],
+        ["Author", data.author_url ? `[${data.author}](${data.author_url})` : data.author!],
+        ["ID", `\`${registry}/${slug}\``],
+      ];
+      pages.push({
+        source,
+        note: `plugins/${slug}.md`,
+        url: `/plugins/${registry}/${slug}/`,
+        title: data.name!,
+        body: [
+          data.description!,
+          `[Install](${install}) · [Source](${data.source})`,
+          `| | |\n|---|---|\n${facts.map(([k, v]) => `| ${k} | ${v} |`).join("\n")}`,
+          "## What it does",
+          body.trim(),
+          "[How plugins work](/guide/plugins/)",
+        ].join("\n\n"),
+        attributes: { description: quoted(data.description!), slug, redirect_from: `/plugins/${registry}/${slug}` },
+      });
+    }
+}
+
+// ------------------------------------------------------------- API reference
+
+type Schema = { $ref?: string };
+interface Operation {
+  operationId: string;
+  summary?: string;
+  description?: string;
+  "x-mahfouz-documented"?: boolean;
+  security?: Record<string, unknown>[];
+  parameters?: { name: string; in: string; required?: boolean; description?: string }[];
+  requestBody?: { required?: boolean; content: Record<string, { schema?: Schema }> };
+  responses?: Record<string, { $ref?: string; description?: string; content?: Record<string, { schema?: Schema }> }>;
+}
+
+async function apiReference(body: string): Promise<string> {
+  const file = arg("openapi");
+  const doc = (file ? JSON.parse(readFileSync(file, "utf8")) : await (await fetch("https://api.mahfouz.app/v2/openapi.json", { signal: AbortSignal.timeout(30_000) })).json()) as {
+    paths: Record<string, Record<string, Operation>>;
+  };
+  const between = (a: string, b: string) => {
+    const i = body.indexOf(a);
+    const j = body.indexOf(b, i + a.length);
+    if (i < 0 || j < 0) throw new Error("guide/api-reference.md: its loop over the operations has moved");
+    return body.slice(i + a.length, j);
+  };
+  const intro = body.slice(0, body.indexOf("{% assign doc"));
+  const stable = between("{% if doc and doc.paths %}", "{% for entry in doc.paths %}");
+  const own = between("{% endif %}{% endfor %}{% endfor %}\n\n## The apps", "<table>");
+  const cell = (s = "") => s.trim().replace(/\s*\n\s*/g, " ").replace(/\|/g, "\\|");
+  const ref = (s?: Schema) => s?.$ref?.split("/").pop();
+  const all = Object.entries(doc.paths).flatMap(([path, methods]) =>
+    Object.entries(methods).flatMap(([method, op]) => (op.responses ? [{ name: `${method.toUpperCase()} ${path}`, op }] : [])),
+  );
+  const operations = all
+    .filter((o) => o.op["x-mahfouz-documented"] !== false)
+    .map(({ name, op }) => {
+      const parts = [`### \`${name}\` {#${op.operationId.toLowerCase().replace(/[^a-z0-9]+/g, "-")}}`, op.summary, op.description];
+      if (op.security?.[0] && Object.keys(op.security[0]).length === 0) parts.push("**Credential:** none.");
+      if (op.parameters?.length)
+        parts.push(
+          `| Parameter | In | Required | Description |\n|---|---|---|---|\n${op.parameters.map((p) => `| \`${p.name}\` | ${p.in} | ${p.required ? "Yes" : "No"} | ${cell(p.description)} |`).join("\n")}`,
+        );
+      for (const [type, c] of Object.entries(op.requestBody?.content ?? {}))
+        parts.push(`**Body:** \`${type}\`${ref(c.schema) ? `, the \`${ref(c.schema)}\` schema` : ""}${op.requestBody!.required ? " (required)" : ""}.`);
+      parts.push(
+        `| Status | Answer |\n|---|---|\n${Object.entries(op.responses!)
+          .map(([status, r]) => {
+            const schemas = Object.values(r.content ?? {}).flatMap((c) => (ref(c.schema) ? [` (\`${ref(c.schema)}\`)`] : []));
+            return `| ${status} | ${r.$ref ? "An [error](/guide/api/#errors)" : `${cell(r.description)}${schemas.join("")}`} |`;
+          })
+          .join("\n")}`,
+      );
+      return parts.filter(Boolean).join("\n\n");
+    });
+  const apps = all.filter((o) => o.op["x-mahfouz-documented"] === false).map(({ name, op }) => `| \`${name.replace(/\|/g, "\\|")}\` | ${cell(op.summary)} |`);
+  return `${intro}${stable.trim()}\n\n${operations.join("\n\n")}\n\n## The apps${own.trimEnd()}\n\n| Operation | What it does |\n|---|---|\n${apps.join("\n")}\n`.replace(
+    "each time the site is published, so it follows what the API serves",
+    "at each release, so it follows what the API serves",
+  );
+}
+
+// ------------------------------------------------------------- the Markdown
+
+const noteAt = new Map<string, string>([...Object.entries(BY_HAND), ...pages.map((p) => [p.url, p.note] as [string, string])]);
+
+/** `target` as a link from `note` writes it. */
+const relative = (note: string, target: string) => posix.relative(posix.dirname(note), target);
+
+/** An address of this site as a link to its note, or null for one that isn't a page. */
+function toNote(page: Page, href: string): string | null {
+  const [path, id] = href.replace(/^https:\/\/mahfouz\.app(?=\/|$)/, "").split("#") as [string, string?];
+  const target = noteAt.get(path === "" ? "/" : path.endsWith("/") ? path : `${path}/`);
+  if (!target) return null;
+  const hash = (id && live.get(target)?.others.get(id)) ?? id;
+  if (target === page.note) return `#${hash ?? ""}`;
+  return relative(page.note, target) + (hash ? `#${hash}` : "");
+}
+
+const versions = [...read("_includes/changelog.md").matchAll(/\{#v([\d.]+)\}/g)].map((m) => m[1]!).reverse();
+/** Where the changelog tells of `version`: one that was never released on its own is in the next. One to come has its own. */
+const told = (version: string) => versions.find((v) => Bun.semver.order(v, version) >= 0) ?? version;
+const badge = (page: Page, version: string) => `[Since ${version}](${page.note === "changelog.md" ? "" : relative(page.note, "changelog.md")}#v${told(version)} "badge")`;
+
+/** A code span: it can't cross a blank line, so a stray backtick starts none. */
+const CODE = /(?<!`)(`+)(?!`)((?:(?!\n[ \t]*\n)[\s\S])*?[^`])\1(?!`)/g;
+
+/** Rewrites what isn't code in `text`, a run of lines outside any fence. */
+function prose(page: Page, text: string): string {
+  const change = (s: string) =>
+    s
+      .replace(/\{% include since\.html v="([^"]+)" %\}/g, (_, v) => badge(page, v))
+      // `#tag` in the text would tag the note.
+      .replace(/(?<=[\s*])#(?=[a-z])/g, "\\#")
+      .replace(/<code>(.*?)<\/code>/g, (_, inner) => {
+        const code = inner.replace(/&#96;/g, "`").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+        const fence = "`".repeat(Math.max(0, ...(code.match(/`+/g) ?? []).map((r: string) => r.length)) + 1);
+        const pad = code.startsWith("`") || code.endsWith("`") ? " " : "";
+        return `${fence}${pad}${code}${pad}${fence}`;
+      });
+  // Links first over the whole text, since a label may hold code: `[`x`](/guide/x/)`.
+  const inCode: [number, number][] = [...text.matchAll(CODE)].map((m) => [m.index, m.index + m[0].length]);
+  const linked = text.replace(/\]\((#[^)\s]+|\/[^)\s]*|https:\/\/mahfouz\.app[^)\s]*)(?=[)\s])/g, (all, href: string, at: number) => {
+    if (inCode.some(([a, b]) => at >= a && at < b)) return all;
+    const to = toNote(page, href.startsWith("#") ? page.url + href : href);
+    if (to === null) {
+      problems.push(`${page.source}: ${href} is no page of the site`);
+      return all;
+    }
+    return `](${to}`;
+  });
+  let result = "";
+  let last = 0;
+  for (const m of linked.matchAll(CODE)) {
+    result += change(linked.slice(last, m.index)) + m[0];
+    last = m.index + m[0].length;
+  }
+  return result + change(linked.slice(last));
+}
+
+const FENCE = /^ {0,3}(?:[-*+] +|\d+\. +)?\s*(`{3,}(?=[^`]*$)|~{3,})/;
+
+/** `text` in runs, each code or not. */
+function runs(text: string): { code: boolean; text: string }[] {
+  const all: { code: boolean; text: string }[] = [];
+  let fence: string | null = null;
+  const push = (code: boolean, line: string) => {
+    const last = all.at(-1);
+    if (last && last.code === code) last.text += line;
+    else all.push({ code, text: line });
+  };
+  for (const line of text.match(/.*\n|.+$/g) ?? []) {
+    const mark = FENCE.exec(line)?.[1];
+    if (fence === null) {
+      if (mark) fence = mark;
+      push(fence !== null, line);
+    } else {
+      push(true, line);
+      if (mark && mark[0] === fence[0] && mark.length >= fence.length && line.trim() === mark) fence = null;
+    }
+  }
+  return all;
+}
+
+/** The ids of a live page's headings, in order, and every other id in its text with the heading it's under. */
+function liveIds(page: Page): { headings: { level: number; id: string }[]; others: Map<string, string> } {
+  const html = readFileSync(join(site!, page.url, "index.html"), "utf8");
+  const start = html.indexOf('<article class="guide-content');
+  const article = html.slice(start, html.indexOf("</article>", start));
+  if (start < 0) throw new Error(`${page.url}: no article in the build`);
+  const headings: { level: number; id: string }[] = [];
+  const others = new Map<string, string>();
+  for (const m of article.matchAll(/<h([2-6])(?: id="([^"]*)")?[^>]*>|<(?!pre|code|div)\w+[^>]* id="([^"]+)"/g))
+    if (m[1]) headings.push({ level: Number(m[1]), id: m[2] ?? "" });
+    else others.set(m[3]!, headings.findLast((h) => h.id)?.id ?? "");
+  return { headings, others };
+}
+
+const live = new Map<string, ReturnType<typeof liveIds>>();
+// The API reference and the guide's list are made here, not taken from the build.
+for (const p of pages)
+  if (p.source !== "guide/api-reference.md" && p.source !== "guide/index.md" && !p.source.startsWith("_plugins/")) live.set(p.note, liveIds(p));
+/** Ids a paragraph or a list item has today. A note has none, so a link to one opens the heading above it. */
+const gone = [...live].flatMap(([note, l]) => [...l.others].map(([id, heading]) => ({ note, id, heading })));
+
+function convert(page: Page): string {
+  let body = page.body.replace(/\{% include ([\w./-]+\.md) %\}/g, (_, file) => read(`_includes/${file}`).trimEnd());
+  for (const [from, to] of REPLACE[page.source] ?? []) {
+    if (!body.includes(from)) problems.push(`${page.source}: "${from.slice(0, 40)}…" isn't there any more`);
+    body = body.replace(from, () => to);
+  }
+  const built = live.get(page.note);
+  let n = 0;
+  const text = runs(body)
+    .map((run) => {
+      if (run.code) return run.text;
+      let t = run.text;
+      // Ids kramdown gives a paragraph, a list item or a heading beside its own: a note has none of these.
+      // A lone `^` keeps two lists apart in kramdown.
+      t = t.replace(/^\^\n/gm, "").replace(/^\{: #[\w.-]+\}\n/gm, "").replace(/<(a|span) id="[^"]*"><\/\1>/g, "");
+      t = t.replace(/^(#{2,6}) (.*)$/gm, (line, marks: string, rest: string) => {
+        if (!built) return line;
+        const at = built.headings[n++];
+        if (!at || at.level !== marks.length) {
+          problems.push(`${page.source}: "${line.slice(0, 60)}" isn't heading ${n} of the built page`);
+          return line;
+        }
+        return `${marks} ${rest.replace(/\s*\{#[^}]*\}\s*$/, "").trimEnd()}${at.id ? ` {#${at.id}}` : ""}`;
+      });
+      return prose(page, t);
+    })
+    .join("");
+  if (built && n !== built.headings.length) problems.push(`${page.source}: ${n} headings here, ${built.headings.length} on the built page`);
+  const first = page.since ? `${badge(page, page.since)}\n\n` : "";
+  // The API reference opened with its own badge, now under the title.
+  const start = text.trim();
+  return `# ${page.title}\n\n${first}${first && start.startsWith(first.trim()) ? start.slice(first.trim().length).trim() : start}\n`;
+}
+
+// --------------------------------------------------------------- the files
+
+/** A note's frontmatter as blocks, each a key with every line it holds. */
+function blocks(text: string): { blocks: Map<string, string>; body: string } {
+  const m = /^---\n([\s\S]*?)\n---\n/.exec(text);
+  const map = new Map<string, string>();
+  if (!m) return { blocks: map, body: text };
+  let key = "";
+  for (const line of m[1]!.split("\n")) {
+    const k = /^([^\s:#-][^:]*):/.exec(line)?.[1];
+    if (k) map.set((key = k), line);
+    else if (key) map.set(key, `${map.get(key)}\n${line}`);
+  }
+  return { blocks: map, body: text.slice(m[0].length) };
+}
+
+/** The attributes this sets. One of them a page no longer has is taken off its note. */
+const OWN = ["description", "slug", "renamed", "section_nav", "nav_order", "nav_group", "redirect_from"];
+/** The same on every machine, so a note made twice is one note. */
+const idFor = (note: string) => createHash("sha256").update(`mahfouz.app/site/${note}`).digest("hex").slice(0, 32);
+
+const files: { path: string; text: string }[] = [];
+let same = 0;
+for (const page of pages) {
+  const path = join(out, page.note);
+  const before = existsSync(path) ? readFileSync(path, "utf8") : null;
+  const kept = before === null ? new Map<string, string>() : blocks(before).blocks;
+  if (before !== null && !kept.has("id")) problems.push(`${page.note}: the note there has no id`);
+  if (!kept.has("id")) kept.set("id", `id: ${idFor(page.note)}`);
+  for (const key of OWN) kept.delete(key);
+  const mine = Object.entries({ ...page.attributes, renamed: "true" }).map(([k, v]) => `${k}: ${v}`);
+  const { id, rest } = { id: kept.get("id")!, rest: [...kept].filter(([k]) => k !== "id").map(([, v]) => v) };
+  const text = `---\n${[id, ...mine, ...rest].join("\n")}\n---\n\n${convert(page)}`;
+  if (text === before) same++;
+  else files.push({ path, text });
+}
+
+// Every link inside the site lands: on a note, and on a heading's name in it.
+const texts = new Map<string, string>(pages.map((p) => [p.note, ""]));
+for (const page of pages) {
+  const file = files.find((f) => f.path === join(out, page.note));
+  texts.set(page.note, file ? file.text : readFileSync(join(out, page.note), "utf8"));
+}
+for (const note of new Set(Object.values(BY_HAND))) {
+  const path = join(out, note);
+  if (existsSync(path)) texts.set(note, readFileSync(path, "utf8"));
+  else notes.push(`${note} isn't written yet`);
+}
+const outsideCode = (text: string) =>
+  runs(text)
+    .filter((r) => !r.code)
+    .map((r) => r.text.replace(CODE, (m) => " ".repeat(m.length)))
+    .join("\n");
+const names = new Map([...texts].map(([note, text]) => [note, new Set([...outsideCode(text).matchAll(/\{#([^}]+)\}\s*$/gm)].map((m) => m[1]!))]));
+for (const [note, text] of texts)
+  for (const m of outsideCode(text).matchAll(/\]\(([^)\s]+)/g)) {
+    const [path, hash] = m[1]!.split("#") as [string, string?];
+    if (/^[a-z]+:/i.test(path) || path.startsWith("/")) continue;
+    const target = path === "" ? note : posix.normalize(posix.join(posix.dirname(note), path));
+    if (!noteAt.size || (!texts.has(target) && !Object.values(BY_HAND).includes(target))) problems.push(`${note}: ${m[1]} is no note of the site`);
+    else if (hash && target === "changelog.md" && Bun.semver.order(hash.slice(1), versions.at(-1)!) > 0) continue;
+    else if (hash && texts.has(target) && !names.get(target)!.has(hash)) problems.push(`${note}: ${m[1]} names no heading`);
+  }
+for (const [note, text] of texts) {
+  const plain = outsideCode(text);
+  for (const m of plain.matchAll(/\{%|\{\{|\{:|<\/?(?!kbd>|details>|details open>|summary>)[a-z][a-z0-9]*[\s/>]/g)) problems.push(`${note}: ${plain.slice(m.index, m.index + 60).split("\n")[0]}`);
+}
+
+for (const line of notes) console.log(`note: ${line}`);
+if (gone.length) console.log(`note: an old link from elsewhere to one of these opens the top of its page:\n  ${gone.map((g) => `${g.note}#${g.id}, under #${g.heading}`).join("\n  ")}`);
+if (problems.length) {
+  console.error(`${problems.length} problems, nothing written:\n  ${[...new Set(problems)].join("\n  ")}`);
+  process.exit(1);
+}
+for (const f of files) {
+  mkdirSync(dirname(f.path), { recursive: true });
+  writeFileSync(f.path, f.text);
+}
+console.log(`${files.length} notes written, ${same} unchanged, ${pages.length} in all`);
