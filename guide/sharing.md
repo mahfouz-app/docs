@@ -92,8 +92,9 @@ shows at once for everyone in it, and theirs for you. The bottom bar says
 - With no connection, it's an ordinary note until you're back online.
 - If the connection drops while you're live, the bottom bar says
   **Reconnecting…**. Keep typing: your edits are sent when it's back.
-- If you close the note before your last edits are sent, they're saved in
-  your vault. When they clash with other changes, you choose what to keep.
+- If you close the note or quit Mahfouz before your last edits are sent,
+  they're kept on this device and sent the next time you're online. When
+  they clash with someone else's changes, you choose what to keep.
 
 A note kept on disk only doesn't go live. Changes made to the note anywhere
 else, such as in another editor, reach the share once Mahfouz has pushed
