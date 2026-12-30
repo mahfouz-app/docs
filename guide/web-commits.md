@@ -12,17 +12,15 @@ or leave the tab), after 5 minutes without typing {% include since.html v="0.25.
 save** (<kbd>Ctrl</kbd><kbd>S</kbd>, <kbd>⌘</kbd><kbd>S</kbd> on a Mac). The commits are ordinary git commits: the
 desktop app, a terminal or any git tool sees them.
 
-Commits use the name and email in the repository's own configuration
-(`.git/config`). The browser can't read your computer's global git settings
-(`~/.gitconfig`), so in a repository without its own, web commits are
-authored as **Mahfouz &lt;mahfouz@local&gt;** (as the desktop app's are in a
-vault it created). To commit under your name, set it once in the repository;
-the desktop app uses it too:
-
-```sh
-git config user.name "Your Name"
-git config user.email "you@example.com"
-```
+Commits use the name and email set for the vault in **Vault Settings →
+Storage → Commits**, else your default from **Settings → General → Commits**
+{% include since.html v="0.36.0" %}, else your GitHub account's. With none of them,
+they're authored as **Mahfouz &lt;noreply@mahfouz.app&gt;**
+{% include since.html v="0.36.0" %}. The browser can't read your computer's global
+git settings (`~/.gitconfig`). A vault's own choice is kept in its
+repository's configuration (`.git/config`), so for a folder on your computer
+the desktop app uses it too. See [Who commits are by, and signing
+them](/guide/git/#commit-author-and-signing); web commits can't be signed.
 
 ## Read-only vaults
 

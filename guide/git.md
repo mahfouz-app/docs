@@ -102,6 +102,47 @@ Vault Settings → **Storage** → **Sync** {% include since.html v="0.19.0" %}:
 - The icon in each vault's Sidebar header shows its current sync state
   (see [The vault icon](#the-vault-icon)).
 
+### Who commits are by, and signing them {% include since.html v="0.36.0" %} {#commit-author-and-signing}
+
+Every commit carries a name and an email address, which everyone who can
+read the repository sees. There are two places to set them:
+
+- **Settings → General → Commits** sets them for every vault on this device
+  that doesn't set its own.
+- **Vault Settings → Storage → Commits** sets them for one vault, on this
+  device only.
+
+Each row says where its value comes from. Mahfouz uses the first of these
+that's set: the vault's own, your default from Settings → General, your git
+config (desktop app), then your GitHub account. With none of them, commits
+are by **Mahfouz &lt;noreply@mahfouz.app&gt;**. A change applies to new
+commits only.
+
+**Use default** (**Use automatic** in Settings → General) takes your choice
+back. These settings stay on this device: the vault's in its `.git/config`,
+where git in a terminal uses it too, and the default with the app. Neither
+is ever synced.
+
+In the desktop app, commits can be **signed** too, so GitHub shows them as
+**Verified**. Under **Commits**, click **Change…** in the signing row, and
+pick an **SSH key** or a **GPG key**, or **Don't sign**. **Save** tries the
+key first, and says why if it can't sign. Until you choose, Mahfouz follows
+your git config (`commit.gpgsign`).
+
+- GitHub shows **Verified** once the key is added to your account as a
+  signing key and your commit email is one of the account's addresses.
+- Mahfouz commits on its own as you work, so a key that asks for a
+  passphrase or a touch can ask often. A key in ssh-agent or gpg-agent
+  doesn't.
+- If a commit can't be signed, or the key hasn't answered after a minute,
+  it's made unsigned, so your notes keep syncing. A notification says why,
+  and the next commit tries the key again. A repository that only accepts
+  signed commits refuses the push.
+
+Commits made in the web app can't be signed. In a vault Mahfouz keeps, and
+in an organization's vault you reach without GitHub, Mahfouz sets the author
+and it can't be changed.
+
 ### Moving a vault to another repository {% include since.html v="0.33.0" %} {#moving-a-vault}
 
 Mahfouz keeps a vault's agents, published pages, shared notes and
