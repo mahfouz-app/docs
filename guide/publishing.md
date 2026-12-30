@@ -601,11 +601,41 @@ for example `https://mahfouz.page/trip-notes-ab3de7fgh2.md`. Its images
 point at the published copies. A published database's row titles
 are plain text there. {% include since.html v="0.33.0" %}
 
+### The PDF version {% include since.html v="0.36.0" %} {#the-pdf-version}
+
+Every page is also a PDF at its address followed by `.pdf`, for example
+`https://mahfouz.page/trip-notes-ab3de7fgh2.pdf`. On a
+[site](/guide/custom-domains/) that's the page's path, such as
+`ada.mahfouz.page/guides/setup.pdf`, and `/index.pdf` for the home page.
+
+- It's laid out for A4 paper, with the page's address and the page number at
+  the bottom of every sheet. It has its own plain look, not the page's theme.
+- It always matches the page: after an update, the next person to open it
+  gets a new PDF.
+- Images from other websites are left out, and show their alt text.
+- On Free, every sheet also says **Published with Mahfouz**.
+- [Members-only pages](#members) and pages with a form have no PDF.
+
+The first time a PDF is opened after a change, it takes a moment to make.
+Your plan limits how many can be made, and how much of a page's images each
+can hold. Past the image limit, an image shows its alt text. An image used
+twice counts twice.
+
+| | Free | Pro and Max |
+|---|---|---|
+| New PDFs in a minute, across your pages | 5 | 30 |
+| Images in one PDF | 5 MB | 10 MB |
+
+Opening a PDF that's already made doesn't count.
+
 ### The page's footer
 
 The bottom of every page shows **Published with Mahfouz**, when the page
-was last updated, a **Markdown** link to the [Markdown version](#the-markdown-version),
-an **Edit** link and **Report this page**.
+was last updated, an **Edit** link, a
+**Download** menu {% include since.html v="0.36.0" %} with the
+[PDF](#the-pdf-version) and [Markdown](#the-markdown-version) versions, and
+**Report this page**. A page with no PDF has a **Markdown** link instead of
+the menu.
 
 On Pro and Max, pages leave out the Mahfouz logo and **Published with
 Mahfouz**. The plan is that of the
