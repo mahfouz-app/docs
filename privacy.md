@@ -1,22 +1,22 @@
 ---
 layout: page
 title: Privacy
-description: "Your notes stay on your computer. They go to a cloud or an AI only when you choose: a Git remote, an AI agent, or a published page."
+description: "Your notes stay on your computer. They go to a cloud or an AI only when you choose: a Git remote, a vault on Mahfouz, an AI agent, or a published page."
 permalink: /privacy/
 ---
 
-*Effective 28 December 2026*
+*Effective 30 December 2026*
 
 Your notes are files in a folder on your computer, and that's where they
-stay. Mahfouz has no cloud of its own, keeps no copy of your notes, and
-doesn't send them to an AI. None of it leaves your computer until you
-choose one of the options on this page.
+stay. None of it leaves your computer, and none of it goes to an AI, until
+you choose one of the options on this page. One of those options, a [vault
+on Mahfouz](#vaults-on-mahfouz), is a vault that Mahfouz stores for you.
 
 Mahfouz sends error reports, timings and usage counts to help find bugs,
 never with your notes in them, and you can turn that off: see [Error
-reports and usage counts](#error-reports-and-usage-counts). You don't need
-an account to use it. We don't sell or share data about you, and we don't
-use it for advertising.
+reports and usage counts](#error-reports-and-usage-counts). You need an
+account only for features that say so, such as a vault on Mahfouz. We don't
+sell or share data about you, and we don't use it for advertising.
 
 This policy is from Influpert LLC, the company that makes Mahfouz. It
 covers the desktop app, the web app at [web.mahfouz.app](https://web.mahfouz.app),
@@ -36,6 +36,7 @@ published pages, published forms and this website, mahfouz.app.
 | You choose to… | What's sent | Where it goes |
 |---|---|---|
 | [Sync with a remote](/guide/git/) | The vault's commits | The Git remote you set, such as a private GitHub repository |
+| [Make a vault on Mahfouz](#vaults-on-mahfouz) {% include since.html v="0.33.0" %} | The vault's name, and its notes, attachments and history | Mahfouz, which stores the vault in a private GitHub repository it owns |
 | [Sign in to GitHub](/guide/github/) | Requests to create and list repositories | GitHub |
 | Use the AI agent | The messages you send and the notes it reads to answer | The provider whose API key you add: Anthropic, OpenAI or OpenRouter |
 | [Connect an external agent](/guide/external-agents/) | What the agent reads in the vaults you tick | That agent, such as Claude Code or Codex |
@@ -47,8 +48,9 @@ published pages, published forms and this website, mahfouz.app.
 
 Each of these is off until you turn it on:
 
-- **Sync.** A new vault has no remote. Until you add one, its commits
-  stay on your computer.
+- **Sync.** A vault you make on this computer has no remote. Until you add
+  one, its commits stay on your computer. A vault you make on GitHub or on
+  Mahfouz syncs there from the start.
 - **The AI agent.** It does nothing until you add your own API key in
   Settings → AI. It then talks to that provider directly, under that
   provider's terms. Mahfouz isn't in between and sees none of it.
@@ -63,7 +65,8 @@ Each of these is off until you turn it on:
   can reach only the web addresses it lists.
 
 To stop sharing, remove the remote, delete the API key, revoke the agent,
-uninstall the plugin or [unpublish](/guide/publishing/) the note.
+uninstall the plugin or [unpublish](/guide/publishing/) the note. To stop
+keeping a vault on Mahfouz, [delete it or move it](#vaults-on-mahfouz).
 
 ## The desktop app checks for updates
 
@@ -123,6 +126,55 @@ kept in the browser's storage, and its sync passes through Mahfouz's
 server on its way to GitHub without being stored. The AI agent is
 desktop-only. See [Mahfouz on the web](/guide/web/).
 
+## Vaults on Mahfouz {% include since.html v="0.33.0" %} {#vaults-on-mahfouz}
+
+A [vault on Mahfouz](/guide/vaults/#new-vault-on-mahfouz) is one you ask
+Mahfouz to store and sync for you. You get one only by choosing **On
+Mahfouz** when you make a vault. Vaults on your computer, in your own GitHub
+repositories or on another Git remote aren't stored this way.
+
+- **What's stored, and where.** The vault's notes, attachments, settings
+  and history are kept in a private repository on GitHub, in a GitHub
+  organization that Mahfouz owns. GitHub stores it for us, as our
+  subprocessor. Each device you open the vault on has its own copy too.
+- **Who can reach it.** You, signed in to your Mahfouz account, and Mahfouz,
+  through a GitHub App used only for these repositories. Mahfouz's server
+  uses that app to sync the vault and to run what you turn on for it, such
+  as agents, workflows and note sharing. Anyone you share a note with, and
+  any agent you connect, reaches what you gave them. The vault isn't
+  end-to-end encrypted, so Mahfouz and GitHub are technically able to read
+  it.
+- **What Mahfouz keeps outside the repository.** The vault's name, your
+  Mahfouz account ID, which repository it's in, when you made it and, if you
+  delete it, when. It also keeps a random key made for the vault. The
+  vault's commits are made as "Mahfouz", with an address built from that key
+  instead of your name and email address. The repository's own name is random
+  too.
+- **Agents.** If you let an agent work in the vault [while Mahfouz is
+  closed](/guide/online-agents/), Mahfouz's server, on Cloudflare, also keeps
+  a working copy of the vault for it. The server deletes that copy when the
+  last such connection to the vault ends, because you disconnect it or it
+  expires. Deleting the vault doesn't end a connection. A snapshot of the
+  copy can stay on Cloudflare for up to 30 days more.
+- **Downloading a copy.** **Download a copy** in Vault Settings → Storage
+  saves the vault's notes and files as a .zip, without their history.
+- **Deleting the vault.** Once you choose **Delete vault…** in Vault
+  Settings → Storage, nobody can open the vault from Mahfouz. Mahfouz deletes
+  its repository 30 days later, and then the vault's name, your account ID
+  and the key from its record of the vault. Pages you published from the
+  vault stay online until you unpublish them. **Remove vault…** is different:
+  it removes the vault from that device only.
+- **Deleting your account.** Mahfouz deletes the repositories of all your
+  vaults on Mahfouz at once, without the 30 days. If GitHub can't delete one
+  then, Mahfouz keeps trying.
+- **Moving the vault.** When you [move a vault off
+  Mahfouz](/guide/git/#moving-off-mahfouz), you choose whether the copy on
+  Mahfouz is deleted 30 days later or kept. A copy you keep is deleted when
+  you delete your account. The vault's name and your account ID stay in
+  Mahfouz's record of the vault, even after you delete your account.
+- **After a repository is deleted.** GitHub lets a deleted repository be
+  restored for up to 90 days, so it can still hold the vault for that long.
+
 ## What Mahfouz's server keeps
 
 Mahfouz's server runs on Cloudflare, at two addresses: `api.mahfouz.app`
@@ -136,6 +188,9 @@ once you use the feature:
   session, encrypted. Your browser holds a cookie on platform.mahfouz.app
   and one on api.mahfouz.app that identify the session. The session ends, and all of
   it is deleted, when you sign out or 30 days after you signed in.
+- **Vaults on Mahfouz.** If you make one, the records and copies described
+  under [Vaults on Mahfouz](#vaults-on-mahfouz).
+  {% include since.html v="0.33.0" %}
 - **Published pages.** A note you publish, its images and the page made
   from it are stored until you unpublish it, along with its title, link,
   your GitHub account ID and when it was published. When you unpublish,
@@ -306,8 +361,10 @@ including the Limited Use requirements.
 - **Datadog** receives error reports, timings and usage counts from the
   apps and the server, under [Datadog's privacy
   policy](https://www.datadoghq.com/legal/privacy/).
-- **GitHub** hosts this website, the app's downloads, feedback issues and,
-  privately, our page reports, and signs you in. It handles data under
+- **GitHub** stores [vaults on Mahfouz](#vaults-on-mahfouz) for us, in
+  private repositories: their notes, attachments and history. It also hosts
+  this website, the app's downloads, feedback issues and, privately, our page
+  reports, and signs you in. It handles data under
   [GitHub's privacy
   statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
 - **Google** and **Microsoft** supply the events of a calendar you
@@ -329,17 +386,18 @@ remote, handle what you send them under their own policies.
 ## Your choices and rights
 
 You're in control of almost everything: sign out to delete your web
-session, unpublish to delete a page, and delete a vault to delete your
-notes. To delete everything Mahfouz's server keeps about you, delete your
-account in Settings → Account on the web ([how](/guide/account/#delete-your-account)).
+session, unpublish to delete a page, and delete a vault's folder, or [a
+vault on Mahfouz](#vaults-on-mahfouz), to delete its notes. To delete what
+Mahfouz's server keeps about you, delete your account in Settings → Account on the web ([how](/guide/account/#delete-your-account)).
 That unpublishes your pages (their remaining records included), deletes
 your forms' waiting responses and the files they keep, ends your
 shares and agent connections, deletes your calendar connections, cancels your plan and deletes your Stripe
 customer, and deletes your account and its ID. It also deletes your
-[vaults on Mahfouz](/guide/vaults/#new-vault-on-mahfouz), with their notes
+[vaults on Mahfouz](#vaults-on-mahfouz), with their notes
 and history, and removes the copies of your vaults in the browser you
-delete it from. Your GitHub repositories and the folders on your computer
-aren't touched. Stripe keeps your invoices for as long as the law requires.
+delete it from. Some of what's listed under [Vaults on
+Mahfouz](#vaults-on-mahfouz) remains for a time, or stays. Your GitHub
+repositories and the folders on your computer aren't touched. Stripe keeps your invoices for as long as the law requires.
 To ask what we hold about you, or to have the remaining record of
 an unpublished page deleted, email
 [privacy@influpert.com](mailto:privacy@influpert.com). Depending on where you
