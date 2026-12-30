@@ -138,6 +138,15 @@ Removing a vault discards the edits waiting in it. The removal question says how
 - **This vault uses Git LFS, which isn't installed**: install Git LFS or turn on the Git LFS plugin.
 - **Git isn't installed**: **Install git** on desktop, or see [Git & sync](/guide/git/#git).
 
+### This vault's own git settings change where its connection goes {% include since.html v="0.36.0" %} {#vault-network-settings}
+
+Desktop only. The vault's own git settings (its `.git/config`, or a file that one includes) set a proxy, turn off certificate checks, or send the remote's address elsewhere. Mahfouz doesn't know who wrote them. If someone gave you the folder, they could use these settings to read your git sign-in, so Mahfouz won't sync the vault. The notice names the settings, such as `http.proxy`, `http.sslVerify` or `url.….insteadOf`. Your notes are still saved and committed on this device.
+
+- **If you didn't set them**, remove each one from the vault's `.git/config`, or run `git config --local --unset-all <setting>` in the vault's folder, then **Retry**.
+- **If you did**, for a company proxy for example, move them to your own git settings, which Mahfouz still uses: run `git config --global <setting> <value>`, remove them from the vault, then **Retry**.
+
+Settings that only tune a transfer, such as `http.postBuffer`, can stay in the vault.
+
 ### Git stopped with an error
 
 Mahfouz didn't recognise the problem. On desktop, **Show details** has git's own message.
