@@ -10,10 +10,14 @@
 //
 // It can be run again at any time. It writes only the notes it makes itself,
 // and of a note already there it keeps the id, whether it's published and
-// every attribute it doesn't set. The pages in BY_HAND are written in the KB,
-// and links to them are checked but the files never touched.
+// every attribute it doesn't set. bin/converted.json records what it wrote, so
+// a note edited, moved or deleted in the KB since, or whose page is gone from
+// here, stops the run before anything is written. Bring an edit back into the
+// page here, then pass `--take <note>` to go on (`--take guide/tasks.md`).
+// The pages in BY_HAND are written in the KB, and links to them are checked but
+// the files never touched.
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, posix } from "node:path";
 
 const root = join(import.meta.dir, "..");
@@ -24,7 +28,7 @@ const arg = (name: string) => {
 const site = arg("site");
 const out = arg("out");
 if (!site || !out || basename(out) !== "site") {
-  console.error("usage: bin/convert-site --site <jekyll build> --out <vault>/site [--openapi <file>]");
+  console.error("usage: bin/convert-site --site <jekyll build> --out <vault>/site [--openapi <file>] [--record <file>] [--take <note>]…");
   process.exit(2);
 }
 
@@ -223,9 +227,9 @@ interface Operation {
 
 async function apiReference(body: string): Promise<string> {
   const file = arg("openapi");
-  const doc = (file ? JSON.parse(readFileSync(file, "utf8")) : await (await fetch("https://api.mahfouz.app/v2/openapi.json", { signal: AbortSignal.timeout(30_000) })).json()) as {
-    paths: Record<string, Record<string, Operation>>;
-  };
+  const fetched = file ? null : await fetch("https://api.mahfouz.app/v2/openapi.json", { signal: AbortSignal.timeout(30_000) });
+  if (fetched && !fetched.ok) throw new Error(`the API's OpenAPI document answered ${fetched.status}`);
+  const doc = (fetched ? await fetched.json() : JSON.parse(readFileSync(file!, "utf8"))) as { paths: Record<string, Record<string, Operation>> };
   const between = (a: string, b: string) => {
     const i = body.indexOf(a);
     const j = body.indexOf(b, i + a.length);
@@ -240,6 +244,7 @@ async function apiReference(body: string): Promise<string> {
   const all = Object.entries(doc.paths).flatMap(([path, methods]) =>
     Object.entries(methods).flatMap(([method, op]) => (op.responses ? [{ name: `${method.toUpperCase()} ${path}`, op }] : [])),
   );
+  if (all.length < 20) throw new Error(`the API's OpenAPI document has only ${all.length} operations`);
   const operations = all
     .filter((o) => o.op["x-mahfouz-documented"] !== false)
     .map(({ name, op }) => {
@@ -352,7 +357,9 @@ function runs(text: string): { code: boolean; text: string }[] {
 
 /** The ids of a live page's headings, in order, and every other id in its text with the heading it's under. */
 function liveIds(page: Page): { headings: { level: number; id: string }[]; others: Map<string, string> } {
-  const html = readFileSync(join(site!, page.url, "index.html"), "utf8");
+  const file = join(site!, page.url, "index.html");
+  if (statSync(join(root, page.source)).mtimeMs > statSync(file).mtimeMs) throw new Error(`${page.source} changed since the build in ${site}: build again`);
+  const html = readFileSync(file, "utf8");
   const start = html.indexOf('<article class="guide-content');
   const article = html.slice(start, html.indexOf("</article>", start));
   if (start < 0) throw new Error(`${page.url}: no article in the build`);
@@ -409,7 +416,7 @@ function convert(page: Page): string {
 
 /** A note's frontmatter as blocks, each a key with every line it holds. */
 function blocks(text: string): { blocks: Map<string, string>; body: string } {
-  const m = /^---\n([\s\S]*?)\n---\n/.exec(text);
+  const m = /^---\n([\s\S]*?)\n---[ \t]*\n/.exec(text);
   const map = new Map<string, string>();
   if (!m) return { blocks: map, body: text };
   let key = "";
@@ -426,27 +433,70 @@ const OWN = ["description", "slug", "renamed", "section_nav", "nav_order", "nav_
 /** The same on every machine, so a note made twice is one note. */
 const idFor = (note: string) => createHash("sha256").update(`mahfouz.app/site/${note}`).digest("hex").slice(0, 32);
 
-const files: { path: string; text: string }[] = [];
+const RECORD = arg("record") ?? join(root, "bin/converted.json");
+/** What each note held when this last wrote it, by its place under `site/`. */
+type Written = Record<string, { id: string; hash: string }>;
+const fresh = !existsSync(out);
+const written: Written = !fresh && existsSync(RECORD) ? JSON.parse(readFileSync(RECORD, "utf8")) : {};
+const taken = new Set(process.argv.flatMap((a, i) => (process.argv[i - 1] === "--take" ? [a] : [])));
+
+const lines = (text: string) => text.replace(/\r\n/g, "\n");
+const idOf = (text: string) => /^id: *"?([0-9a-f]{32})"?$/m.exec(blocks(lines(text)).blocks.get("id") ?? "")?.[1] ?? null;
+/** The part of a note this writes. The app may quote or order the same attributes its own way. */
+function hashOf(text: string): string {
+  const note = blocks(lines(text));
+  const own = OWN.map((k) => (note.blocks.has(k) ? String(Object.values(Bun.YAML.parse(note.blocks.get(k)!) as object)[0]) : null));
+  return createHash("sha256").update(JSON.stringify([own, note.body.trim()])).digest("hex");
+}
+
+// Every note there, by id: one moved in the KB is found where it is now.
+const there = new Map<string, string>();
+if (!fresh)
+  for (const file of (readdirSync(out, { recursive: true }) as string[]).sort()) {
+    if (!file.endsWith(".md")) continue;
+    const id = idOf(readFileSync(join(out, file), "utf8"));
+    if (id && there.has(id)) problems.push(`${file} and ${there.get(id)} have the same id`);
+    else if (id) there.set(id, file);
+    if (!pages.some((p) => p.note === file) && !Object.values(BY_HAND).includes(file) && !(file in written)) notes.push(`${file} is no page of this site's sources`);
+  }
+for (const [note, { id }] of Object.entries(written)) {
+  const at = there.get(id);
+  if (!pages.some((p) => p.note === note)) {
+    if (at) problems.push(`${note}: its page is gone from here. Unpublish and delete the note${at === note ? "" : `, now ${at}`}, and give any new page of it a redirect_from`);
+  } else if (at === undefined && !taken.has(note)) problems.push(`${note}: deleted in the KB`);
+}
+
+const files: { path: string; text: string; before: string | null }[] = [];
+const record: Written = {};
 let same = 0;
 for (const page of pages) {
   const path = join(out, page.note);
   const before = existsSync(path) ? readFileSync(path, "utf8") : null;
-  const kept = before === null ? new Map<string, string>() : blocks(before).blocks;
-  if (before !== null && !kept.has("id")) problems.push(`${page.note}: the note there has no id`);
-  if (!kept.has("id")) kept.set("id", `id: ${idFor(page.note)}`);
-  for (const key of OWN) kept.delete(key);
+  const kept = before === null ? new Map<string, string>() : blocks(lines(before)).blocks;
+  const id = before === null ? (written[page.note]?.id ?? idFor(page.note)) : idOf(before);
+  if (!id) {
+    problems.push(`${page.note}: the note there has no id, or its frontmatter can't be read`);
+    continue;
+  }
+  const at = there.get(id);
+  if (before === null && at) problems.push(`${page.note}: moved to ${at} in the KB`);
+  for (const key of ["id", ...OWN]) kept.delete(key);
   const mine = Object.entries({ ...page.attributes, renamed: "true" }).map(([k, v]) => `${k}: ${v}`);
-  const { id, rest } = { id: kept.get("id")!, rest: [...kept].filter(([k]) => k !== "id").map(([, v]) => v) };
-  const text = `---\n${[id, ...mine, ...rest].join("\n")}\n---\n\n${convert(page)}`;
-  if (text === before) same++;
-  else files.push({ path, text });
+  const text = `---\n${[`id: ${id}`, ...mine, ...kept.values()].join("\n")}\n---\n\n${convert(page)}`;
+  record[page.note] = { id, hash: hashOf(text) };
+  if (before !== null && hashOf(before) === record[page.note]!.hash) {
+    same++;
+    continue;
+  }
+  if (before !== null && written[page.note]?.hash !== hashOf(before) && !taken.has(page.note)) problems.push(`${page.note}: edited in the KB since the last run`);
+  files.push({ path, text, before });
 }
 
 // Every link inside the site lands: on a note, and on a heading's name in it.
-const texts = new Map<string, string>(pages.map((p) => [p.note, ""]));
+const texts = new Map<string, string>();
 for (const page of pages) {
   const file = files.find((f) => f.path === join(out, page.note));
-  texts.set(page.note, file ? file.text : readFileSync(join(out, page.note), "utf8"));
+  if (page.note in record) texts.set(page.note, file ? file.text : lines(readFileSync(join(out, page.note), "utf8")));
 }
 for (const note of new Set(Object.values(BY_HAND))) {
   const path = join(out, note);
@@ -462,13 +512,14 @@ const names = new Map([...texts].map(([note, text]) => [note, new Set([...outsid
 for (const [note, text] of texts)
   for (const m of outsideCode(text).matchAll(/\]\(([^)\s]+)/g)) {
     const [path, hash] = m[1]!.split("#") as [string, string?];
-    if (/^[a-z]+:/i.test(path) || path.startsWith("/")) continue;
+    if (/^[a-z]+:/i.test(path) || path.startsWith("/") || (path !== "" && !path.endsWith(".md"))) continue;
     const target = path === "" ? note : posix.normalize(posix.join(posix.dirname(note), path));
     if (!noteAt.size || (!texts.has(target) && !Object.values(BY_HAND).includes(target))) problems.push(`${note}: ${m[1]} is no note of the site`);
     else if (hash && target === "changelog.md" && Bun.semver.order(hash.slice(1), versions.at(-1)!) > 0) continue;
     else if (hash && texts.has(target) && !names.get(target)!.has(hash)) problems.push(`${note}: ${m[1]} names no heading`);
   }
 for (const [note, text] of texts) {
+  if (!(note in record)) continue;
   const plain = outsideCode(text);
   for (const m of plain.matchAll(/\{%|\{\{|\{:|<\/?(?!kbd>|details>|details open>|summary>)[a-z][a-z0-9]*[\s/>]/g)) problems.push(`${note}: ${plain.slice(m.index, m.index + 60).split("\n")[0]}`);
 }
@@ -479,8 +530,13 @@ if (problems.length) {
   console.error(`${problems.length} problems, nothing written:\n  ${[...new Set(problems)].join("\n  ")}`);
   process.exit(1);
 }
-for (const f of files) {
-  mkdirSync(dirname(f.path), { recursive: true });
-  writeFileSync(f.path, f.text);
-}
+for (const f of files)
+  if ((existsSync(f.path) ? readFileSync(f.path, "utf8") : null) !== f.before) throw new Error(`${f.path} changed during the run: nothing written, run again`);
+const put = (path: string, text: string) => {
+  mkdirSync(dirname(path), { recursive: true });
+  writeFileSync(`${path}.converting`, text);
+  renameSync(`${path}.converting`, path);
+};
+for (const f of files) put(f.path, f.text);
+put(RECORD, `${JSON.stringify(record, null, 2)}\n`);
 console.log(`${files.length} notes written, ${same} unchanged, ${pages.length} in all`);
