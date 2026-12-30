@@ -297,6 +297,9 @@ A page doesn't change when you edit the note. To bring it up to date:
   attributes. Other attributes aren't on the page, so changing them doesn't
   mark it out of date.
 
+To update every changed page of a site at once, use
+[Update pages](/guide/custom-domains/#update-pages) {% include since.html v="0.36.0" %}.
+
 The row also appears when the page was updated from somewhere else and your
 note has changed since: from another computer, or by an agent that edited the
 note through the [MCP server](/guide/online-agents/). Mahfouz checks after it syncs
