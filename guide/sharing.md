@@ -96,6 +96,9 @@ shows at once for everyone in it, and theirs for you. The bottom bar says
   they're kept on this device and sent the next time you're online. When
   they clash with someone else's changes, you choose what to keep.
 
+Backlinks, search, tasks, slides and a Markdown export use the note's file,
+which catches up a few minutes after the last edit.
+
 A note kept on disk only doesn't go live. Changes made to the note anywhere
 else, such as in another editor, reach the share once Mahfouz has pushed
 them.
