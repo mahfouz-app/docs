@@ -740,6 +740,36 @@ note as its `nav_order` attribute, a number you can also write by hand:
   [Leave a page out of the menu](#hidden-pages).
 - Any other value is ignored.
 
+### A sidebar for one section {% include since.html v="0.36.0" %} {#section-sidebar}
+
+A large part of a site, such as a guide, can have a sidebar of its own while
+the rest of the site has none. Add the `section_nav` attribute to that part's
+top page, with the value `sidebar`. That page and every page under it then show
+a sidebar with only those pages in it. On a phone it becomes a menu above the
+text, named after the top page.
+
+- **It works beside a top bar, or a [menu of your own](#menu).** If the whole
+  site already has a sidebar, that one stays.
+- **On the home page it does nothing.** Its **Navigation** setting covers the
+  whole site.
+- **It lists up to 200 pages at each level**, instead of 50.
+
+To put pages under headings in a sidebar, give each one the `nav_group`
+attribute with the heading's text, up to 80 characters:
+
+```yaml
+nav_group: Getting started
+nav_order: 2
+```
+
+Pages with the same heading are listed together, where the first of them
+comes. Pages without one come first. **Previous / Next** follows the same
+order, and headings show in a whole site's sidebar too.
+
+Both are read when a page is published, so [update the page](/guide/publishing/#keeping-the-page-up-to-date)
+after you change one. For now they're set by hand, in the
+[Attributes](/guide/attributes/) panel.
+
 ### Leave a page out of the menu {% include since.html v="0.35.0" %} {#hidden-pages}
 
 Every published page under the home page is listed unless you say otherwise.
