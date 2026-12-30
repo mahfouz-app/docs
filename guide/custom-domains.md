@@ -803,6 +803,21 @@ Anyone can still report any site at its `/_/report` address, such as
 `ada.mahfouz.page/_/report`. To report one page, add its path:
 `ada.mahfouz.page/_/report?path=/guides/setup`.
 
+### When a page isn't found {% include since.html v="0.36.0" %} {#page-not-found}
+
+An address with no page on your site shows **Page not found** in the site's
+own look: its header, menu, theme, icon and footer, with a button to the home
+page. There's nothing to set up. It follows the home page's theme, a
+[custom theme](#custom-themes) included, but not colors set on the home page's
+note alone.
+
+It reads the same whether the page moved, was unpublished or never existed.
+The only link to Mahfouz is the **Published with Mahfouz** badge, which it
+shows only if the site's other pages do.
+
+To send an old address to a page instead, see
+[Keep old addresses working](#old-addresses).
+
 ## Journal sites {% include since.html v="0.33.0" %} {#journal-sites}
 
 When the home page uses the **Journal** theme, its own or inherited, the
