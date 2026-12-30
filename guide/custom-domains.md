@@ -904,164 +904,51 @@ changes when you update it, or right away when it's kept up to date. After
 you update Mahfouz, pages that already have a `date` show as out of date
 once, so that their dates reach the site.
 
-## Custom themes {% include since.html v="0.33.0" %} {#custom-themes}
+## <a id="make-a-theme"></a><a id="the-accent-and-the-logo"></a>Custom themes {% include since.html v="0.33.0" %} {#custom-themes}
 
-On Pro and Max, a site can use a theme of your own: your CSS, an accent
-colour and a logo, on top of one of the built-in
-[themes](/guide/publishing/#themes) (its base). Custom themes show only on
-sites, at their free address or your own domain {% include since.html v="0.35.0" %}. Anywhere else, including
-the same page at its own mahfouz.page link, a
-page with a custom theme looks like its base. A site on the Free plan looks
-like the base too, and gets its custom theme back when you upgrade, without
-publishing again. See [Plans & billing](/guide/plan/).
+On Pro and Max, a site can use a [theme of your own](/guide/themes/#make):
+your color, logo, fonts and CSS, on top of one of the built-in themes. The same
+theme also styles your slides, PDFs and Word files {% include since.html v="0.36.0" %}.
 
-### Make a theme
+1. Make the theme in **Vault Settings → Themes**. See
+   [Make your own theme](/guide/themes/#make).
+2. Choose it in **Site settings → Theme** {% include since.html v="0.35.0" %}. Every page that
+   [inherits](/guide/publishing/#inherit) its theme gets it too.
 
-1. Open **Vault Settings → Themes** (called **Publishing** before 0.35.0
-   {% include since.html v="0.35.0" %}), and under **Custom themes** click
-   **New theme…**.
-2. Give it a name, and choose the built-in theme it's **Based on**.
-3. Optionally choose an **Accent** colour, a **Logo**,
-   [**Fonts**](#theme-fonts) {% include since.html v="0.33.0" %} and your
-   **CSS** (below).
-4. Click **Save**.
+What to know on a site:
 
-The theme then appears after the built-in themes wherever you choose one: in
-the publish dialog, **Page settings**, **Site settings** and **Default page
-theme**. Its card says **Based on Docs** (or its base) and **On sites** {% include since.html v="0.35.0" %}. Choose it
-in **Site settings → Theme** {% include since.html v="0.35.0" %}, and every page that
-[inherits](/guide/publishing/#inherit) its theme gets it too. It can also be
-the vault's default.
-
-**Edit…** next to a theme changes it. Pages that use it and are kept up to
-date are updated at once; other pages that use it show as out of date.
-
-### The accent and the logo
-
-- **Accent**: a hex colour, such as `#2563eb`, for links and buttons. It's
-  used only where it's readable: on a theme with light and dark versions,
-  it's left out of the version it doesn't contrast with, and the dialog
-  says so. A page with its own background or text colour doesn't use it.
-- **Logo**: a PNG, JPEG, GIF, WebP or SVG image of up to 256 KB, shown
-  before the site's title in the header. It must be in the vault's
-  `files/` folder. **Upload…** copies an image there when you save.
-- **Dark logo** {% include since.html v="0.35.0" %}: a second logo for dark pages, so a
-  dark logo doesn't disappear on a dark header. Add a `logo_dark` row to the
-  [theme's file](#how-a-theme-is-stored), under `logo`. It follows the same
-  rules, and is used only beside a logo. Docs and Journal pages show the one
-  that matches the reader's setting, and Mono pages the dark one.
+- **Sites only**, at their free address or your own domain {% include since.html v="0.35.0" %}.
+  Anywhere else, including the same page at its own mahfouz.page link, a page
+  looks like the built-in theme yours is based on. A site on the Free plan does too, and gets your theme back when you upgrade, without
+  publishing again. See [Plans & billing](/guide/plan/).
+- **The theme's header, footer and page setup aren't used** {% include since.html v="0.36.0" %}. They're for
+  slides and files. A site has its own [menu and footer](#site-settings).
+- **The logo** shows before the site's title. With a
+  [dark logo](/guide/themes/#brand), Docs and Journal pages show the one that
+  matches the reader's setting, and Mono pages the dark one.
+- **A page's own colors and font win** over the theme. A page with its own
+  background or text color doesn't use the theme's primary color.
+- **What's sent when you publish**: the theme's CSS, logos and font files. The
+  publish dialog lists them. If the CSS can't be used, the page is published
+  with the built-in theme, and a notification says why.
 
 ### Fonts {% include since.html v="0.33.0" %} {#theme-fonts}
 
-Under **Fonts**, a theme can set three fonts:
+A site can use the theme's [fonts](/guide/themes/#brand). **Google Fonts load
+from Google**: when someone opens your site, their browser fetches the font
+from Google's servers, so Google sees their IP address. To avoid that, use a
+`.woff2` file from your vault.
 
-- **Body**: the font of the page's text.
-- **Headings**: the font of its headings. Left empty, headings use the body
-  font.
-- **Code**: the font of code. Left empty, code keeps the base theme's
-  monospace font.
+### <a id="the-css"></a><a id="delete-a-theme"></a>CSS and the theme's file {% include since.html v="0.36.0" %} {#how-a-theme-is-stored}
 
-Each is either the name of a [Google Fonts](https://fonts.google.com)
-family, such as `Inter`, or a `.woff2` font file of up to 1 MB in the
-vault's `files/` folder, such as `/files/brand.woff2`. **Choose file…**
-picks a font file and copies it into `files/` when you save the theme.
+The names your CSS can use for the site's header, menu, sidebar and footer are
+in [Advanced: CSS](/guide/themes/#css). Rules for `prefers-color-scheme` follow
+the reader's choice of [Light or Dark](#theme-switch) too. To style a hero, cards
+and the other page sections, see [Page sections](/guide/page-sections/#style).
 
-- **Only `.woff2` files.** Convert a `.ttf` or `.otf` font to `.woff2`
-  first. A variable font works across all its weights.
-- **Sites only.** Like the rest of the theme, the fonts show only
-  on a site, on a plan that has custom themes. Anywhere else
-  the page uses its base theme's fonts.
-- **A note's own font wins.** A note with its own **Font** keeps it, over
-  the theme's body font.
-
-**Google Fonts load from Google.** When someone opens your site, their
-browser fetches a Google font from Google's servers, so Google sees their IP
-address. To keep your readers' browsers from contacting Google, use a
-`.woff2` file from your vault instead. The dialog and the publish dialog say
-when a theme uses a Google font.
-
-The theme's CSS can use the fonts too: `var(--font)` is the body font,
-`var(--heading-font)` the headings' and `var(--mono)` the code font. The
-font faces themselves are named `mf-body`, `mf-heading` and `mf-code`.
-
-To style a hero, cards and the other page sections, see
-[Style sections with a custom theme](/guide/page-sections/#style). {% include since.html v="0.35.0" %}
-
-### The CSS
-
-The CSS changes how the site's pages look. You can style anything on the
-page, including the header (`.site-header`), the navigation and the text
-(`article`). A few rules keep pages safe:
-
-- **No images or other files.** `url()`, quoted strings, `@import`,
-  `@font-face` and every other at-rule are refused. The only image a theme
-  can have is its logo, and its only fonts are its
-  [Fonts](#theme-fonts) {% include since.html v="0.33.0" %}.
-- **`@media` works**, for example to change the layout on narrow screens.
-  Rules for `prefers-color-scheme` follow the reader's choice of
-  [Light or Dark](#theme-switch) too {% include since.html v="0.35.0" %}.
-- **An image with a dark version** is an `img` inside a `picture`, so write
-  `p img` rather than `p > img` to style both {% include since.html v="0.35.0" %}.
-- **No `!important`.** A note's own colours and font still win over the
-  theme.
-- **Scoped to the page.** Every rule applies inside the page only. `html`,
-  `:root` and `body` still work.
-
-The dialog checks the CSS when you leave the field, and says what it can't
-take. A page whose CSS is refused is published with its base theme, and a
-notification says why.
-
-### How a theme is stored
-
-Each theme is a file in the vault, `.config/themes/<name>.md`, so it
-travels with the vault and everyone with the vault can use it. The file
-holds the theme's name as a heading, a table with its base, accent and
-logo, and its CSS. For example, `.config/themes/acme.md`:
-
-````markdown
-# Acme
-
-| Field | Value |
-|---|---|
-| based_on | docs |
-| accent | #2563eb |
-| logo | /files/acme-logo.svg |
-| logo_dark | /files/acme-logo-dark.svg |
-| font | /files/acme-sans.woff2 |
-| heading_font | Fraunces |
-| code_font | /files/acme-mono.woff2 |
-
-```css
-.site-header { border-bottom: 2px solid #2563eb; }
-
-@media (max-width: 40rem) {
-  .site-brand { font-size: 1rem; }
-}
-```
-````
-
-`based_on` is required; `accent`, `logo` and `logo_dark` {% include since.html v="0.35.0" %} are optional. So are `font`,
-`heading_font` and `code_font` {% include since.html v="0.33.0" %}, the
-theme's [fonts](#theme-fonts): a Google Fonts name or a `/files/` path to a
-`.woff2` file. The file's name is
-the theme's id, and it doesn't change when you rename the theme. A note that
-uses the theme has `theme: custom:acme`. If a file can't be read as a
-theme, Vault Settings lists it with the reason and a **Delete** button.
-
-When you publish a page with a custom theme, its CSS and logo are sent with
-it, and the publish dialog lists them. So are its font files
-{% include since.html v="0.33.0" %}; a Google font isn't sent, and the
-dialog says which part of the page uses one. Nothing else in `.config/` is sent.
-
-### Delete a theme
-
-Click **Delete…** next to the theme. Mahfouz says which notes use it, and
-whether it's the vault's default:
-
-- **Delete** leaves those pages to [inherit](/guide/publishing/#inherit)
-  their theme.
-- **Switch them to Docs** (or whichever theme it was based on) sets them,
-  and the vault's default if it used the theme, to its base.
+A theme is a file in your vault. See
+[The theme's file](/guide/themes/#file) and
+[Delete a theme](/guide/themes/#delete).
 
 ## What happens to mahfouz.page links {#what-happens-to-pmahfouzapp-links}
 

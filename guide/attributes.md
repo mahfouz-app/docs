@@ -113,10 +113,22 @@ option or **Clear**.
 
 - **Render external images**: a switch; see
   [Media](/guide/media/).
-- **Orientation**: Landscape / Portrait segmented control for PDF export
+- **Orientation**: Landscape / Portrait segmented control for PDF, Word {% include since.html v="0.36.0" %} and PowerPoint exports
   (same as the toolbar button). Picking either writes the key. The Export
   dialog asks again on every export, starting on the note's Orientation,
-  or Portrait when it has none. {% include since.html v="0.33.0" %}
+  or Portrait when it has none. {% include since.html v="0.33.0" %} In Word and
+  PDF, a note without one takes its [theme's](/guide/themes/#page-setup). {% include since.html v="0.36.0" %}
+- `theme`, `layout`, `header` and `footer` say how the note looks on its page,
+  its slides, in a PDF and in Word: {% include since.html v="0.36.0" %}
+  - `theme` is the note's [theme](/guide/themes/), such as `docs`. The
+    toolbar's **Theme** menu sets it.
+  - `layout` is the [layout](/guide/layouts/) of the note's first part, such as
+    `cover`. The toolbar's **Layout** menu sets it. A value from another tool,
+    such as `post`, is left alone.
+  - `header` and `footer` take the place of the theme's in slides, a PDF and a
+    Word document. `none` leaves it out. They can hold
+    [fields](/guide/fields/), or just a link to a note, such as
+    `[[Letterhead]]`, to use that note's text.
 - **Font**: the same dropdown as [Settings → Editor → Font](/guide/settings/#font),
   starting with **Default (Serif)**, the vault's font, then the styles and,
   in Mahfouz for Mac, your installed fonts. A note's font overrides the

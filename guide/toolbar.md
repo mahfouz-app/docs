@@ -50,14 +50,18 @@ Left to right:
     Mac, your **Installed fonts** with a search box. The button names the
     choice ("Font: Charter"), and with an installed font the fallback style
     is in the menu's footer. {% include since.html v="0.33.0" %}
-  - **Color** dropdown: Text / Background / Highlight tabs. Each has a
+  - **Color** dropdown (a droplet {% include since.html v="0.36.0" %}): Text / Background / Highlight tabs. Each has a
     100-swatch grayscale + hue grid, a native "Custom…" color picker and
     "Reset to default." Like Font, these are whole-note settings stored as
     note attributes, not formatting for the selected text.
-  - **Page orientation**: switches a slides PDF export between Landscape
-    and Portrait
-  - **Slides template** menu, once the vault has a template: picks the
-    note's [slides template](/guide/slides/)
+  - **Page orientation**: switches the note between Landscape and Portrait,
+    for a PDF, a Word document {% include since.html v="0.36.0" %} and PowerPoint
+  - **Theme** menu (a palette): picks the note's [theme](/guide/themes/) for
+    its page, slides, PDF and Word document. The button shows the theme's
+    name. **Vault default** follows the vault's theme, and **Edit themes…**
+    opens Vault Settings → **Themes** {% include since.html v="0.36.0" %}
+  - **Layout** menu (a small picture of the layout): picks the
+    [layout](/guide/layouts/) of the part of the note the cursor is in {% include since.html v="0.36.0" %}
 - **Plugins**: the buttons your enabled plugins add, such as draw.io's
   **New diagram**, Mermaid's **Insert diagram** or Slidev's **Present**.
   It shows only when a plugin adds one. {% include since.html v="0.34.0" %}

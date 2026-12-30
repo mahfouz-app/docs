@@ -185,12 +185,15 @@ it, put a line of text between the title and the hero. A label above the title, 
 between it and the hero, does the same, so put labels above the headings that
 come after the hero.
 
+A part of the note with a [layout](/guide/layouts/) is a band of its own. The
+first part stays the hero, whatever layout it has. {% include since.html v="0.36.0" %}
+
 On a [site](/guide/custom-domains/) with a sidebar, the bands fill
 the column beside it.
 
 ## Style sections with a custom theme {% include since.html v="0.35.0" %} {#style}
 
-A [custom theme](/guide/custom-domains/#custom-themes)'s CSS can use these
+A [custom theme](/guide/themes/#css)'s CSS can use these
 classes:
 
 | Class | What it is |
@@ -206,6 +209,16 @@ classes:
 | `.mf-buttons` | A row of buttons |
 | `.mf-heading-label` | A label above a heading |
 | `.mf-band`, `.mf-band-alt` | A landing page's band, and a shaded one |
+
+Shorter names work too, beside the ones above: {% include since.html v="0.36.0" %}
+
+| Class | What it is |
+|---|---|
+| `.hero` | The hero |
+| `.card`, `.card-title` | One card and its title |
+| `.btn` | One button |
+| `.cover`, `.statement` | A part with the Cover or Statement [layout](/guide/layouts/) |
+| `.row`, `.col` | A part with columns, and one column |
 
 On a landing page the title is inside the hero, so a rule for
 `article > h1` doesn't reach it. Use `.mf-hero h1` as well.

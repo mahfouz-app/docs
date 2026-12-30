@@ -6,11 +6,12 @@ permalink: /guide/kitchen-sink/
 ---
 A sample vault that uses every Markdown feature Mahfouz supports: text
 formatting, lists and tasks, callouts, code, math, tables, media, diagrams and an Excalidraw drawing {% include since.html v="0.21.0" %},
-track changes and comments, people, slides, a database, a form {% include since.html v="0.32.0" %}, a day's tasks, a tag to rename and what a click does in Preview.
+track changes and comments, people, slides, [page layouts](/guide/layouts/) and a [theme](/guide/themes/) {% include since.html v="0.36.0" %}, a database, a form {% include since.html v="0.32.0" %}, a day's tasks, a tag to rename and what a click does in Preview.
 
 To open it, copy the `_includes/kitchen-sink/` folder from the
 [docs repository](https://github.com/mahfouz-app/docs) into an empty folder
-and open that folder as a vault. The sample image is in its `files/` folder.
+and open that folder as a vault. The sample images and the theme's
+logo are in its `files/` folder.
 Below is each note's source.
 
 ## The kitchen sink note
@@ -188,6 +189,136 @@ published. Its files are `files/sample.jpg` and `files/sample-dark.jpg`.
 
 ````markdown
 {% include kitchen-sink/kitchen_sink/guide_formatting.md %}
+````
+
+## A theme: Analytical Engine {% include since.html v="0.36.0" %}
+
+A theme with a header, a footer, page setup, a first page and a slides design. The Layouts and Sample deck notes use it. Its header is the Letterhead note, and its logo is `files/engine-logo.svg`.
+
+`.config/themes/analytical-engine.md`
+
+````markdown
+# Analytical Engine
+
+One theme for this vault's pages, slides, Word documents and PDFs.
+
+## General
+
+| Field | Value |
+| --- | --- |
+| based_on | docs |
+| accent | #9a3412 |
+| logo | /files/engine-logo.svg |
+| font | Inter |
+| heading_font | Fraunces |
+| logo_position | top-right |
+| paper | a4 |
+| orientation | portrait |
+| margins | 2.5 2 2.5 2 cm |
+| gutter | 0.5 cm |
+
+## Header
+
+```md
+[[Letterhead]]
+```
+
+## Footer
+
+### Left
+
+```md
+Printed {today}
+```
+
+### Middle
+
+```md
+**{title}**
+```
+
+### Right
+
+```md
+{page} of {total}
+```
+
+## First page
+
+| Field | Value |
+| --- | --- |
+| background | #9a3412 |
+| header_footer | none |
+
+## Custom
+
+### CSS
+
+```css
+h1 { letter-spacing: -0.02em; }
+
+.page .card { border-radius: 4px; }
+```
+
+## Formats
+
+### Slides
+
+| Field | Value |
+| --- | --- |
+| background | #fff7ed |
+
+#### quote
+
+| Field | Value |
+| --- | --- |
+| background | #431407 |
+
+#### three-cols
+
+| Field | Value |
+| --- | --- |
+| background | #ffffff |
+````
+
+## A note used as a header: Letterhead {% include since.html v="0.36.0" %}
+
+The theme above and the Picture beside text note name it as their header. Its title is left out there.
+
+`kitchen_sink/letterhead.md`
+
+````markdown
+{% include kitchen-sink/kitchen_sink/letterhead.md %}
+````
+
+## Every page layout: Layouts {% include since.html v="0.36.0" %}
+
+One part for each layout, then the cases that are easy to get wrong: code in a column, an empty column, an image layout with no image, and rules and settings that aren't a layout.
+
+`kitchen_sink/layouts.md`
+
+````markdown
+{% include kitchen-sink/kitchen_sink/layouts.md %}
+````
+
+## A layout from the note's attributes: Picture beside text {% include since.html v="0.36.0" %}
+
+The first part's layout and picture are attributes of the note, and so are its own header and footer.
+
+`kitchen_sink/picture_beside_text.md`
+
+````markdown
+{% include kitchen-sink/kitchen_sink/picture_beside_text.md %}
+````
+
+## A `layout` from another tool: Post from a blog {% include since.html v="0.36.0" %}
+
+`layout: post` stays as it is and changes nothing.
+
+`kitchen_sink/post_from_a_blog.md`
+
+````markdown
+{% include kitchen-sink/kitchen_sink/post_from_a_blog.md %}
 ````
 
 ## A deck: Sample deck

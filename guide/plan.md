@@ -22,7 +22,7 @@ free address or your own domain {% include since.html v="0.35.0" %}. The paid pl
 | Pages published or updated in an hour {% include since.html v="0.35.0" %} | 50 | 500 | 1,000 |
 | "Published with Mahfouz" on [published pages](/guide/publishing/#the-pages-footer) | Shown | Hidden | Hidden |
 | [Leave out **Report this page**](/guide/custom-domains/#site-links) on sites {% include since.html v="0.35.0" %} | — | Yes | Yes |
-| [Custom themes](/guide/custom-domains/#custom-themes) on sites {% include since.html v="0.33.0" %} | — | Yes | Yes |
+| [Your own themes](/guide/themes/) on sites {% include since.html v="0.33.0" %} | — | Yes | Yes |
 | [Workflows](/guide/workflows/) {% include since.html v="0.32.0" %} | — | Yes | Yes |
 | [Members-only pages](/guide/publishing/#members) {% include since.html v="0.33.0" %} | — | Yes | Yes |
 | Support | Community | Email | Priority |

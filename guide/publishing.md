@@ -48,7 +48,7 @@ online** line sums up what is sent with it. Click it to see the files:
 - **Site icon to upload**: the image the note names as its
   [site's icon](/guide/custom-domains/#site-icon), when it has one. {% include since.html v="0.35.0" %}
 - **Theme files to upload**: the CSS, fonts and logos of a
-  [custom theme](/guide/custom-domains/#custom-themes), when the page uses
+  [theme of your own](/guide/themes/), when the page uses
   one. {% include since.html v="0.33.0" %} Nothing else of your vault's
   settings (`.config/`) is ever sent.
 
@@ -479,26 +479,24 @@ time you publish or update it.
 
 ### Themes
 
-A page has one of five themes:
+A page's [theme](/guide/themes/) {% include since.html v="0.36.0" %} is its look. It's the note's theme, so its
+slides, PDF and Word file use it too. The five built-in ones are:
 
 - **Default**: the look described above.
-- **Essay**: for long reading. Larger serif text in a narrower column, a
-  centred title, small-caps section headings and quieter quotes. {% include since.html v="0.12.0" %}
+- **Essay**: for long reading, with larger serif text in a narrower column.
 - **Docs**: for documentation. On a [site](/guide/custom-domains/),
-  the site's pages are listed in a sidebar. {% include since.html v="0.33.0" %}
+  the site's pages are listed in a sidebar.
 - **Journal**: for a blog. On a site, the home page lists
-  its posts by date (see [Journal sites](/guide/custom-domains/#journal-sites)). {% include since.html v="0.33.0" %}
-- **Mono**: monospace text on a dark background. {% include since.html v="0.33.0" %}
+  its posts by date (see [Journal sites](/guide/custom-domains/#journal-sites)).
+- **Mono**: monospace text on a dark background.
 
-Choose the theme in the publish dialog or in **Page settings**. For a whole
-site, choose it in [Site settings](/guide/custom-domains/#site-theme) {% include since.html v="0.35.0" %}.
-Each theme
-is a card in a gallery, with a small preview and a line about what it's
-for. {% include since.html v="0.33.0" %} The theme is stored as the note's `theme` attribute
-(`theme: essay`), so you can also set it in the Attributes panel. {% include since.html v="0.35.0" %} The
-note's own colours and font still apply on top of any theme.
+Choose one in the publish dialog, in **Page settings** or from the note's
+toolbar {% include since.html v="0.36.0" %}. For a whole site, choose it in
+[Site settings](/guide/custom-domains/#site-theme). The note's own colors and
+font still apply on top.
 
-The attribute was `page_theme` before. Mahfouz renames it in your notes, in
+It's stored as the note's `theme` attribute, such as `theme: essay`.
+{% include since.html v="0.35.0" %} The attribute was `page_theme` before. Mahfouz renames it in your notes, in
 one commit, the first time it syncs each vault. The pages using it then show
 as out of date until you update them, and pages kept up to date update
 themselves. A note that already has a `theme` of its own for another tool
@@ -507,31 +505,29 @@ page inherits its theme until you choose one. {% include since.html v="0.35.0" %
 
 #### Inherit {% include since.html v="0.33.0" %} {#inherit}
 
-The gallery's first card, **Inherit**, gives the page no theme of its own.
-It takes the theme of the nearest published note above it that has one,
-so a parent's theme reaches all its child pages. When no published note
-above it has a theme, it takes the vault's default (below). The card says
-where the theme comes from, such as **Docs, from "Handbook"** or **Essay,
-the vault's default**.
+**Inherit**, the first card, gives the page no theme of its own. The page uses
+the theme of the nearest published note above it that has one, so a parent's
+theme reaches all its child pages. With none above it, it uses the vault's
+default. The card says where the theme comes from, such as **Docs, from
+"Handbook"** or **Essay, the vault's default**.
 
-Inherit is what a note without a `theme` attribute gets: choosing it
-removes the attribute. When you change the theme of a parent page, the
-pages that inherit it change with it, without being updated.
+When you change the theme of a parent page, the pages that inherit it change
+with it, without being updated. On the toolbar, the same choice is called
+**Vault default** {% include since.html v="0.36.0" %}.
 
 #### The vault's default theme {% include since.html v="0.33.0" %} {#default-theme}
 
-In **Vault Settings → Themes** (called **Publishing** before 0.35.0 {% include since.html v="0.35.0" %}),
-**Default page theme** is the theme for pages that have no theme of their own and none above them. Pages kept up to date
-get the new theme at once. Other pages that use it show as out of date
-until you update them. The default is stored in the vault's
-`.config/settings.md` as `theme`, so everyone with the vault gets
-the same one.
+The default is for pages with no theme of their own and none above them. Choose
+it in **Vault Settings → Themes**: click **⋯** on a theme and choose **Use as
+default** {% include since.html v="0.36.0" %}. See [The vault's default](/guide/themes/#default-theme).
 
 #### Custom themes {% include since.html v="0.33.0" %} {#custom-themes}
 
-On a paid plan, a [site](/guide/custom-domains/) can also use a theme of your own:
-your CSS, colour and logo on top of one of the five themes above. See
-[Custom themes](/guide/custom-domains/#custom-themes).
+You can [make a theme of your own](/guide/themes/#make), with your logo, color,
+fonts and CSS. Pages show it on a
+[site](/guide/custom-domains/), on a paid plan. Anywhere else
+they look like the built-in theme it's based on. See
+[Custom themes on a site](/guide/custom-domains/#custom-themes).
 
 ### Diagrams {#diagrams}
 

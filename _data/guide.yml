@@ -59,6 +59,9 @@
     - slug: page-sections
       title: "Page sections & landing pages"
       description: "Lay out a published page with a hero, figures, cards, a timeline, tags and buttons, all written in Markdown."
+    - slug: layouts
+      title: "Page layouts"
+      description: "Put text in columns, a picture beside it, or a cover at the top: one layout for each part of a note, on its page, its slides, in a PDF and in Word."
     - slug: media
       title: "Images & attachments"
       description: "Add images, video, audio and other files to notes, and how Mahfouz stores them."
@@ -79,7 +82,10 @@
       description: "Suggest edits instead of making them, then accept or reject each one."
     - slug: slides
       title: "Presenting notes as slides"
-      description: "Present a note as a slide deck and style it with slides templates."
+      description: "Present a note as a slide deck, with your theme, its child notes and the layout you choose for each slide."
+    - slug: themes
+      title: "Themes"
+      description: "Give your published pages, slides, PDFs and Word files one look: colors, logo, fonts, a header and footer, and page setup."
     - slug: publishing
       title: "Publishing notes to the web"
       description: "Publish a note as a page anyone with the link can read, or only your organization's members, keep it up to date, and unpublish it."

@@ -25,7 +25,9 @@ renders specially:
 | `> ` at line start | Blockquote |
 | `> [!NOTE]` as a quote's first line (also `TIP`, `IMPORTANT`, `WARNING`, `CAUTION`) | Callout (see [Callouts](#callouts)) |
 | `> [!HERO]` as a quote's first line (also `STATS`, `CARDS`, `TIMELINE`, `TAGS`, `BUTTONS`, `LABEL`) | Page section (see [Page sections](/guide/page-sections/)) {% include since.html v="0.35.0" %} |
-| `---` on its own line | Horizontal rule **and** a page/slide break (see [Presenting](/guide/slides/)) |
+| `---` on its own line | Horizontal rule **and** a page/slide break (see [Presenting](/guide/slides/)). It starts a new part, which can have its own [layout](/guide/layouts/) {% include since.html v="0.36.0" %} |
+| `layout: cover` between two `---` lines | The layout of the part that starts there (see [Page layouts](/guide/layouts/#file)) {% include since.html v="0.36.0" %} |
+| `::left::`, `::middle::`, `::right::` alone on a line | Where a column starts, in a part with columns (see [Columns](/guide/layouts/#columns)) {% include since.html v="0.36.0" %} |
 | <code>&#96;&#96;&#96;</code> fenced block | Code block, syntax highlighted (see [Code blocks](#code-blocks)) |
 | `$x^2$`, `$$…$$` | Math, inline or on its own lines (see [Math](#math)) |
 | `[TOC]` on its own line | Numbered table of contents (see [Table of contents](#table-of-contents)) |

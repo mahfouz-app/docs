@@ -26,10 +26,12 @@ the app.
   [code blocks](/guide/markdown/#code-blocks),
   [callouts](/guide/markdown/#callouts) and the
   [table of contents](/guide/markdown/#table-of-contents).
+- [Layouts](/guide/layouts/): columns, covers and statements. {% include since.html v="0.36.0" %}
 
 Some things it doesn't show:
 
 - **Images** show as a placeholder with the file name.
+- **The note's [theme](/guide/themes/)** isn't used. {% include since.html v="0.36.0" %}
 - **Diagrams** and **database views** show as placeholders.
 - **Links** aren't clickable.
 - **Task dates and assignees** appear as written, not as chips.

@@ -26,7 +26,7 @@ Settings fills the window. Its pages are in the sidebar, in four groups:
 - **Back to notes**, or <kbd>Esc</kbd>, closes Settings.
 - **Vaults** lists your vaults; search them by name, and click one to open
   its own settings. They take the sidebar's place: **Vault** (Storage,
-  Collaborators), **Writing** (Notes, Templates, Fields, Dictionary, Slides),
+  Collaborators), **Writing** (Notes, Templates, Fields, Dictionary),
   **Organize** (Attributes, Workflows) and **Publishing** (Sites, Themes).
   **All settings** goes back. The guide calls these pages **Vault Settings**.
 - **On a phone**, Settings opens on the list of pages, and each page opens
@@ -55,7 +55,8 @@ Sans-serif and Monospace. In Mahfouz for Mac it also lists your
 **Installed fonts**, each shown in its own face, with a search box at the
 top. A line of sample text under the field shows the font you chose. The
 font is used in the editor and in Word and PDF exports; a note's own Font
-attribute wins.
+attribute wins. In exports, so do the fonts of the note's
+[theme](/guide/themes/#brand) {% include since.html v="0.36.0" %}.
 
 When you pick an installed font, a fallback style appears under the field:
 **If Charter isn't installed, use** Serif, Sans-serif or Monospace. The
@@ -144,9 +145,10 @@ every page and site you have online, from all your vaults: see [Everything
 you've published](/guide/publishing/#published). A vault's own pages for
 publishing are **Vault Settings → Sites** {% include since.html v="0.35.0" %}, for its
 [sites](/guide/custom-domains/), and **Vault Settings → Themes** (called
-**Publishing** before 0.35.0 {% include since.html v="0.35.0" %}), for its [default page
-theme](/guide/publishing/#default-theme) and [custom
-themes](/guide/custom-domains/#custom-themes).
+**Publishing** before 0.35.0 {% include since.html v="0.35.0" %}), for its
+[themes](/guide/themes/) and its [default
+one](/guide/themes/#default-theme), which slides, PDFs and Word files use
+too {% include since.html v="0.36.0" %}.
 
 **Settings → Calendars** connects Google or Outlook calendars, chooses
 which calendars show in your daily notes, and opens the vault's meeting
@@ -201,8 +203,8 @@ note, use the web address: notes don't open `mahfouz://` links.
 
 A vault's own pages are `vault/` and the page's name: `vault/storage`,
 `vault/notes`, `vault/collaborators`, `vault/fields`, `vault/attributes`,
-`vault/templates`, `vault/workflows`, `vault/dictionary`, `vault/slides`,
-`vault/sites` and `vault/publishing` (Themes). They open the vault you're using, so the same link works
+`vault/templates`, `vault/workflows`, `vault/dictionary`,
+`vault/sites` and `vault/publishing` (Themes, which `vault/slides` opens too {% include since.html v="0.36.0" %}). They open the vault you're using, so the same link works
 for everyone.
 
 A link only opens the page; it never changes a setting. When the page isn't
