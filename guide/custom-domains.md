@@ -550,6 +550,39 @@ go online too, and the line beside **Save** says so.
 Before 0.35.0, these settings were in a **Site** section of the home page's
 **Page settings**.
 
+### Update every changed page at once {% include since.html v="0.36.0" %} {#update-pages}
+
+Editing a note doesn't change its page. When some of a site's notes have edits
+that aren't online, **Site settings → Pages** says how many. Click
+**Update pages…** to put them all online:
+
+1. Check the list. It names every page whose note changed since it was last
+   put online, whoever changed it.
+2. To publish a note that has no page yet, tick it under **Not published yet**.
+   It goes under its parent page, and the same people can read it. It isn't
+   kept updated unless you [turn that on](/guide/publishing/#keeping-the-page-up-to-date).
+3. Click **Update … pages**.
+
+Pages go up one at a time, as their notes were when you clicked. You can close
+Site settings meanwhile. If a page can't be updated, the rest go on, and Pages
+names it and says why:
+
+- **It changed on GitHub meanwhile**: a newer version of the note is already
+  online. Sync the vault, then click **Try again**.
+- **It isn't yours to update**: someone else published it, and you don't have
+  push access to its repository.
+- **It was edited meanwhile**: click **Try again** to see the list as it is
+  now. Nothing you haven't agreed to goes online.
+
+**After replacing an image under the same name**, also tick
+**Update the other … pages too**. Mahfouz can't see that change by itself. The
+same goes for a page that shows a [database's](/guide/databases/) rows.
+
+When a sync brings in other people's edits, or your own from another computer,
+to notes on your site, a notification says how many
+pages aren't up to date. Click **Update pages…** in it to go there. Edits
+you make on this computer don't raise it.
+
 ### Order and move pages {% include since.html v="0.35.0" %} {#pages}
 
 **Site settings → Pages** lists the site's pages as a tree, as your notes are
