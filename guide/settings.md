@@ -116,6 +116,11 @@ time you open Mahfouz. Choose **Monday**, **Sunday** or **Saturday** to
 override it. A Date attribute's field uses your system's or browser's own
 date picker, which doesn't follow this setting.
 
+**Commits** (Settings → General) {% include since.html v="0.36.0" %} sets the name and
+email your commits carry and, in the desktop app, the key they're signed
+with, for every vault on this device that doesn't set its own. See [Who
+commits are by, and signing them](/guide/git/#commit-author-and-signing).
+
 **Default Markdown app** (Settings → General, desktop app on macOS) makes
 Mahfouz the app that opens `.md` and `.markdown` files: see [Open Markdown
 files](/guide/vaults/#open-markdown-files).
