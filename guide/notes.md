@@ -404,8 +404,8 @@ its [published page](/guide/publishing/) looks in the default theme: always
 light, without the sidebars, toolbar or tabs. To make a PDF, use the
 dialog's own **Save as PDF**.
 
-**Print with children…** prints the note and every note under it, each on
-a new page. It's offered only for a note that has children, and has no
+**Print with children…** prints the note and every note under it, in the
+sidebar's order, each on a new page. It's offered only for a note that has children, and has no
 default shortcut.
 
 What a print keeps and leaves out:
@@ -416,6 +416,9 @@ What a print keeps and leaves out:
   instead.
 - Mermaid and draw.io diagrams as pictures, when the vault has that plugin
   on; otherwise as their code.
+- A note [shared with people](/guide/sharing/) never prints images from
+  the web, and prints its diagrams as code, since others may have written
+  them.
 - The note's own layout and heading numbers. Fold-outs print open.
 - Links to other notes, and `[[wikilinks]]`, print as plain text.
 - An open note prints what its editor shows, even before it's saved.
@@ -427,4 +430,5 @@ What a print keeps and leaves out:
 
 Encrypted notes can't be printed, and a printed note leaves out the
 encrypted notes under it. In the web app, <kbd>Cmd/Ctrl</kbd><kbd>P</kbd>
-prints the active note instead of the browser window.
+prints the active note instead of the browser window; in a tab that isn't
+a note, it opens the browser's own print dialog.
