@@ -24,13 +24,13 @@ There are two ways:
   the database the responses go to, or **New database…**. Mahfouz writes a
   form block with a Title question and a page text question.
 - **From the database.** In the database's tab, open the **Forms** menu
-  next to **Filter** and choose **New form for <database>…**, or choose
+  next to **Filter** and choose **New form for &lt;database&gt;…**, or choose
   **New form…** in the database's **⋯** menu. Tick the questions the form
   asks, then click **Create form**. To start, only Title and page text are
   ticked, so columns you use yourself, such as Status or Score, never go
   public unless you tick them.
 
-  Mahfouz creates a note named "<database> form" next to the database,
+  Mahfouz creates a note named "&lt;database&gt; form" next to the database,
   outside it, so the form note isn't read as one of the database's rows.
 
 In Preview, the form block shows as a card: the form's questions, the
@@ -171,7 +171,7 @@ notification when responses are added this way.
 
 Each response becomes a new row:
 
-- Its title is the Title question's answer, or "Response <date>" when the
+- Its title is the Title question's answer, or "Response &lt;date&gt;" when the
   form doesn't ask for one.
 - Each answer fills its column. Page text goes into the row's page under a
   heading.

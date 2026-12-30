@@ -21,3 +21,7 @@ bundle exec jekyll serve
 ```
 
 GitHub Pages builds the site with Jekyll. The pages in `guide/` use the `guide` layout.
+
+## Moving to Mahfouz
+
+mahfouz.app will be published with Mahfouz itself, from notes in the private KB vault. Until it moves, this repository stays the source: edit the pages here as usual. `bin/convert-site` turns them into those notes and can be run again at any time; its first lines say how. It's deleted with the Jekyll sources after the move.

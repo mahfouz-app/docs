@@ -869,7 +869,7 @@ Maintenance and reliability improvements.
 * macOS: the app icon has a rounded-square background and fits the icon grid
 * Agent chat: the running conversation can't be deleted
 * draw.io: blocks in files with Windows line endings are edited correctly
-* Wikilink [[ ]] brackets are hidden in Preview
+* Wikilink `[[ ]]` brackets are hidden in Preview
 * Agent chat: history popover placement and scrolling; no switching or deleting mid-turn
 * The editor toolbar spans the right sidebar
 * The per-note font picker is inline at half size
