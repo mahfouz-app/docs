@@ -138,6 +138,18 @@ Removing a vault discards the edits waiting in it. The removal question says how
 - **This vault uses Git LFS, which isn't installed**: install Git LFS or turn on the Git LFS plugin.
 - **Git isn't installed**: **Install git** on desktop, or see [Git & sync](/guide/git/#git).
 
+### This vault's own git settings change how or where it connects {% include since.html v="0.36.0" %} {#vault-network-settings}
+
+Desktop only. The vault's own git settings (its `.git/config`, or a file that one uses) set a proxy, change which certificates are trusted, or send the remote's address elsewhere. Mahfouz doesn't know who wrote them. If someone gave you the folder, they could use these settings to read your git sign-in, so Mahfouz won't sync the vault. The notice names the settings, such as `http.proxy`, `http.sslVerify` or `url.….insteadOf`. Your notes are still saved and committed on this device.
+
+- **If you didn't set them**, remove each one from the vault's `.git/config`, or run `git config --local --unset-all <setting>` in the vault's folder, then **Retry**.
+- **If you set a proxy or a certificate yourself**, for your company's network for example, put it in your own git settings, which Mahfouz still uses. Name the server it's for, so it applies nowhere else: `git config --global http.https://git.example.com/.proxy <proxy>`. Then remove it from the vault and **Retry**. Only do this for a value you know is yours.
+- **If `http.sslVerify` turns off certificate checks**, don't copy it. Add your server's certificate with `http.https://git.example.com/.sslCAInfo` instead.
+
+Settings that only tune a transfer, such as `http.postBuffer`, can stay in the vault.
+
+If the vault uses [Git LFS](/guide/git/#git-lfs-for-large-media), files restored or updated while the settings are there may hold a few lines of text in place of their content. Once the settings are gone, run `git lfs pull` in the vault's folder to bring the content back.
+
 ### Git stopped with an error
 
 Mahfouz didn't recognise the problem. On desktop, **Show details** has git's own message.
