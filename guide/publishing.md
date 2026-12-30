@@ -468,6 +468,9 @@ apply to the page:
 - **Heading numbers**. A note with
   [numbered headings](/guide/markdown/#heading-numbers) shows them on its
   page too. {% include since.html v="0.14.0" %}
+- **Wide tables**. A table of four or more columns scrolls sideways when it
+  doesn't fit, on a phone for example.
+  {% include since.html v="0.36.0" %}
 
 If you set only a dark background, or only a light text colour, the rest
 of the page's colours (the text or background you didn't set, highlights,
@@ -598,7 +601,10 @@ Changing either attribute marks the page out of date.
 Every page is also available as Markdown at its address followed by `.md`,
 for example `https://mahfouz.page/trip-notes-ab3de7fgh2.md`. Its images
 point at the published copies. A published database's row titles
-are plain text there. {% include since.html v="0.33.0" %}
+are plain text there. {% include since.html v="0.33.0" %} So is any link the
+page shows as plain text, such as one to a note you haven't published, and the
+Markdown doesn't say where in your vault it led.
+{% include since.html v="0.36.0" %}
 
 ### The PDF version {% include since.html v="0.36.0" %} {#the-pdf-version}
 
