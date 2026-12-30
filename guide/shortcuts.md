@@ -50,6 +50,8 @@ Remappable app shortcuts (`.config/settings.md`, `## Shortcuts` table).
 | None | Find the notes that mention the person at the cursor: opens the [Search tab](/guide/links/#search) on `person:handle` for the @mention the cursor is on (no default key; action "Find mentions of person", row `find_mentions`) {% include since.html v="0.13.0" %} |
 | None | Copy a [link to the heading](/guide/links/#link-to-a-heading) the cursor is on (no default key; action "Copy link to heading", row `copy_heading_link`) {% include since.html v="0.14.0" %} |
 | None | Copy the active note's [permalink](/guide/permalinks/) (no default key; action "Copy permalink", row `copy_permalink`) {% include since.html v="0.16.0" %} |
+| <kbd>Mod</kbd><kbd>P</kbd> | [Print the active note](/guide/notes/#printing) (row `print_note`) {% include since.html v="0.36.0" %} |
+| None | Print the active note and its children (no default key; row `print_note_with_children`) {% include since.html v="0.36.0" %} |
 | None | [Share the active note](/guide/toolbar/#the-bottom-bar) through the system share sheet (no default key; row `share_note`; in the macOS app and in browsers that can share) |
 | <kbd>Mod</kbd><kbd>Shift</kbd><kbd>R</kbd> | Reveal the active note in Finder / File Explorer (row `reveal_in_file_manager`) |
 | <kbd>Mod</kbd><kbd>Shift</kbd><kbd>P</kbd> | Switch the active note between Source and Preview (row `toggle_source_preview`) {% include since.html v="0.20.0" %} |
@@ -137,8 +139,8 @@ shortcut:
 - **File**: new notes (sibling, child, parent level), **New Folder**,
   **New Database**, Open Markdown File… {% include since.html v="0.30.0" %},
   Add Vault {% include since.html v="0.22.0" %}, Save, Import
-  {% include since.html v="0.16.0" %}, Export, Share (macOS only), Close
-  Tab.
+  {% include since.html v="0.16.0" %}, Export, Print and Print with
+  Children {% include since.html v="0.36.0" %}, Close Tab.
 - **Edit**: the usual editing commands, Find and Replace, Find Selection,
   Find in All Notes {% include since.html v="0.13.0" %}, Command Palette.
 - **Note**: acts on the note in the active tab. It has Pin {% include since.html v="0.34.0" %}, Auto-commit,

@@ -393,3 +393,42 @@ What it leaves out or changes:
 
 The page is US Letter. Encrypted notes can't be exported, and export is
 desktop only.
+
+## Printing {% include since.html v="0.36.0" %} {#printing}
+
+**File → Print…** (or <kbd>Cmd/Ctrl</kbd><kbd>P</kbd>), a note's ⋯ menu →
+**Print…**, or **Print the active note** in the
+[command palette](/guide/command-palette/)
+opens the system print dialog for the active note. The note prints the way
+its [published page](/guide/publishing/) looks in the default theme: always
+light, without the sidebars, toolbar or tabs. To make a PDF, use the
+dialog's own **Save as PDF**.
+
+**Print with children…** prints the note and every note under it, in the
+sidebar's order, each on a new page. It's offered only for a note that has children, and has no
+default shortcut.
+
+What a print keeps and leaves out:
+
+- Images from your vault, math, and code with its colours. An image from
+  the web prints when **Render external images in this note** is on (see
+  [Attributes](/guide/attributes/)); otherwise its description prints
+  instead.
+- Mermaid and draw.io diagrams as pictures, when the vault has that plugin
+  on; otherwise as their code.
+- A note [shared with people](/guide/sharing/) never prints images from
+  the web, and prints its diagrams as code, since others may have written
+  them.
+- The note's own layout and heading numbers. Fold-outs print open.
+- Links to other notes, and `[[wikilinks]]`, print as plain text.
+- An open note prints what its editor shows, even before it's saved.
+- Pending suggestions print as the original text, and comments are left
+  out. An embedded database view becomes a table, and a database note
+  prints its rows.
+- The note's attributes (frontmatter), theme, colours and font aren't
+  used.
+
+Encrypted notes can't be printed, and a printed note leaves out the
+encrypted notes under it. In the web app, <kbd>Cmd/Ctrl</kbd><kbd>P</kbd>
+prints the active note instead of the browser window; in a tab that isn't
+a note, it opens the browser's own print dialog.
