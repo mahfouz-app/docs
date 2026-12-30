@@ -81,13 +81,23 @@ stop typing, as a commit by you: `Shared: edits by @ada, @Sam~guest`, with
 a `Co-authored-by` line for each signed-in editor. They reach your vault
 with your next pull.
 
-Your own edits reach the share once Mahfouz has pushed them: the share then
-reads the note from GitHub, along with any images it links.
+### Your own tab is live {% include since.html v="0.36.0" %} {#your-own-tab}
 
-To edit together with everyone, choose **Open live** in the **Share…**
-dialog. The note opens in a share tab, live. While that tab is open, the
-note's own tab is read-only, so you type in one place: the share.
-**Close the share tab** makes it editable again.
+Open a note you've shared and its tab goes live by itself: what you type
+shows at once for everyone in it, and theirs for you. The bottom bar says
+**Live**, with who else is in the note.
+
+- If the note has changes that aren't on GitHub yet, Mahfouz pushes them
+  first, so going live can take a few seconds.
+- With no connection, it's an ordinary note until you're back online.
+- If the connection drops while you're live, the bottom bar says
+  **Reconnecting…**. Keep typing: your edits are sent when it's back.
+- If you close the note before your last edits are sent, they're saved in
+  your vault. When they clash with other changes, you choose what to keep.
+
+A note kept on disk only doesn't go live. Changes made to the note anywhere
+else, such as in another editor, reach the share once Mahfouz has pushed
+them.
 
 In a share tab where you can write, the [formatting
 toolbars](/guide/toolbar/) fold in a narrow window and can be hidden, as in
