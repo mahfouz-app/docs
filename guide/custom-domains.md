@@ -122,8 +122,9 @@ The site moves at once. A few things to know:
 ## Link your own domain {#connect-a-domain}
 
 If you own a domain, your site can be at an address such as
-`docs.example.com`. It has to be a subdomain, like `docs.example.com` or
-`notes.example.org`. A root domain such as `example.com` isn't supported yet.
+`docs.example.com`. A whole domain, such as `example.com`, works too
+{% include since.html v="0.36.0" %}: see [Link a whole
+domain](#whole-domain) for its records.
 
 The site needs to exist first: [make one](#make-a-site) {% include since.html v="0.35.0" %}.
 You also need access to your domain's DNS settings. A domain doesn't use up
@@ -131,7 +132,7 @@ another site on your plan.
 
 1. Open [Site settings](#site-settings), and in **Address** click **Link a
    domain…** {% include since.html v="0.35.0" %}.
-2. Enter the subdomain, for example `docs.example.com`, and click
+2. Enter the domain, for example `docs.example.com`, and click
    **Link domain**.
 3. The dialog shows two DNS records. Add both at your DNS provider, which is
    often where you bought the domain. Each name and value has a copy button
@@ -157,6 +158,39 @@ Mahfouz closed, and **Address** in Site settings shows how far it is.
 After that the free address goes to the domain, page for page. If the domain
 ever stops working, the site is back at its free address.
 
+### Link a whole domain {% include since.html v="0.36.0" %} {#whole-domain}
+
+A whole domain, such as `example.com`, can't have a CNAME record. It takes an
+**ALIAS** record instead, which not every DNS provider has:
+
+- Some providers call it **ANAME** or **CNAME flattening**.
+- Cloudflare, Porkbun and DNSimple are among those that have it. At
+  Cloudflare, add a CNAME record for the domain, and set it to **DNS only**.
+
+The dialog shows these records:
+
+- **TXT** `_mahfouz.example.com`: proves the domain is yours.
+- **ALIAS** `example.com` pointing to `sites.mahfouz.page`: sends visitors to
+  Mahfouz.
+- **CNAME** `www.example.com` pointing to `sites.mahfouz.app`: optional. It's
+  there if you left **Also redirect www.example.com** on, and sends visitors
+  who type `www` to your domain. The site goes live without it.
+
+Two things to watch for:
+
+- **Remove any other A or AAAA record on the domain**, such as a parking page
+  your provider added. Leave your email (MX) records alone.
+- **Don't use an A record instead of the ALIAS.** The address behind
+  `sites.mahfouz.page` can change, and your site would stop opening.
+
+If your provider has no ALIAS records, click **My provider doesn't have ALIAS
+records**. You can link `www.example.com` instead, which works with every
+provider, and have your provider forward `example.com` to it if it can. Or keep
+the domain where you bought it, and move its DNS to a provider that has them.
+
+Once the domain is live, Site settings shows where `www` stands, with **Stop
+redirecting** and **Redirect www**.
+
 ### When it's live {% include since.html v="0.35.0" %} {#when-its-live}
 
 Mahfouz tells whoever linked the domain:
@@ -179,8 +213,8 @@ or when the request expires.
   time: DNS can go on answering "no such record" for a while after you add
   it.
 - **Different value**: a record is there, but not with this value. For the
-  TXT record, that's often the code from an earlier try. For the CNAME, the
-  dialog says where the domain points now, when it can.
+  TXT record, that's often the code from an earlier try. For the CNAME or
+  ALIAS, the dialog says where the domain points now, when it can.
 - **Couldn't check**: DNS didn't answer. Mahfouz tries again by itself.
 
 A few things can get in the way:
@@ -194,7 +228,7 @@ A few things can get in the way:
   link the domain again.
 
 Once the domain is live, you can delete the TXT record if you like. The CNAME
-must stay.
+or ALIAS must stay.
 
 ### Unlink a domain {% include since.html v="0.35.0" %} {#remove-a-domain}
 
@@ -247,7 +281,7 @@ A linked domain has a status of its own, shown in **Address** until it's live:
 - **Issuing certificate**: the records were found, and the certificate is
   on its way.
 - **Not reaching us**: the domain stopped pointing at Mahfouz, usually
-  because its CNAME record changed or was removed. Visitors to the domain get
+  because its CNAME or ALIAS record changed or was removed. Visitors to the domain get
   an error, and the site is at its free address in the meantime
   {% include since.html v="0.35.0" %}. The domain
   comes back by itself once the record is fixed. After 30 days, its
