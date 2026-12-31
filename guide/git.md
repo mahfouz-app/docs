@@ -61,6 +61,10 @@ Vault Settings → **Storage** → **Sync** {% include since.html v="0.19.0" %}:
     yours (force-pushes your local content over it). Pick carefully: both
     directions are destructive to whichever side loses. **Cancel**
     disconnects the remote. {% include since.html v="0.19.0" %}
+  - To sync with a repository on this computer or a network drive, set it
+    with git: `git remote add origin <path>` in the vault's folder. Mahfouz
+    [asks you to allow the folder](/guide/when-sync-fails/#vault-local-folder)
+    before it syncs. {% include since.html v="0.36.0" %}
   - Until you choose, nothing syncs with the remote, and the vault's sync
     icon reads **Choose a copy**. Leaving the choice open doesn't cancel it:
     it's still there under **Storage** or **Collaborators** when you come
