@@ -155,6 +155,19 @@ If the vault uses [Git LFS](/guide/git/#git-lfs-for-large-media), files restored
 
 Desktop only. The vault is a partial clone (made with `git clone --filter`), and its git settings include another file, or its `.git` is a link or a file instead of a folder. Git downloads what a partial clone is missing by itself, with whatever settings it finds at that moment, so Mahfouz won't sync this one, and can't show old versions that aren't downloaded yet. Your notes are still saved and committed on this device. Push your commits with git, then clone the repository again without `--filter`. A partial clone with ordinary settings syncs as usual.
 
+### Allow a vault to sync with a folder on this computer {% include since.html v="0.36.0" %} {#vault-local-folder}
+
+Desktop only. The vault's remote is a git repository on this computer or a network drive: a path such as `/Volumes/Backup/notes.git`, or a `file://` address. When Mahfouz syncs with one, that repository can run its own programs on your computer, such as its hooks. A vault someone gave you could name a repository made for that, so Mahfouz asks before it syncs. Your notes are still saved and committed on this device.
+
+- **If you, or someone you trust, set that folder up**, click **Allow this folder…**, check the folder, then click **Allow and sync**. Mahfouz remembers your answer on this computer, for this vault and this folder. The same button is in the vault's settings, on the **Storage** tab.
+- **If you don't know the folder**, don't allow it. Click **Disconnect** on the **Storage** tab to stop syncing with it.
+
+A vault that already synced with a folder before you updated Mahfouz asks once too.
+
+**This vault can't sync with a repository inside its own folder** means the remote is in the vault itself. Anyone who can change the vault could change that repository too, so it can't be allowed. Move it outside the vault and set the remote to its new path with `git remote set-url origin <path>`, or **Disconnect**.
+
+If the notice says **the git on this computer is too old**, update git to 2.45.1 or newer, then restart Mahfouz. Only a few vaults need this: partial clones of a folder on this computer, and vaults that push to a folder and another host at once.
+
 ### Git stopped with an error
 
 Mahfouz didn't recognise the problem. On desktop, **Show details** has git's own message.
