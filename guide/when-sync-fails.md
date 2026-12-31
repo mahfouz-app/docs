@@ -166,7 +166,7 @@ A vault that already synced with a folder before you updated Mahfouz asks once t
 
 **This vault can't sync with a repository inside its own folder** means the remote is in the vault itself. Anyone who can change the vault could change that repository too, so it can't be allowed. Move it outside the vault and set the remote to its new path with `git remote set-url origin <path>`, or **Disconnect**.
 
-If the notice says **the git on this computer is too old**, update git to 2.45.1 or newer, then restart Mahfouz. Only a few vaults need this: partial clones of a folder on this computer, and vaults that push to a folder and another host at once.
+If the notice says **the git on this computer is too old**, update git to 2.45.1 or newer, then restart Mahfouz. Only a few vaults need this: partial clones of a folder on this computer, and vaults that push to a folder and another host at once. With an older git, the hooks of a folder you allowed run too, but can't push or fetch anything themselves.
 
 ### Git stopped with an error
 
