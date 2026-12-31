@@ -258,6 +258,10 @@ In **Vault Settings → Storage**:
   there's room: delete files you don't need, or choose a bigger plan.
 - **Download a copy** saves the vault's notes and files as a .zip. Its
   history isn't in it; on the desktop app, the vault's folder has it.
+  On the web, your browser downloads the file and shows its progress, so
+  a large vault doesn't slow Mahfouz down
+  {% include since.html v="0.36.0" %}. Keep the tab open until the download
+  starts.
 - **Remove vault…** removes this device's copy only. The vault stays on
   Mahfouz. On the desktop app the folder is kept; on the web the browser's
   copy is deleted.
