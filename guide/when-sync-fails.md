@@ -151,6 +151,13 @@ Settings that only tune a transfer, such as `http.postBuffer`, can stay in the v
 
 If the vault uses [Git LFS](/guide/git/#git-lfs-for-large-media), files restored or updated while the settings are there may hold a few lines of text in place of their content. Once the settings are gone, run `git lfs pull` in the vault's folder to bring the content back.
 
+### This vault's own git settings set up a program for Git LFS to run {% include since.html v="0.36.0" %} {#vault-lfs-programs}
+
+Desktop only. The vault's own git settings (its `.git/config`, or a file that one uses) set up an extension or a transfer agent for [Git LFS](/guide/git/#git-lfs-for-large-media): a program it runs whenever it stores, uploads or downloads a file. If someone gave you the folder, that could be any program, so Mahfouz doesn't run it, and doesn't commit, pull or push in this vault. The message names the settings, such as `lfs.extension.….clean` or `lfs.customtransfer.….path`. Your notes are still saved on this device.
+
+- **If you didn't set them**, remove each one from the vault's `.git/config`, or run `git config --local --unset-all <setting>` in the vault's folder, then **Retry**.
+- **If you set them yourself**, move them to your own git settings, which Mahfouz still uses: `git config --global <setting> <value>`. Then remove them from the vault and **Retry**. Only do this for a program you know.
+
 ### This vault is a partial clone, and syncing could change the git settings it uses {% include since.html v="0.36.0" %} {#vault-partial-clone}
 
 Desktop only. The vault is a partial clone (made with `git clone --filter`), and its git settings include another file, or its `.git` is a link or a file instead of a folder. Git downloads what a partial clone is missing by itself, with whatever settings it finds at that moment, so Mahfouz won't sync this one, and can't show old versions that aren't downloaded yet. Your notes are still saved and committed on this device. Push your commits with git, then clone the repository again without `--filter`. A partial clone with ordinary settings syncs as usual.
