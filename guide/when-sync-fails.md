@@ -15,6 +15,7 @@ When a sync goes wrong, Mahfouz shows a notice in the [notification center](/gui
 - **Keep both** keeps your version of each file that changed on both sides, saves the remote's version beside it, then syncs.
 - **Open remote settings** opens the vault's settings on the **Storage** tab {% include since.html v="0.19.0" %}, where its remote is set.
 - **Push this branch** creates the branch on the remote. It only runs when you click that button, never from a click on the notice itself.
+- **Try again** commits what's waiting, then syncs.
 - **Install git** (desktop only) installs Mahfouz's own copy of git, then syncs again.
 - **Sign in** and **Sign in again** start the GitHub sign-in.
 
@@ -174,6 +175,20 @@ A vault that already synced with a folder before you updated Mahfouz asks once t
 **This vault can't sync with a repository inside its own folder** means the remote is in the vault itself. Anyone who can change the vault could change that repository too, so it can't be allowed. Move it outside the vault and set the remote to its new path with `git remote set-url origin <path>`, or **Disconnect**.
 
 If the notice says **the git on this computer is too old**, update git to 2.45.1 or newer, then restart Mahfouz. Only a few vaults need this: partial clones of a folder on this computer, and vaults that push to a folder and another host at once. With an older git, the hooks of a folder you allowed run too, but can't push or fetch anything themselves.
+
+### Commits and sync are paused for a vault {% include since.html v="0.36.0" %} {#vault-git-links}
+
+Desktop only. Something in the vault's `.git` folder is a symbolic link, such as `.git/logs/HEAD` or `.git/refs`. Git writes through links, so a commit would change whatever the link leads to: a file of yours outside the vault, or another repository. A folder someone gave you could hold one on purpose, so Mahfouz runs no git in the vault. The notice names the link. You can still open and edit your notes, and they're saved in the vault's folder, but they aren't committed or synced, and history isn't shown.
+
+- **If someone gave you the folder**, don't use it as it is. Clone the vault again from its remote.
+- **If you made the link yourself**, replace it with the real file or folder, then click **Try again**. Mahfouz also starts again by itself once the link is gone.
+- **If you used `git-new-workdir`**, make the folder with `git worktree add` instead: Mahfouz opens those as usual.
+- **If the notice names `.git/commondir`**, that file has git use another repository's folder. Clone the vault again, or use `git worktree add`.
+- **If the notice names `.git/config`**, its `core.worktree` or `extensions.refStorage` setting sends git to another folder. Clone the vault again, or remove the setting if you added it yourself.
+
+**Show in Finder** shows the vault's folder. On a Mac, press <kbd>Cmd</kbd><kbd>Shift</kbd><kbd>.</kbd> in Finder to see `.git`.
+
+Two links are fine: `.git/hooks`, and a linked worktree's `git-crypt` folder or its `keys`, when it leads to the repository's own.
 
 ### Git stopped with an error
 
