@@ -74,6 +74,10 @@ groups:
   - **Markdown file** {% include since.html v="0.30.0" %}: open one `.md`
     file without a vault (see [Open Markdown files](#open-markdown-files)).
     Desktop app only.
+- **On Mahfouz** {% include since.html v="0.36.0" %}, only when it has something to list: your
+  [vaults on Mahfouz](#new-vault-on-mahfouz) that aren't on this device
+  yet, and those you [deleted](#restoring-a-deleted-vault) in the last 30
+  days.
 
 What you see depends on where you run Mahfouz:
 
@@ -244,8 +248,15 @@ If the vault was made but copying it here failed, **Try again** copies that
 same vault instead of making another. Closing the window while it's being
 made keeps it: it opens once it's ready.
 
-To open a vault on Mahfouz on another device, sign in with the same account
-there and choose it again.
+To open a vault on Mahfouz on another device {% include since.html v="0.36.0" %}, sign in with the same
+account there. **Choose a vault** and **Add vault…** list it under **On
+Mahfouz**:
+
+- On the web, click **Open**: it's copied into the browser's storage and
+  opens.
+- On the desktop app, click **Open…**, then **Choose folder…** to pick where
+  its copy goes, and **Copy and open**. If its folder is already on this
+  computer, click **Open that folder…** instead.
 
 ### A vault on Mahfouz in Vault Settings {#a-vault-on-mahfouz-in-vault-settings}
 
@@ -263,7 +274,8 @@ In **Vault Settings → Storage**:
   copy is deleted.
 - **Delete vault…** deletes it from Mahfouz. Nobody can open it from then
   on, on any device, and its notes and their history are deleted for good
-  after 30 days. Download a copy first. Its published pages stay online
+  after 30 days. Until then you can
+  [restore it](#restoring-a-deleted-vault) {% include since.html v="0.36.0" %}. Download a copy first. Its published pages stay online
   until you [unpublish](/guide/publishing/) them. On the desktop app, the
   vault's folder on this computer is kept, with its history.
 
@@ -273,7 +285,29 @@ Mahfouz, so agents see the new name.
 In **Vault Settings → Collaborators**, a vault on Mahfouz says **Only you**,
 with a link to sharing a note.
 
-Deleting your Mahfouz account deletes your vaults on Mahfouz at once (see
+### Restoring a deleted vault {% include since.html v="0.36.0" %} {#restoring-a-deleted-vault}
+
+A vault you delete from Mahfouz can be restored for 30 days, with all its
+notes and their history. **Choose a vault** and **Add vault…** list it under
+**On Mahfouz**, with the day it's removed for good.
+
+1. Click **Restore** beside the vault.
+2. On the web, its copy comes back into this browser and opens. On the
+   desktop app, choose where its copy goes and click **Copy and open**, or
+   click **Open that folder…** if you still have the folder that deleting it
+   left on this computer.
+
+It syncs again from then on, on your other devices too, and an agent or
+workflow that worked with the vault can use it again.
+
+- **Your plan's vaults are all in use:** a deleted vault doesn't count
+  toward your [plan](/guide/plan/), but a restored one does. **Restore** is
+  off until you delete another vault or change your plan.
+- **After 30 days**, the vault and its history are gone, and nobody can
+  bring them back.
+
+Deleting your Mahfouz account deletes your vaults on Mahfouz at once, with
+nothing left to restore (see
 [Delete your account](/guide/account/#delete-your-account)).
 
 ## A new vault's first note
