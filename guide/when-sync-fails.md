@@ -177,6 +177,7 @@ Desktop only. Something in the vault's `.git` folder is a symbolic link, such as
 - **If you made the link yourself**, replace it with the real file or folder, then click **Try again**. Mahfouz also starts again by itself once the link is gone.
 - **If you used `git-new-workdir`**, make the folder with `git worktree add` instead: Mahfouz opens those as usual.
 - **If the notice names `.git/commondir`**, that file has git use another repository's folder. Clone the vault again, or use `git worktree add`.
+- **If the notice names `.git/config`**, its `core.worktree` or `extensions.refStorage` setting sends git to another folder. Clone the vault again, or remove the setting if you added it yourself.
 
 **Show in Finder** shows the vault's folder. On a Mac, press <kbd>Cmd</kbd><kbd>Shift</kbd><kbd>.</kbd> in Finder to see `.git`.
 
