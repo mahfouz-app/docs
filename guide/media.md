@@ -42,11 +42,12 @@ permalink: /guide/media/
 - <span id="dark-images"></span>**A dark version** {% include since.html v="0.35.0" %}: an image can
   have a second file for dark pages, such as a screenshot of an app in dark
   mode. Open the **⋯** menu in the image's toolbar, or press
-  <kbd>Mod</kbd><kbd>.</kbd> on it, and choose **Add dark version…**, then
-  the file. {% include since.html v="0.36.0" %} **Change dark version…** and
-  **Remove dark version** are in the same place once it has one. They're for
-  image files in the vault, and they're not there in a shared note or while
-  you're [suggesting edits](/guide/track-changes/).
+  <kbd>Mod</kbd><kbd>.</kbd> on it, and choose **Add dark version…**, then a
+  PNG, JPEG, GIF, WebP or AVIF file. {% include since.html v="0.36.0" %} On a phone,
+  touch and hold the image. **Change dark version…** and **Remove dark
+  version** are in the same place once it has one. These are for images on a
+  line of their own whose file is in the vault. They're not there in a shared
+  note, or while you're [suggesting edits](/guide/track-changes/).
 
   In the note's text, the dark file is named in the image's title:
 
@@ -54,8 +55,8 @@ permalink: /guide/media/
   ![This week's orders](/files/orders.png "dark: /files/orders-dark.png")
   ```
 
-  An image holds a title or a dark version, not both. If yours has a title,
-  Mahfouz asks before replacing it.
+  Write it this way for an image in a table. An image holds a title or a dark
+  version, not both. If yours has a title, Mahfouz asks before replacing it.
 
   Preview shows the one that matches the note's own light or dark, with the
   same width for both. **Copy**, **Download** and **Replace file…** act on

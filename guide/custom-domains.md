@@ -576,11 +576,10 @@ Changing anything but the address needs the site's vault, with its home page's
 note, on this device. Without them, Site settings shows only **Address** and a
 plain list of the site's pages.
 
-The title, icon, navigation and footer are stored in the home page's note, as
-the `site_title`, `site_icon`, `site_nav` (`top`, `sidebar` or
-`none`), `site_footer`, `site_menu`, `site_pager`, `site_hide` and
-`site_theme_switch`
-[attributes](/guide/attributes/), so you can also
+The title, icon, navigation, footer and light and dark buttons are stored in
+the home page's note, as the `site_title`, `site_icon`, `site_nav` (`top`,
+`sidebar` or `none`), `site_footer`, `site_menu`, `site_pager`, `site_hide`
+and `site_theme_switch` [attributes](/guide/attributes/), so you can also
 set them in its Attributes panel. They're read from the home page only: on
 any other page they do nothing. Saving them updates the home page, with its
 note's text as it is now. If the note has edits that aren't online yet, they

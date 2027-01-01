@@ -172,7 +172,8 @@ or the image's line opens its menu:
 - **Delete**
 
 In a read-only note, and in a shared note you can only comment on,
-**Replace**, **Delete** and the dark version aren't offered.
+**Replace** and **Delete** aren't offered. The dark version isn't offered in
+any shared note, or while you're [suggesting](/guide/track-changes/).
 
 ## A person's card
 
