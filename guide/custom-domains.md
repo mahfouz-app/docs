@@ -513,9 +513,11 @@ for themselves. **System**, the default, follows their device.
 reader clicks, lasts a year, and is removed when they choose System. Mention
 it if your site has a cookie notice.
 
-**To leave the buttons out**, add a `site_theme_switch` attribute with the
-value `false` to the home page's note, and update the page. The site then
-follows each reader's device.
+**To leave the buttons out**, open [Site settings](#site-settings), choose
+**Theme**, clear **Let visitors pick light or dark** and **Save**.
+{% include since.html v="0.36.0" %} The site then follows each reader's device.
+In the home page's note, this is the `site_theme_switch` attribute with the
+value `false`.
 
 ### The site's settings {% include since.html v="0.33.0" %} {#site-settings}
 
@@ -547,6 +549,8 @@ Its sections are:
     icon](#site-icon).
 - **Theme** {% include since.html v="0.35.0" %}: the look of the whole site. See [The site's
   theme](#site-theme).
+  - **Let visitors pick light or dark** {% include since.html v="0.36.0" %}: see [Light, Dark and
+    System](#theme-switch).
 - **Navigation**:
   - **Menu** {% include since.html v="0.35.0" %}: the links in the header, instead of the site's child
     notes. See [A menu of your own](#menu).
@@ -574,7 +578,8 @@ plain list of the site's pages.
 
 The title, icon, navigation and footer are stored in the home page's note, as
 the `site_title`, `site_icon`, `site_nav` (`top`, `sidebar` or
-`none`), `site_footer`, `site_menu`, `site_pager` and `site_hide`
+`none`), `site_footer`, `site_menu`, `site_pager`, `site_hide` and
+`site_theme_switch`
 [attributes](/guide/attributes/), so you can also
 set them in its Attributes panel. They're read from the home page only: on
 any other page they do nothing. Saving them updates the home page, with its
