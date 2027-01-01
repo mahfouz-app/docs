@@ -201,6 +201,11 @@ under **First page**:
   as a background image.
 - **Remove first page** goes back to the same look as the other pages.
 
+**In a PDF on paper**, when the note's first
+[part](/guide/layouts/#parts) is longer than a page, the colors, the background
+and the other properties stay for all of that part's pages, so its text can
+always be read. The header and footer switch and the logo are for page 1 only.
+
 Word can't color one page only. From **First page** it uses just the header and
 footer switch and the logo. For a single note, the attribute `title_slide: true` leaves the header and footer off page 1.
 
@@ -220,9 +225,12 @@ The margins and the gutter have to leave at least half of the page for text.
 A note's own **Orientation**, set on its toolbar, wins over the theme's. The
 [Export dialog](/guide/notes/#exporting) can change all four for one file.
 
-**A PDF page doesn't continue on the next one.** In a PDF, each `---` in the
-note starts a page, and text that doesn't fit on it is cut off. The export
-says on which pages. Word continues long text on the next page by itself.
+**Long text goes on over the next page**, in Word and in a PDF on paper. In a
+PDF, each `---` in the note starts a new page too. See
+[Long text in a PDF](/guide/notes/#export-cut-off). The PDF preview here shows
+the first two pages and says how many there are. With a Slidev presentations
+older than 1.13.0 it cuts the text, as that version does, and offers the
+update.
 
 ## Slides {% include since.html v="0.36.0" %} {#slides}
 

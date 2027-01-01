@@ -158,7 +158,7 @@ With no picture, the part is drawn as ordinary text.
 | **Preview** | The layout drawn in place, with its name above it (see [below](#preview)) |
 | **Published page** | Columns side by side where there's room. On a narrow screen, such as a phone, they stack in reading order. A cover goes from edge to edge |
 | **Slides** | One slide for each part |
-| **PDF** | One page for each part |
+| **PDF** | One slide for each part. On paper, each part starts a new page and goes on over as many as it needs |
 | **Word** | Columns side by side, a picture beside its text, a cover alone on its own page, and a statement large and centered |
 | **Quick Look** | Columns, covers and statements. Pictures show as placeholders |
 

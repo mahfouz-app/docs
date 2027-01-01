@@ -16,6 +16,8 @@ is a slide break.
 - The note's [theme](/guide/themes/) {% include since.html v="0.36.0" %} styles the deck: its
   fonts, colors, logo, header and footer. Header and footer columns, and the
   wide and three-column layouts, need version 1.12.0 of this plugin.
+- In a [PDF on paper](/guide/notes/#export-cut-off), long text goes on over the
+  next page {% include since.html v="0.36.0" %}. This needs version 1.13.0 of this plugin.
 - Export a deck as an editable **PowerPoint** file, which Google Slides
   can import.
 - It installs its own Node.js, so you don't need one.
