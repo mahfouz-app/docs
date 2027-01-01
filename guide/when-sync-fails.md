@@ -16,6 +16,7 @@ When a sync goes wrong, Mahfouz shows a notice in the [notification center](/gui
 - **Open remote settings** opens the vault's settings on the **Storage** tab {% include since.html v="0.19.0" %}, where its remote is set.
 - **Push this branch** creates the branch on the remote. It only runs when you click that button, never from a click on the notice itself.
 - **Try again** commits what's waiting, then syncs.
+- **Remove setting…** (desktop only) asks, then takes a setting out of the vault's own git settings {% include since.html v="0.36.0" %}.
 - **Install git** (desktop only) installs Mahfouz's own copy of git, then syncs again.
 - **Sign in** and **Sign in again** start the GitHub sign-in.
 
@@ -139,26 +140,6 @@ Removing a vault discards the edits waiting in it. The removal question says how
 - **This vault uses Git LFS, which isn't installed**: install Git LFS or turn on the Git LFS plugin.
 - **Git isn't installed**: **Install git** on desktop, or see [Git & sync](/guide/git/#git).
 
-### This vault's own git settings change how or where it connects {% include since.html v="0.36.0" %} {#vault-network-settings}
-
-Desktop only. The vault's own git settings (its `.git/config`, or a file that one uses) set a proxy, change which certificates are trusted, send the remote's address elsewhere, or name a program for git to run when it syncs. Mahfouz doesn't know who wrote them. If someone gave you the folder, they could use these settings to read your git sign-in or run that program on your computer, so Mahfouz won't sync the vault. The notice names the settings, such as `http.proxy`, `http.sslVerify`, `url.….insteadOf` or `remote.….uploadpack`. Your notes are still saved and committed on this device.
-
-- **If you didn't set them**, remove each one from the vault's `.git/config`, or run `git config --local --unset-all <setting>` in the vault's folder, then **Retry**.
-- **If you set a proxy or a certificate yourself**, for your company's network for example, put it in your own git settings, which Mahfouz still uses. Name the server it's for, so it applies nowhere else: `git config --global http.https://git.example.com/.proxy <proxy>`. Then remove it from the vault and **Retry**. Only do this for a value you know is yours.
-- **If `http.sslVerify` turns off certificate checks**, don't copy it. Add your server's certificate with `http.https://git.example.com/.sslCAInfo` instead.
-- **If you set `remote.….uploadpack` yourself**, because your server keeps git in an unusual place, make `git-upload-pack` available on the server's own path, then remove the setting and **Retry**.
-
-Settings that only tune a transfer, such as `http.postBuffer`, can stay in the vault.
-
-If the vault uses [Git LFS](/guide/git/#git-lfs-for-large-media), a file restored or updated while the settings are there keeps its content only if that content is already on this computer {% include since.html v="0.36.0" %}. Any other holds a few lines of text in its place. On Windows, with Git LFS older than 3.0, or with a `.git/config` that includes another file, every file does. Once the settings are gone, run `git lfs pull` in the vault's folder to bring the content back.
-
-### This vault's own git settings set up a program for Git LFS to run {% include since.html v="0.36.0" %} {#vault-lfs-programs}
-
-Desktop only. The vault's own git settings (its `.git/config`, or a file that one uses) set up an extension or a transfer agent for [Git LFS](/guide/git/#git-lfs-for-large-media): a program it runs whenever it stores, uploads or downloads a file. If someone gave you the folder, that could be any program, so Mahfouz doesn't run it, and doesn't commit, pull or push in this vault. The message names the settings, such as `lfs.extension.….clean` or `lfs.customtransfer.….path`. Your notes are still saved on this device.
-
-- **If you didn't set them**, remove each one from the vault's `.git/config`, or run `git config --local --unset-all <setting>` in the vault's folder, then **Retry**.
-- **If you set them yourself**, move them to your own git settings, which Mahfouz still uses: `git config --global <setting> <value>`. Then remove them from the vault and **Retry**. Only do this for a program you know.
-
 ### This vault is a partial clone, and syncing could change the git settings it uses {% include since.html v="0.36.0" %} {#vault-partial-clone}
 
 Desktop only. The vault is a partial clone (made with `git clone --filter`), and its git settings include another file, or its `.git` is a link or a file instead of a folder. Git downloads what a partial clone is missing by itself, with whatever settings it finds at that moment, so Mahfouz won't sync this one, and can't show old versions that aren't downloaded yet. Your notes are still saved and committed on this device. Push your commits with git, then clone the repository again without `--filter`. A partial clone with ordinary settings syncs as usual.
@@ -189,6 +170,33 @@ Desktop only. Something in the vault's `.git` folder is a symbolic link, such as
 **Show in Finder** shows the vault's folder. On a Mac, press <kbd>Cmd</kbd><kbd>Shift</kbd><kbd>.</kbd> in Finder to see `.git`.
 
 Two links are fine: `.git/hooks`, and a linked worktree's `git-crypt` folder or its `keys`, when it leads to the repository's own.
+
+### Its git settings hold one that Mahfouz can't use {% include since.html v="0.36.0" %} {#vault-git-settings}
+
+Desktop only. **Commits and sync are paused** for a vault whose own git settings (its `.git/config`, or a file that one uses) hold a setting that says how its files are stored or where they're sent, in a way Mahfouz can't go along with. Mahfouz doesn't know who wrote it: if someone gave you the folder, it could turn off encryption, read your git sign-in, or run a program on your computer. The notice names the setting. Your notes still open and save.
+
+If you didn't set it:
+
+- **Remove setting…** is there when the vault works without it. It shows the setting's value, and once you confirm, takes it out of `.git/config`, then commits and syncs.
+- **Without that button**, removing the setting could make files look changed or gone. Clone the vault again from its remote instead. A setting in a file that `.git/config` includes has no button either: remove it in that file, then click **Try again**.
+
+If you set it yourself:
+
+| Setting | What to do |
+|---|---|
+| A proxy or a certificate (`http.proxy`, `http.sslCAInfo`) | Put it in your own git settings, which Mahfouz still uses, for the one server it's for: `git config --global http.https://git.example.com/.proxy <proxy>`. Then remove it from the vault. |
+| `http.sslVerify` turned off | Don't copy it. Add your server's certificate with `http.https://git.example.com/.sslCAInfo` instead. |
+| `url.….insteadOf`, `lfs.pushurl`, `remote.….lfsurl` | Move it to your own git settings if it's yours. |
+| `remote.….uploadpack` | Make `git-upload-pack` available on the server's own path, then remove the setting with git. |
+| `lfs.storage` | Move the files into the vault's `.git/lfs` folder, then remove the setting with git. |
+| A program for [Git LFS](/guide/git/#git-lfs-for-large-media) (`lfs.extension.…`, `lfs.customtransfer.…`) or a filter other than git-crypt's and Git LFS's (`filter.…`) | Move all of its settings to your own git settings with `git config --global`. Only do this for a program you know. |
+| `attr.tree` | Remove it: git then uses the vault's own `.gitattributes`. |
+
+To remove a setting with git, run `git config --local --unset-all <setting>` in the vault's folder, then click **Try again**.
+
+**Any other setting Mahfouz doesn't know has no effect** in the app, and there's no notice: an alias, a hook or an editor set in the vault's `.git/config`, for example. Git in a terminal still uses it, and so does Mahfouz when it's in your own git settings. On Windows, git in Mahfouz still reads the vault's own settings, with the ones that run programs turned off.
+
+If the notice says **Mahfouz couldn't write the files it needs to run git**, Mahfouz has no room, or no permission, in its own folder. Free some space on the disk or check the folder's permissions, then click **Try again**.
 
 ### Git stopped with an error
 
