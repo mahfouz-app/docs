@@ -311,6 +311,14 @@ The first part's layout and picture are attributes of the note, and so are its o
 {% include kitchen-sink/kitchen_sink/picture_beside_text.md %}
 ````
 
+## A part longer than a page: Longer than a page {% include since.html v="0.36.0" %}
+
+`kitchen_sink/longer_than_a_page.md`
+
+````markdown
+{% include kitchen-sink/kitchen_sink/longer_than_a_page.md %}
+````
+
 ## A `layout` from another tool: Post from a blog {% include since.html v="0.36.0" %}
 
 `layout: post` stays as it is and changes nothing.

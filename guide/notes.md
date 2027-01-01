@@ -395,13 +395,25 @@ exporting; the children's own fonts aren't used. {% include since.html v="0.33.0
   the theme's slides design comes before the theme's and the vault's, but the
   note's own font still wins. {% include since.html v="0.36.0" %}
 
-### Text that doesn't fit in a PDF {% include since.html v="0.36.0" %} {#export-cut-off}
+### Long text in a PDF {% include since.html v="0.36.0" %} {#export-cut-off}
 
-In a PDF, each [part of the note](/guide/layouts/#parts) is one page. Text
-that's too long for its page is cut off: it doesn't go on to the next one. The
-notification then says **with text cut off** and names the pages. Split those
-parts with `---`, or use smaller margins, and export again. In a Word document,
-text runs on to the next page as usual.
+Each [part of the note](/guide/layouts/#parts), what's between two `---` lines,
+starts a new page.
+
+**On paper**, a part that's too long for its page goes on over the next ones,
+each with the header and footer. A table splits between its rows and repeats its
+heading, code splits between its lines, and each column of a
+[layout](/guide/layouts/) goes on by itself. A picture, a diagram or a
+formula never splits: one that's taller than the page is made smaller. What's too wide for
+the page, such as a table with many columns, is cut off at the side. This needs
+version 1.13.0 of the **Slidev presentations** plugin.
+
+**As slides**, each part is one slide, and text that doesn't fit on it is cut
+off. An older plugin does the same on paper. The notification then says **with
+text cut off** and names the pages. Split those parts with `---` and export
+again.
+
+In a Word document, text runs on to the next page as usual.
 
 ### Plugin versions {% include since.html v="0.36.0" %} {#export-plugins}
 
@@ -415,6 +427,10 @@ and **PDF export** 1.4.0.
 
 With an older plugin, the export stops and offers **Update**. Notes that use
 none of these export as before.
+
+For [long text to go on over the next page](#export-cut-off), a PDF needs
+**Slidev presentations** 1.13.0. With an older one it's cut off, and the
+notification says so.
 
 ### Tags and people {#export-tags-people}
 
