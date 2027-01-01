@@ -253,7 +253,9 @@ Blocks are images on their own line, diagrams and other
   its toolbar. A block 360 pixels wide or wider shows **View**, **Edit**,
   **Copy** and **Delete**, plus **⋯** (**Replace…** and **Download**) for a
   file. A narrower image or diagram shows **View** and **⋯**. Only the
-  actions that apply show. A database view has no toolbar.
+  actions that apply show. A database view has no toolbar. An image's **⋯**
+  also has its [dark version](/guide/media/#dark-images)
+  {% include since.html v="0.36.0" %}.
 - **A right-click** on an image, a diagram, math or a table of contents
   opens the block's menu, with all of its actions. A database view keeps
   its own menus.
@@ -278,7 +280,7 @@ open and its tags don't search.
 While you're [suggesting](/guide/track-changes/), **Edit link…**,
 **Remove link** and **Delete** are written as your suggestions, or
 refused where a suggestion can't go, such as a change to a link's URL.
-**Replace…** isn't offered.
+**Replace…** isn't offered, and neither is an image's dark version.
 
 ### Clicking on a phone {#clicking-on-a-phone}
 

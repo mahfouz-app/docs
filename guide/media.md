@@ -25,7 +25,8 @@ permalink: /guide/media/
   **Replace file…**, **Width** (**25%**, **50%**, **75%** or **Full
   width**, the same width dragging the handle sets, kept on this device),
   **Copy path** and **Delete**. A read-only note, or a shared note you can
-  only comment on, has no Replace or Delete. See [Writing from the
+  only comment on, has no Replace or Delete. An image's menu has its
+  [dark version](#dark-images) too {% include since.html v="0.36.0" %}. See [Writing from the
   keyboard](/guide/keyboard-writing/#images-and-media).
 - **Adding files**: drag a file from the OS onto the editor, paste a file
   from your clipboard (e.g. a screenshot), or use the toolbar's **Insert
@@ -40,11 +41,22 @@ permalink: /guide/media/
   `data:` URIs render directly.
 - <span id="dark-images"></span>**A dark version** {% include since.html v="0.35.0" %}: an image can
   have a second file for dark pages, such as a screenshot of an app in dark
-  mode. Name it in the image's title, after `dark:`:
+  mode. Open the **⋯** menu in the image's toolbar, or press
+  <kbd>Mod</kbd><kbd>.</kbd> on it, and choose **Add dark version…**, then a
+  PNG, JPEG, GIF, WebP or AVIF file. {% include since.html v="0.36.0" %} On a phone,
+  touch and hold the image. **Change dark version…** and **Remove dark
+  version** are in the same place once it has one. These are for images on a
+  line of their own whose file is in the vault. They're not there in a shared
+  note, or while you're [suggesting edits](/guide/track-changes/).
+
+  In the note's text, the dark file is named in the image's title:
 
   ```markdown
   ![This week's orders](/files/orders.png "dark: /files/orders-dark.png")
   ```
+
+  Write it this way for an image in a table. An image holds a title or a dark
+  version, not both. If yours has a title, Mahfouz asks before replacing it.
 
   Preview shows the one that matches the note's own light or dark, with the
   same width for both. **Copy**, **Download** and **Replace file…** act on

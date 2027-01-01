@@ -163,13 +163,17 @@ An image or media card is one stop, followed by its toolbar's buttons.
 or the image's line opens its menu:
 
 - **Replace file…**
+- **Add dark version…**, or **Change dark version…** and **Remove dark
+  version**, for an image {% include since.html v="0.36.0" %}. See [A dark
+  version](/guide/media/#dark-images).
 - **Width**: **25%**, **50%**, **75%** or **Full width**. This is the same
   width as dragging the card's handle, kept on this device.
 - **Copy path**
 - **Delete**
 
 In a read-only note, and in a shared note you can only comment on,
-**Replace** and **Delete** aren't offered.
+**Replace** and **Delete** aren't offered. The dark version isn't offered in
+any shared note, or while you're [suggesting](/guide/track-changes/).
 
 ## A person's card
 
