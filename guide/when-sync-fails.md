@@ -150,7 +150,7 @@ Desktop only. The vault's own git settings (its `.git/config`, or a file that on
 
 Settings that only tune a transfer, such as `http.postBuffer`, can stay in the vault.
 
-If the vault uses [Git LFS](/guide/git/#git-lfs-for-large-media), a file restored or updated while the settings are there keeps its content only if that content is already on this computer {% include since.html v="0.36.0" %}. Any other holds a few lines of text in its place. In a few setups, such as a `.git/config` that includes another file, every file does. Once the settings are gone, run `git lfs pull` in the vault's folder to bring the content back.
+If the vault uses [Git LFS](/guide/git/#git-lfs-for-large-media), a file restored or updated while the settings are there keeps its content only if that content is already on this computer {% include since.html v="0.36.0" %}. Any other holds a few lines of text in its place. With Git LFS older than 3.0, or a `.git/config` that includes another file, every file does. Once the settings are gone, run `git lfs pull` in the vault's folder to bring the content back.
 
 ### This vault's own git settings set up a program for Git LFS to run {% include since.html v="0.36.0" %} {#vault-lfs-programs}
 
