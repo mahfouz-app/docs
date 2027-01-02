@@ -178,6 +178,10 @@ same URL also connects an agent [through a Mahfouz
 tab](/guide/external-agents/#connect-an-agent-on-the-web): what you choose
 on the approval page decides which.
 
+Above the cards, **Connector URL** shows that address with a **Copy**
+button, on the web and in the desktop app, for any client that takes a
+remote MCP server. {% include since.html v="0.36.0" %}
+
 ### Claude and Claude Desktop {#claude}
 
 Claude on the web and Claude Desktop share their connectors: add it once
@@ -217,6 +221,27 @@ Where ChatGPT still shows the older Apps settings, it's Settings → Apps →
 **Create** instead (turn on **Developer mode** under Advanced settings
 first, if it's there): enter the URL, choose OAuth, click **Scan Tools**,
 approve the agent in Mahfouz, then click **Create**.
+
+### Grok Bot {% include since.html v="0.36.0" %} {#grok-bot}
+
+Grok Bot works from a cloud computer, so it connects through the connector
+URL, even when you start from the Mahfouz desktop app. Add it in Grok Bot's
+desktop app:
+
+1. Open **Connect apps** from the sidebar and choose **Add a custom
+   connector** at the bottom.
+2. Enter Mahfouz as the **Name**, and choose **Remote HTTPS** as the
+   **Type**.
+3. Paste `https://api.mahfouz.app/mcp` as the **Server URL**. Leave **HTTP
+   headers** and **Client ID** empty.
+4. Choose **Add plugin**.
+5. When Grok Bot asks you to **Authorize**, approve the agent on Mahfouz's
+   page.
+
+Connected apps belong to your Grok Bot account, so every Bot you run can
+use Mahfouz. If your team admin's policy blocks the server, Grok Bot can't
+save it. See xAI's guide to
+[connecting an app](https://docs.grok.com/grok-bot/computer-and-apps.md).
 
 ### Claude Code {#claude-code}
 
@@ -370,6 +395,27 @@ GitHub.
 - **… isn't allowed for this connection; add it in Settings → Agents
   & apps**: the agent asked for a repository you didn't choose. Add it if
   you want it to have access.
+
+## Integrations {#integrations}
+
+Apps that sync with your repositories through the
+[Mahfouz API](/guide/api/) are listed under **Integrations**, at the bottom
+of Settings → Agents & apps. They can read and edit notes, but can't
+publish pages.
+
+Each app is a card {% include since.html v="0.36.0" %} with its logo, or a plug when Mahfouz has
+none, and its name, how many repositories or vaults it reaches, at which
+access levels, and when it last used them. A card also says when a
+repository is [paused](#plan-limits).
+
+- **Settings** opens the app's own page {% include since.html v="0.36.0" %}, with an access level for
+  each repository (**None**, **Read** or **Edit**), its [size](#size) on Pro
+  and Max, and **Add repositories**. The arrow at the top takes you back to
+  Agents & apps.
+- **Revoke**, on the card or on its page, disconnects the app.
+
+Mahfouz takes an app's logo when you approve the app, so one connected
+earlier shows the plug until you connect it again.
 
 ## Privacy and what Mahfouz keeps
 
