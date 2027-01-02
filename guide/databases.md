@@ -414,6 +414,23 @@ vault directly instead of becoming suggestions.
   **Always hide**, whether the attribute shows in the attributes block of
   every row and every note under a row. That's saved in the database's
   block; see [Where visibility is saved](/guide/attributes/#visibility).
+- **Delete column…**, at the end of the menu, removes the column from every
+  view of the database, with its sorts and grouping. {% include since.html v="0.36.0" %}
+  - **Also delete its values** is off to start: the rows keep their values,
+    and the column stays in **Columns**, hidden, so you can turn it on
+    again.
+  - Turn it on to delete the attribute from the rows too. For a two-way
+    relation, the other column and its links go with it. It's one commit with
+    no **Undo**; Git history keeps the old values, except a disk-only row's.
+    When no row holds a value, there's no checkbox and the column goes
+    entirely.
+  - The column's type stays, since types belong to the whole vault.
+  - It isn't deleted while a view filters on it: remove the filter first.
+    Deleting it entirely is also refused while a rollup or a
+    [form](/guide/forms/) uses the column.
+  - **Title**, **Created**, **Updated** and the other read-only columns can't
+    be deleted, nor can columns Mahfouz itself writes, such as **Status** in
+    a task pages database. A rollup is removed with **Remove rollup**.
 - **Rename** starts from the name the header shows, and the header shows
   the name you type. {% include since.html v="0.17.0" %} The attribute is
   renamed the way **+** names a new column ("Due date" is `due_date`), in
