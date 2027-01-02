@@ -58,6 +58,11 @@ server as MCP.
    https://platform.mahfouz.app/mcp/register` with your `redirect_uris` and
    `client_name`, and keep the `client_id` it returns.
 
+   To show your logo on the user's card for your app, register a `logo_uri`
+   too: a public `https` URL of a PNG, JPEG, GIF, WebP or AVIF image of at
+   most 32 KB, which answers without a redirect. Mahfouz fetches it when the
+   user approves your app. {% include since.html v="0.36.0" %}
+
    A registration that goes unused for 30 days is deleted; every token request
    keeps it alive. If a token request answers `invalid_client`, register
    again. The old client's grants end, so your users have to consent again.

@@ -5,7 +5,7 @@ description: "Your notes stay on your computer. They go to a cloud or an AI only
 permalink: /privacy/
 ---
 
-*Effective 30 December 2026*
+*Effective 2 January 2027*
 
 Your notes are files in a folder on your computer, and that's where they
 stay. None of it leaves your computer, and none of it goes to an AI, until
@@ -231,6 +231,9 @@ once you use the feature:
   tokens stored as hashes, for up to 30 days or until you revoke it. What
   the agent reads and writes passes through to your open tab and isn't
   stored.
+- **App logos.** When you approve an app that uses the [API](/guide/api/),
+  Mahfouz fetches the logo the app registered and stores it with that
+  connection until you revoke it or the connection ends. {% include since.html v="0.36.0" %}
 - **Calendar connections.** If you [connect a calendar](#calendars), the
   account's ID, email address, calendar names and the tokens that read
   them, encrypted, until you disconnect it or delete your account. Events

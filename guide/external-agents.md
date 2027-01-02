@@ -44,8 +44,8 @@ environment variable. **Connect** pairs the client and shows its setup
 with the path to Mahfouz and the token already filled in; the examples
 here use the default macOS path and `<token>` in their place.
 
-Claude and ChatGPT, on the web, can't start a program on your computer:
-connect them through the [connector URL](/guide/online-agents/#set-up-your-client)
+Claude and ChatGPT, on the web, and Grok Bot {% include since.html v="0.36.0" %} can't start a
+program on your computer: connect them through the [connector URL](/guide/online-agents/#set-up-your-client)
 instead.
 
 #### Claude Code {#claude-code}
