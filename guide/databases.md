@@ -353,6 +353,35 @@ The table has no undo; use [History](/guide/history/) or Trash instead.
 If the database note is in Suggesting mode, edits in the table change the
 vault directly instead of becoming suggestions.
 
+### View files {% include since.html v="0.36.0" %} {#view-files}
+
+An eye button, **View**, sits beside the file in an Attachment, Image,
+Audio or Video column: in a table cell, on a Board or Gallery card, and
+in a [database shown in another note](#show-a-database-in-another-note).
+A note's attributes have the same button beside their file. Clicking it
+doesn't open or move the card.
+
+- A PDF, image, video or audio file opens in a preview over the app. A
+  PDF has **Previous**, **Next**, **Zoom out** and **Zoom in**, and you
+  can select its text. Its links can't be clicked.
+- Any other file, such as a Word or Excel document, says **No preview
+  here**, with its type and size.
+- In Mahfouz for desktop, **Open** opens the file in its usual app. It's
+  offered for documents, images, audio and video, not for programs or
+  other kinds of file. **Reveal in Finder** (**Reveal in File Explorer**
+  on Windows, **Open Containing Folder** on Linux) shows where the file
+  is. On the web, **Download** saves a copy.
+- **Open in tab** keeps the preview open as a tab, which comes back when
+  you restart Mahfouz.
+- <kbd>Esc</kbd> closes the preview, as does switching to another tab or
+  vault.
+
+When a file can't be shown, the preview says why: for example, it's no
+longer in the vault, it's encrypted with git-crypt and locked here, or
+it's stored with Git LFS and hasn't been downloaded. A file a
+[form](/guide/forms/#files) keeps on Mahfouz's servers has no **View**
+button: click it to download it, as before.
+
 ## Columns
 
 - **+** at the end of the header adds a column right in the header, with

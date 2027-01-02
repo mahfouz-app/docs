@@ -111,6 +111,9 @@ panel.
 A Select shows its value as a colored pill; click it to pick another
 option or **Clear**.
 
+- **Attachment**, **Image**, **Audio** and **Video** attributes have a
+  **View** button beside their file, which previews it: see
+  [View files](/guide/databases/#view-files). {% include since.html v="0.36.0" %}
 - **Render external images**: a switch; see
   [Media](/guide/media/).
 - **Orientation**: Landscape / Portrait segmented control for PDF, Word {% include since.html v="0.36.0" %} and PowerPoint exports
